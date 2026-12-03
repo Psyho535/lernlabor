@@ -1,0 +1,85 @@
+# Baut die native iPhone-App auf einem Mac von GitHub und macht Bildschirmfotos im iPhone-Simulator.
+# Veröffentlicht nichts im App Store.
+name: iPhone-App bauen
+
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+
+jobs:
+  bauen:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Xcode wählen
+        run: |
+          ls -d /Applications/Xcode*.app || true
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | grep -vi beta | sort -V | tail -1)
+          if [ -z "$X" ]; then X=$(ls -d /Applications/Xcode*.app | sort -V | tail -1); fi
+          echo "Xcode: $X"
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Projekt erzeugen
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Bauen
+        run: |
+          cd ios
+          set -o pipefail
+          xcodebuild -project Lernlabor.xcodeproj -scheme Lernlabor -configuration Debug \
+            -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO build 2>&1 \
+            | tee build.log | grep -E "error:|warning: .*swift|BUILD (SUCCEEDED|FAILED)" | head -300
+
+      - name: Bauprotokoll sichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bauprotokoll
+          path: ios/build.log
+
+      - name: Bildschirmfotos im Simulator
+        run: |
+          cd ios
+          APP=build/Build/Products/Debug-iphonesimulator/Lernlabor.app
+          TYP=$(xcrun simctl list devicetypes | grep -o "com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro)" | head -1 | tr -d ')')
+          [ -z "$TYP" ] && TYP=$(xcrun simctl list devicetypes | grep -o "com.apple.CoreSimulator.SimDeviceType.iPhone-[0-9]*-Pro)" | sort -V | tail -1 | tr -d ')')
+          RT=$(xcrun simctl list runtimes | grep -o "com.apple.CoreSimulator.SimRuntime.iOS-[0-9-]*" | sort -V | tail -1)
+          echo "Gerät: $TYP, System: $RT"
+          UDID=$(xcrun simctl create Test "$TYP" "$RT")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p bilder
+          foto() {
+            name=$1; shift
+            xcrun simctl terminate "$UDID" de.lernlabor.app 2>/dev/null || true
+            xcrun simctl launch "$UDID" de.lernlabor.app -AppleLanguages "(de)" -AppleLocale de_DE -testdaten "$@"
+            sleep 7
+            xcrun simctl io "$UDID" screenshot "bilder/$name.png"
+          }
+          foto 01-start-hell -hell -reiter start
+          foto 02-start-dunkel -dunkel -reiter start
+          foto 03-lernkurve -hell -reiter start -ziel lernkurve
+          foto 04-lernkurve-dunkel -dunkel -reiter start -ziel lernkurve
+          foto 05-themen -hell -reiter themen
+          foto 06-modul -hell -reiter themen -ziel modul:netz
+          foto 07-lernseite -hell -reiter themen -ziel lernseite:netz:ipv4
+          foto 08-tagesmix -hell -reiter trainieren -ziel tagesmix
+          foto 09-trainieren -dunkel -reiter trainieren
+          foto 10-pruefung -hell -reiter trainieren -ziel pruefung:AP1
+          foto 11-code -hell -reiter code
+          foto 12-einstellungen -hell -reiter start -ziel einstellungen
+
+      - name: Bilder sichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: bilder
+          path: ios/bilder

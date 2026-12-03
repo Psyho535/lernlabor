@@ -1,0 +1,41 @@
+# Xcode-Projekt für die native iPhone-App. Wird mit XcodeGen erzeugt: `xcodegen generate` im Ordner ios.
+name: Lernlabor
+options:
+  bundleIdPrefix: de.lernlabor
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Lernlabor:
+    type: application
+    platform: iOS
+    sources:
+      - path: Lernlabor
+    info:
+      path: Lernlabor/Info.plist
+      properties:
+        CFBundleDisplayName: Lernlabor
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations:
+          - de
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSupportsIndirectInputEvents: true
+        ITSAppUsesNonExemptEncryption: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.lernlabor.app
+        PRODUCT_NAME: Lernlabor
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_PREVIEWS: YES
