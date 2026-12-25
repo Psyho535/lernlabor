@@ -2952,37 +2952,12 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
 .navbar.ueber-kopf::before{opacity:0!important}
 /* ===== Wiederholsystem: wann kommt die Aufgabe wieder ===== */
 .explain small.wieder{display:block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--label-2)}
-/* ===== 3D-Objekte aus Blender: frei stehend statt in Farbquadraten, weicher Schatten, Feder beim Antippen ===== */
-img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;pointer-events:none}
-@keyframes o3dIn{from{opacity:0;scale:.35;rotate:-14deg}}
-@keyframes o3dFloat{50%{translate:0 -6px}}
-@keyframes o3dShadow{50%{scale:.78;opacity:.5}}
-.w-cover:has(> .o3d){background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
-.w-cover > .o3d{width:70px;height:70px;filter:drop-shadow(0 7px 9px rgba(0,0,0,.32));transition:transform .5s var(--ease-spring);animation:o3dIn .8s var(--ease-spring) .08s backwards}
-.w-kat .w-cover > .o3d{width:68px;height:68px}
-.w:active .w-cover > .o3d{transform:scale(.88) rotate(-5deg);transition-duration:.12s}
-.w-cover > .o3d.o3d-float{animation:o3dIn .8s var(--ease-spring) .08s backwards,o3dFloat 5s ease-in-out 1s infinite}
-.inseln > .w-kat:nth-child(2) .o3d{animation-delay:.14s}.inseln > .w-kat:nth-child(3) .o3d{animation-delay:.2s}.inseln > .w-kat:nth-child(4) .o3d{animation-delay:.26s}.inseln > .w-kat:nth-child(5) .o3d{animation-delay:.32s}.inseln > .w-kat:nth-child(n+6) .o3d{animation-delay:.38s}
-.si.o3d-si,.w-mi.o3d-mi{background:none!important;box-shadow:none!important;overflow:visible}
-.si.o3d-si .o3d{width:38px;height:38px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
-.w-mi.o3d-mi .o3d{width:32px;height:32px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
-.si.o3d-tile{width:52px;height:52px;margin:-6px 0 -2px -6px}
-.si.o3d-tile .o3d{width:52px;height:52px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.3));transition:transform .5s var(--ease-spring);animation:o3dIn .8s var(--ease-spring) .1s backwards}
-.mod-tile:nth-child(2) .si.o3d-tile .o3d{animation-delay:.18s}.mod-tile:nth-child(3) .si.o3d-tile .o3d{animation-delay:.26s}
-.mod-tile:active .o3d-tile .o3d{transform:scale(.86) rotate(6deg);transition-duration:.12s}
-.w-pi.o3d-pi{background:none!important;width:50px;height:50px;margin:-6px 0 -4px -6px}
-.w-pi.o3d-pi .o3d{width:50px;height:50px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.32));transition:transform .5s var(--ease-spring);animation:o3dIn .8s var(--ease-spring) .12s backwards}
-.w-pruef:active .o3d-pi .o3d{transform:rotate(-18deg) scale(.9);transition-duration:.12s}
-.ph-ic:has(> .o3d-hero){position:relative;width:132px;height:132px;margin:-14px 0 10px -10px}
-.ph-ic:has(> .o3d-hero)::after{content:"";position:absolute;z-index:-1;left:24%;right:24%;bottom:2px;height:14px;border-radius:50%;background:rgba(0,0,0,.34);filter:blur(7px);animation:o3dShadow 5.5s ease-in-out 1s infinite}
-.o3d-hero{width:132px;height:132px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.3));
-  transform:perspective(560px) translateY(calc(var(--sy,0) * 30px)) rotateX(calc(var(--ty,0) * -22deg)) rotateY(calc(var(--tx,0) * 28deg)) scale(calc(1 - var(--sy,0) * .16));
-  transition:transform .6s var(--ease-spring);animation:o3dIn 1s var(--ease-spring) .05s backwards,o3dFloat 5.5s ease-in-out 1s infinite}
-/* ===== Startseite: die Blöcke fliegen und bauen das nächste Bild ===== */
+/* ===== Startseite: feine Kacheln, die von Bild zu Bild fließen ===== */
 .bk{--bk-o:var(--nbh,52px);--bk-h:calc(100svh - var(--bk-o) - 62px - env(safe-area-inset-bottom,0px));position:relative;height:calc(var(--bk-h) + 270svh);margin-inline:-16px}
-.bk-fest{position:sticky;top:var(--bk-o);height:var(--bk-h);overflow:clip}
+.bk-fest{position:sticky;top:var(--bk-o);height:var(--bk-h);overflow:clip;touch-action:pan-y}
 .bk-bild{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.bk-texte{position:absolute;left:0;right:0;bottom:0;height:282px}
+.bk-texte{position:absolute;left:0;right:0;bottom:0;height:286px;pointer-events:none}
+.bk-t{pointer-events:auto}
 .bk-t{position:absolute;inset:0;padding:0 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;will-change:transform,opacity}
 .bk-t + .bk-t{opacity:0;visibility:hidden}
 .bk-t > small{font-size:14px;font-weight:500;color:var(--label-2)}
@@ -2995,10 +2970,10 @@ img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;poi
 .bk-kn .btn,.bk-spr .btn{height:48px}
 .bk-spr{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .bk-spr .btn{height:42px;padding-inline:15px}
-.bk-tage{display:grid;grid-template-columns:repeat(7,1fr);margin-top:14px}
-.bk-tage span{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12.5px;color:var(--label-3)}
-.bk-tage b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--label-2)}
-.bk-tage .jetzt,.bk-tage .jetzt b{color:var(--label)}
+.bk-tage{display:grid;grid-template-columns:repeat(7,1fr);margin:-4px 0 22px}
+.bk-tage span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:1.2;color:var(--label-3)}
+.bk-tage b{min-height:18px;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--label-2)}
+.bk-tage .jetzt,.bk-tage .jetzt b{color:var(--label);font-weight:650}
 .bk-tage .jetzt b{box-shadow:0 2px 0 var(--pr-yellow,#f5c542)}
 .bk-punkte{position:absolute;right:12px;top:32%;display:flex;flex-direction:column;gap:7px}
 .bk-punkte i{width:4px;height:4px;border-radius:2px;background:var(--label-3);opacity:.5;transition:height .3s,background .3s,opacity .3s}
@@ -3009,8 +2984,15 @@ img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;poi
 .bk.still .bk-texte{position:static;height:auto}
 .bk.still .bk-t{position:static;opacity:1!important;visibility:visible!important;transform:none!important;padding:22px 16px;border-bottom:1px solid var(--sep)}
 .bk-z{flex-direction:row!important;align-items:center;gap:16px!important}
-.bk-z .w-cover{width:76px;height:76px;border-radius:16px;background:var(--pr-band,var(--fill));color:var(--label-2)}
+.bk-z .w-cover{background:none}
 .bk-themen{gap:4px}
+.bk-hilfe ol{list-style:none;counter-reset:h;margin:0;padding:0}
+.bk-hilfe li{counter-increment:h;position:relative;padding:14px 0 14px 34px;border-bottom:1px solid var(--sep)}
+.bk-hilfe li::before{content:counter(h);position:absolute;left:0;top:14px;font-weight:600;color:var(--pr-blue,var(--accent))}
+.bk-hilfe b,.bk-hilfe span{display:block}
+.bk-hilfe b{font-size:16px;font-weight:600}
+.bk-hilfe span{margin-top:2px;font-size:14.5px;line-height:1.45;color:var(--label-2)}
+.bk-hilfe .btn{align-self:flex-start;margin-top:8px}
 @media (max-height:700px){.bk-texte{height:262px}.bk-t h2{font-size:24px}}
 @media (min-width:760px){
   .bk{margin-inline:0}
@@ -3021,9 +3003,6 @@ img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;poi
 @media (min-width:900px){.bk{--bk-s:260px;--bk-h:calc(100svh - var(--bk-o) - 20px)}}
 
 /* ===== Die sieben Ebenen: flache, dünne Flächen, die sich beim Scrollen auseinanderziehen ===== */
-.eb{position:relative;display:block;--g:20;--eb-l:color-mix(in srgb,var(--pr-blue,var(--accent)) 45%,var(--surface));--eb-f:var(--surface);--eb-a:var(--pr-blue,var(--accent))}
-.eb i{position:absolute;left:50%;top:50%;width:56%;height:56%;margin:-28% 0 0 -28%;border-radius:14%;background:var(--eb-f);box-shadow:inset 0 0 0 1px var(--eb-l);transform:translateY(calc(var(--k) * var(--g) * 1%)) rotateX(60deg) rotateZ(45deg)}
-.eb i:last-child{background:var(--eb-a);box-shadow:none}
 .sg{--sg-l:color-mix(in srgb,var(--pr-blue,var(--accent)) 38%,var(--surface));--sg-a:var(--pr-blue,var(--accent));--sg-o:calc(var(--nbh,52px));position:relative;height:calc(100svh + 190svh);margin-inline:-16px}
 .sg-fest{position:sticky;top:var(--sg-o);display:flex;flex-direction:column;height:calc(100svh - var(--sg-o) - 62px - env(safe-area-inset-bottom,0px));padding:10px 20px 12px;box-sizing:border-box}
 .sg-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
@@ -3070,9 +3049,6 @@ img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;poi
   .sg-text .btn{display:inline-flex;margin-top:18px}
 }
 @media (min-width:900px){.sg-fest{height:calc(100svh - var(--sg-o) - 24px)}}
-.lf{position:relative;display:block;opacity:0;transition:opacity .35s}
-.lf.da{opacity:1}
-.lf canvas,.lf img{display:block;width:100%;height:100%}
 
 /* =====================================================================================================
    DESIGN „NEU“ (Einstellungen → Design → Neu, Standard)
@@ -3083,7 +3059,7 @@ img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;poi
 html:root[data-look="pro"]{
   --pr-blue:#1e4fd8;--pr-knopf:#1e4fd8;--pr-blue-press:#1a43b8;--pr-blue-tint:#eef2fd;--pr-blue-line:#c9d6f8;
   --pr-yellow:#f5c542;--pr-yellow-tint:#fdf3d3;--pr-yellow-ink:#7a5a00;
-  --pr-ink:#0b0b0d;--pr-ink-2:#5c6068;--pr-ink-3:#9a9da5;--pr-line:#ebebee;--pr-line-2:#dedee3;--pr-fill:#eff1f6;--pr-band:#f4f6fb;
+  --pr-ink:#0b0b0d;--pr-ink-2:#5c6068;--pr-ink-3:#9a9da5;--pr-line:#ebebee;--pr-line-2:#dedee3;--pr-fill:#f1f1f3;--pr-band:#f7f7f8;
   --f-ui:"Geist",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
   --f-display:var(--f-ui);--f-rund:var(--f-ui);--f-mono:"Geist Mono",ui-monospace,Menlo,monospace;
   --bg:#ffffff;--side:#ffffff;--surface:#ffffff;--fill:var(--pr-fill);--fill-2:#f8f8fa;--fill-3:#e8e8ec;
@@ -3100,7 +3076,7 @@ html:root[data-look="pro"]{
 html:root[data-look="pro"][data-theme="dark"]{
   --pr-blue:#5b84ff;--pr-knopf:#3a66ea;--pr-blue-press:#3259cf;--pr-blue-tint:rgba(91,132,255,.14);--pr-blue-line:#2b3c6e;
   --pr-yellow-tint:rgba(245,197,66,.14);--pr-yellow-ink:#f5c542;
-  --pr-ink:#f4f4f5;--pr-ink-2:#a0a3ab;--pr-ink-3:#6b6e76;--pr-line:#232328;--pr-line-2:#2e2e34;--pr-fill:#1d1f26;--pr-band:#15171d;
+  --pr-ink:#f4f4f5;--pr-ink-2:#a0a3ab;--pr-ink-3:#6b6e76;--pr-line:#232328;--pr-line-2:#2e2e34;--pr-fill:#1e1e22;--pr-band:#151518;
   --bg:#0c0c0e;--side:#0c0c0e;--surface:#141417;--fill-2:#18181b;--fill-3:#2a2a30;--sep:#1f1f24;
   --w-bg:#141417;--lg-bg:#141417;--material:#141417;--material-strong:#141417;--thumb:#2a2a30;
   --green:#22c55e;--green-ink:#4ade80;--red:#f05252;--red-ink:#ff7a7a;
@@ -3109,7 +3085,7 @@ html:root[data-look="pro"][data-theme="dark"]{
 @media (prefers-color-scheme:dark){html:root[data-look="pro"]:not([data-theme]){
   --pr-blue:#5b84ff;--pr-knopf:#3a66ea;--pr-blue-press:#3259cf;--pr-blue-tint:rgba(91,132,255,.14);--pr-blue-line:#2b3c6e;
   --pr-yellow-tint:rgba(245,197,66,.14);--pr-yellow-ink:#f5c542;
-  --pr-ink:#f4f4f5;--pr-ink-2:#a0a3ab;--pr-ink-3:#6b6e76;--pr-line:#232328;--pr-line-2:#2e2e34;--pr-fill:#1d1f26;--pr-band:#15171d;
+  --pr-ink:#f4f4f5;--pr-ink-2:#a0a3ab;--pr-ink-3:#6b6e76;--pr-line:#232328;--pr-line-2:#2e2e34;--pr-fill:#1e1e22;--pr-band:#151518;
   --bg:#0c0c0e;--side:#0c0c0e;--surface:#141417;--fill-2:#18181b;--fill-3:#2a2a30;--sep:#1f1f24;
   --w-bg:#141417;--lg-bg:#141417;--material:#141417;--material-strong:#141417;--thumb:#2a2a30;
   --green:#22c55e;--green-ink:#4ade80;--red:#f05252;--red-ink:#ff7a7a;
@@ -3140,7 +3116,7 @@ html:root[data-look="pro"] .inseln{gap:0!important}
 html:root[data-look="pro"] .inseln > *{--trenn:var(--sep)}
 html:root[data-look="pro"] .inseln > .w + .w:not(.w-weiter){border-top:1px solid var(--trenn)!important}
 html:root[data-look="pro"] .inseln > .w{padding:22px 0!important}
-html:root[data-look="pro"] .inseln > .bk-z{padding:14px 0!important}
+html:root[data-look="pro"] .inseln > .bk-z{padding:17px 0!important}
 html:root[data-look="pro"] .inseln > .w-weiter,html:root[data-look="pro"] .w-reihe > .w{background:var(--pr-band)!important;border:0!important;border-radius:20px!important;padding:16px!important}
 html:root[data-look="pro"] .inseln > .w-weiter + .w{border-top:0!important}
 html:root[data-look="pro"] .w-reihe{margin:6px 0 20px}
@@ -3160,20 +3136,11 @@ html:root[data-look="pro"] .w-proz,html:root[data-look="pro"] .w-proz small{colo
 html:root[data-look="pro"] .w-proz{font-size:20px!important}
 html:root[data-look="pro"] .w-tap + .w-tap{box-shadow:0 -1px 0 var(--sep)!important}
 html:root[data-look="pro"] .w-chev{color:var(--pr-ink-3)!important}
-html:root[data-look="pro"] .w-pi:not(.o3d-pi){background:var(--pr-fill)!important;color:var(--pr-ink-2)!important;border-radius:10px!important}
+html:root[data-look="pro"] .w-pi{background:var(--pr-fill)!important;color:var(--pr-ink-2)!important;border-radius:10px!important}
 /* 3D-Objekte auf hellgrauer Kachel, wie ein Produktfoto */
-html:root[data-look="pro"] .w-cover:has(> .o3d){background:var(--pr-fill)!important;border-radius:12px!important;width:60px!important;height:60px!important}
-html:root[data-look="pro"] .w-cover > .o3d{width:52px!important;height:52px!important;margin:0!important;animation:none!important}
-html:root[data-look="pro"] .si.o3d-si{background:var(--pr-fill)!important;width:36px!important;height:36px!important;border-radius:9px!important}
-html:root[data-look="pro"] .si.o3d-si .o3d{width:31px!important;height:31px!important}
-html:root[data-look="pro"] .si.o3d-tile{width:48px!important;height:48px!important;margin:0!important;border-radius:11px!important}
-html:root[data-look="pro"] .si.o3d-tile .o3d{width:42px!important;height:42px!important}
-html:root[data-look="pro"] .w-mi.o3d-mi{background:var(--pr-fill)!important;width:32px!important;height:32px!important;border-radius:8px!important}
-html:root[data-look="pro"] .w-mi.o3d-mi .o3d{width:27px!important;height:27px!important}
 
 /* Weiterlernen: gelbe Marke, blauer Play-Knopf */
-html:root[data-look="pro"] .w-text .w-eye{display:inline-flex;align-self:flex-start;margin-bottom:5px;padding:2px 7px;border-radius:6px;background:var(--pr-yellow-tint);color:var(--pr-yellow-ink)!important;font-size:11.5px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
-html:root[data-look="pro"] .w:not(.w-weiter) .w-text .w-eye{background:var(--pr-fill);color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] .w-text .w-eye{color:var(--pr-ink-3)!important;font-size:13px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important}
 html:root[data-look="pro"] .w-text b{font-size:17px!important;line-height:1.25!important}
 html:root[data-look="pro"] :is(.w-play){width:40px!important;height:40px!important;background:var(--pr-blue)!important;color:#fff!important}
 html:root[data-look="pro"] .w-btn{background:var(--pr-blue)!important;color:#fff!important;border-radius:8px!important;padding:7px 14px!important;font-size:13.5px!important;font-weight:600!important}
@@ -3202,8 +3169,6 @@ html:root[data-look="pro"] .w-bar.jetzt small{color:var(--pr-ink)!important;font
 
 /* Prüfungen */
 html:root[data-look="pro"] .w-pruef b{font-size:28px!important;font-weight:650!important;color:var(--pr-ink)!important;margin-top:8px!important}
-html:root[data-look="pro"] .w-pi.o3d-pi{width:58px!important;height:58px!important;margin:-4px 0 0 -8px!important;background:none!important}
-html:root[data-look="pro"] .w-pi.o3d-pi .o3d{width:38px!important;height:38px!important}
 
 /* Programmieren, Themen, Fehler */
 html:root[data-look="pro"] .w-chip{background:var(--pr-fill)!important;color:var(--pr-ink)!important;font:600 12.5px/1 var(--f-mono)!important;border-radius:8px!important;height:30px!important;min-width:40px!important}
@@ -3246,22 +3211,17 @@ html:root[data-look="pro"] .page-hero .btn.btn-fill{background:var(--pr-knopf)!i
 html:root[data-look="pro"] .page-hero :is(.btn-tint,.btn.done){background:var(--surface)!important;color:var(--pr-ink)!important;border:1px solid var(--pr-line-2)!important}
 html:root[data-look="pro"] .page-hero .lang-hero{background:var(--pr-fill)!important;color:var(--pr-ink)!important}
 
-/* ---------- Bewegter Kopf: das Objekt steht auf einer hellen Fläche und läuft beim Scrollen ---------- */
+/* ---------- Kopf eines Themas: Zeichnung aus Kacheln, die beim Scrollen in eine Linie läuft ---------- */
 html:root[data-look="pro"] .ph-c{animation:none!important}
 html:root[data-look="pro"] .navbar.scrolled.ueber-kopf::before{opacity:1!important}
 html:root[data-look="pro"] .acc-ic{background:var(--pr-blue)!important;border-radius:10px}
 html:root[data-look="pro"] .page-hero{border-bottom:0}
-html:root[data-look="pro"] .ph-fig{position:relative;display:grid;place-items:end center;height:calc(var(--nbh,52px) + 236px);padding-bottom:18px;box-sizing:border-box;overflow:hidden;background:var(--pr-band)}
-html:root[data-look="pro"] .lf-figur{width:226px;height:226px;will-change:transform}
-html:root[data-look="pro"] .col > .page-hero.mit-figur:first-child .ph-c{padding-top:22px!important}
+html:root[data-look="pro"] .ph-fig{position:relative;height:calc(var(--nbh,52px) + 232px);padding-top:calc(var(--nbh,52px) - 14px);box-sizing:border-box;touch-action:pan-y}
+html:root[data-look="pro"] .ph-fig canvas{display:block;width:100%;height:100%}
+html:root[data-look="pro"] .col > .page-hero.mit-figur:first-child .ph-fig + .ph-c{padding-top:20px!important}
 html:root[data-look="pro"] .easy-sw{position:relative!important;top:auto!important;background:var(--pr-fill)!important;border-radius:12px!important;height:42px}
 html:root[data-look="pro"] .easy-sw .easy-thumb{border-radius:9px!important;background:var(--surface)!important;box-shadow:0 0 0 1px var(--pr-line-2)!important}
 /* Kleine bewegte Zeichen in Listen */
-html:root[data-look="pro"] .w-cover:has(> .lf,> .eb){background:var(--pr-band)!important;border-radius:16px!important;width:76px!important;height:76px!important}
-html:root[data-look="pro"] .w-cover > :is(.lf,.eb){width:66px;height:66px}
-html:root[data-look="pro"] .w-weiter .w-cover:has(> .lf,> .eb){background:none!important}
-html:root[data-look="pro"] .w-weiter .w-cover > :is(.lf,.eb){width:84px;height:84px}
-html:root[data-look="pro"] .w-pi.o3d-pi > .lf{width:58px;height:58px}
 html:root[data-look="pro"] .w-weiter .w-zeile{gap:16px}
 
 /* ---------- Alles hängt am Scrollen: Zeilen steigen auf, Balken füllen sich, Kurven zeichnen sich ----------
@@ -3293,7 +3253,13 @@ html:root[data-look="pro"] .btn-gray{background:var(--pr-fill)!important;color:v
 
 /* ---------- Listen, Symbole, Bedienelemente ---------- */
 html:root[data-look="pro"] .cell + .cell::before,html:root[data-look="pro"] .opt + .opt::before{border-top-color:var(--sep)!important}
-html:root[data-look="pro"] :is(.si:not(.o3d-si),.cell-ic,.tile-ic,.fact-ic){background:var(--pr-fill)!important;color:var(--pr-ink-2)!important;border-radius:8px!important}
+html:root[data-look="pro"] :is(.si,.cell-ic,.tile-ic,.fact-ic){background:none!important;color:var(--pr-ink)!important;border-radius:0!important}
+html:root[data-look="pro"] :is(.tile-ic,.mod-tile .si){width:26px;height:26px;place-items:center start;color:var(--pr-blue)!important}
+html:root[data-look="pro"] .w-cover:not(:has(.w-badge-t)){background:none!important;color:var(--pr-blue)!important;width:28px!important;height:40px!important;place-items:center start!important}
+html:root[data-look="pro"] .w-mi{background:none!important;color:var(--pr-ink)!important}
+html:root[data-look="pro"] .w-mi .ic{width:20px;height:20px}
+html:root[data-look="pro"] .w-pruef .w-pi{display:none!important}
+html:root[data-look="pro"] .w-pruef b{margin-top:0!important}
 html:root[data-look="pro"] .card-t .ic{color:var(--pr-ink-3)!important}
 html:root[data-look="pro"] .cell-title{font-weight:500!important}
 html:root[data-look="pro"] :is(.group-h,.group-f){padding-inline:0!important}
@@ -3338,7 +3304,6 @@ html:root[data-look="pro"] .side-item[aria-current="page"]{background:var(--pr-f
 html:root[data-look="pro"] .side-item[aria-current="page"] .ic{color:var(--pr-blue)!important}
 
 /* ---------- 3D-Objekte: ruhig, ohne Schatten ---------- */
-html:root[data-look="pro"] .o3d{filter:none!important}
 
 </style>
 
@@ -3378,7 +3343,7 @@ html:root[data-look="pro"] .o3d{filter:none!important}
 <script src="content/code-js.js"></script>
 <script src="content/code-sql.js"></script>
 <script src="code/term.js"></script>
-<script src="code/bloecke.js"></script>
+<script src="code/kacheln.js"></script>
 <script>
 /*! IT-Lernlabor · © 2026 Alexander S. · Alle Rechte vorbehalten. Nutzung nur nach LICENSE. */
 (() => {
@@ -3817,15 +3782,7 @@ const onColor = (() => {
   };
 })();
 const setOnColor = (el, c) => onColor(c).split(";").forEach(d => { const i = d.indexOf(":"); el.style.setProperty(d.slice(0, i), d.slice(i + 1)); });
-/* 3D-Objekte: in Blender gerendert, liegen als WebP in img/3d. Im Graustufen-Modus bleiben die flachen Symbole. */
-const OBJ3D = new Set(["osi", "netz", "sicher", "admin", "platz", "wiso", "karten", "quiz", "rechnen", "timer", "mix"]);
-// Symbole, für die es ein 3D-Objekt gibt
-const IC3D = {karten:"karten", quiz:"quiz", calc:"rechnen", timer:"timer", mix:"mix"};
-const ic3d = (ic, s = 20, cls = "") => IC3D[ic] && has3d(IC3D[ic]) ? obj3d(IC3D[ic], cls) : icon(ic, s);
-const has3d = id => OBJ3D.has(id) && !document.documentElement.hasAttribute("data-mono");
-const obj3d = (id, cls = "") => id === "osi" ? ebenenHTML("o3d" + (cls ? " " + cls : "")) : `<img class="o3d${cls ? " " + cls : ""}" src="img/3d/${id}.webp" alt="" width="180" height="180" decoding="async" draggable="false">`;
-const modCover = (m, s = 26, cls = "") => has3d(m.id) ? obj3d(m.id, cls) : icon(m.icon, s);
-const modIc = (m, s = 19) => has3d(m.id) ? `<span class="si ly o3d-si" style="${onColor(m.color)}">${obj3d(m.id)}</span>` : `<span class="si ly" style="${onColor(m.color)}">${icon(m.icon, s)}</span>`;
+const modIc = (m, s = 19) => `<span class="si ly" style="${onColor(m.color)}">${icon(m.icon, s)}</span>`;
 let curMod = MOD.osi;
 
 const SORT_POOL = [
@@ -4237,129 +4194,80 @@ function paint(html, {anim = true} = {}) {
   animateSegs();
   if (anim) { animateRings(); revealBelow(); }
   observeTitle();
-  wire3d();
   laufSammeln();
 }
-/* Das große 3D-Objekt im Seitenkopf neigt sich zum Finger oder zur Maus und sinkt beim Scrollen etwas nach hinten */
-function wire3d() {
-  const o = view.querySelector(".o3d-hero");
-  if (!o || reduced()) return;
-  const hero = o.closest(".page-hero") || o;
-  const set = (x, y) => { o.style.setProperty("--tx", x.toFixed(3)); o.style.setProperty("--ty", y.toFixed(3)); };
-  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); set((e.clientX - r.left) / r.width - .5, (e.clientY - r.top) / r.height - .5); }, {passive:true});
-  hero.addEventListener("pointerleave", () => set(0, 0));
-  hero.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") set(0, 0); });
-}
-let o3dRaf = 0;
-addEventListener("scroll", () => {
-  if (o3dRaf) return;
-  o3dRaf = requestAnimationFrame(() => { o3dRaf = 0; const o = view.querySelector(".o3d-hero"); if (o) o.style.setProperty("--sy", Math.min(1, Math.max(0, scrollY) / 320).toFixed(3)); });
-}, {passive:true});
 /* ---------------- Bewegung beim Scrollen ----------------
-   Ein Takt für alles. Er liest, wo die sichtbaren Teile stehen, und macht daraus ihren Stand von 0 bis 1:
-   figur   großes 3D-Objekt im Themenkopf, läuft über die ersten Bildschirm-Zentimeter
-   mini    dasselbe klein in Listen, läuft, während die Zeile durchs Bild wandert
-   ebenen  Zeichen für das OSI-Modell: flache Ebenen, die auseinandergehen
-   strecke die sieben Ebenen auf der OSI-Seite
-   Die Objekte sind Bildfolgen aus Blender (tools/3d/bewegung.py): 36 Bilder auf einem Bogen, 6 nebeneinander,
-   klein in Listen 18.
+   Ein Takt für alles. Er liest, wo die sichtbaren Teile stehen, und gibt den Stand weiter:
+   strecke  die sieben Ebenen auf der OSI-Seite
+   kacheln  die Startseite, kopf die Zeichnung über einem Thema (beide code/kacheln.js)
    Mit „Animationen aus“ stehen alle Teile gleich im fertigen Zustand. */
-const LAUF_SP = 6;
-const LAUF = new Set(["netz", "sicher", "admin", "platz", "wiso", "timer"]);
 const neuerLook = () => document.documentElement.dataset.look === "pro" && !document.documentElement.hasAttribute("data-mono");
 const klemm = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const weich = v => { v = klemm(v); return v * v * (3 - 2 * v); };
-const laufHTML = (id, art) => `<span class="lf lf-${art}" data-lauf="${art}" data-id="${id}" aria-hidden="true"><canvas></canvas></span>`;
-const ebenenHTML = (cls = "", art = "") => `<span class="eb ${cls}"${art ? ` data-lauf="${art}"` : ""} aria-hidden="true">${[-2, -1, 0, 1, 2].map(k => `<i style="--k:${-k}"></i>`).join("")}</span>`;
-// Bewegtes Zeichen für ein Thema; ohne Bildfolge das feste Objekt
-const laufCover = (id, art = "mini") => id === "osi" ? ebenenHTML("eb-m", "ebenen") : LAUF.has(id) ? laufHTML(id, art) : "";
-const laufBoegen = new Map();
-function laufBogen(src) {
-  if (!laufBoegen.has(src)) {
-    // Große Bögen belegen entpackt rund 28 MB: nur die zwei letzten behalten
-    const gross = [...laufBoegen.keys()].filter(k => !k.includes("/mini/"));
-    if (!src.includes("/mini/") && gross.length > 1) laufBoegen.delete(gross[0]);
-    laufBoegen.set(src, new Promise((ok, nein) => {
-      const b = new Image();
-      b.onload = () => ok(b);
-      b.onerror = () => { laufBoegen.delete(src); nein(); };
-      b.src = src;
-    }));
-  }
-  return laufBoegen.get(src);
-}
 const lauf = {teile:[], raf:0, t:0};
-function laufMale(x) {
-  const c = x.el.firstElementChild, g = c.getContext("2d"), w = c.width, b = x.bogen, k = b.naturalWidth / LAUF_SP, n = Math.round(b.naturalHeight / k) * LAUF_SP;
-  const f = x.ist * (n - 1), i = Math.min(n - 1, Math.floor(f)), rest = i < n - 1 ? f - i : 0;
-  const teil = (n, a) => { g.globalAlpha = a; g.drawImage(b, (n % LAUF_SP) * k, Math.floor(n / LAUF_SP) * k, k, k, 0, 0, w, w); };
-  g.globalCompositeOperation = "copy";
-  teil(i, 1 - rest);
-  // Zwischen zwei Bildern überblenden, dann ruckelt auch langsames Scrollen nicht
-  if (rest > .02) { g.globalCompositeOperation = "lighter"; teil(i + 1, rest); }
-}
 function laufSammeln() {
   // Grafikspeicher der vorigen Seite freigeben, bevor die neue zeichnet
-  lauf.teile.forEach(x => { if (x.s && x.s.ende) x.s.ende(); });
-  lauf.teile = [...view.querySelectorAll("[data-lauf]")].map(el => {
-    const art = el.dataset.lauf, x = {el, art, ist:null, seit:0};
-    if (art === "figur" || art === "mini") {
-      const id = el.dataset.id, c = el.firstElementChild;
-      c.width = c.height = Math.round(el.clientWidth * Math.min(3, devicePixelRatio || 1)) || 120;
-      laufBogen(`img/3d/lauf/${art === "mini" ? "mini/" : ""}${id}.webp`).then(b => { x.bogen = b; x.seit = performance.now(); x.neu = true; el.classList.add("da"); laufAn(); }, () => { el.innerHTML = `<img src="img/3d/${id}.webp" alt="">`; el.classList.add("da"); });
-    }
-    if (art === "strecke") x.s = strecke(el);
-    if (art === "bloecke") x.s = bloecke(el);
-    return x;
-  });
-  if (lauf.teile.length) laufAn();
+  lauf.teile.forEach(x => { if (x.s.ende) x.s.ende(); });
+  lauf.teile = [...view.querySelectorAll("[data-lauf]")].map(el => ({el, s:({strecke, kacheln:startKacheln, kopf:kopfKacheln})[el.dataset.lauf](el)})).filter(x => x.s);
+  laufAn();
 }
 function laufAn() { if (!lauf.raf && lauf.teile.length) lauf.raf = requestAnimationFrame(laufTakt); }
 function laufTakt(t) {
   lauf.raf = 0;
-  const dt = Math.min(64, t - lauf.t || 16), vh = innerHeight, y = Math.max(0, scrollY), ruhig = reduced();
+  const dt = Math.min(50, t - lauf.t || 16), ruhig = reduced();
   lauf.t = t;
-  const weg = document.documentElement.scrollHeight - vh, ende = weg < 60 ? 1 : klemm(1 - (weg - y) / 220);
-  let weiter = false;
   lauf.teile = lauf.teile.filter(x => x.el.isConnected);
   // Erst alles lesen, dann alles schreiben: so muss der Browser nur einmal rechnen
-  const lage = lauf.teile.map(x => x.art === "figur" ? null : x.el.getBoundingClientRect());
-  lauf.teile.forEach((x, i) => {
-    const r = lage[i];
-    if (x.s) { if (x.s.takt(r, dt, ruhig)) weiter = true; return; }
-    if ((x.art !== "ebenen") && !x.bogen) return;
-    let soll;
-    if (ruhig) soll = 1;
-    else if (x.art === "figur") {
-      // Beim Öffnen läuft das Objekt von selbst ein Stück an, den Rest macht das Scrollen
-      const an = weich((t - x.seit) / 1100);
-      if (an < 1) weiter = true;
-      soll = Math.max(.34 * an + .66 * klemm(y / 360), weg < 60 ? an : 0);
-      if (y < 700) x.el.style.transform = `translate3d(0,${(Math.min(y, 420) * .34).toFixed(1)}px,0)`;
-    } else {
-      if (r.bottom < -40 || r.top > vh + 40) return;
-      soll = Math.max(klemm((vh * .97 - r.top - r.height / 2) / (vh * .5)), ende);
-    }
-    const vor = x.ist;
-    if (x.ist == null || ruhig) x.ist = ruhig ? 1 : x.art === "figur" ? 0 : soll * .5;
-    const d = soll - x.ist;
-    if (Math.abs(d) > .0015) { x.ist += d * (1 - Math.pow(.86, dt / 16.7)); weiter = true; } else x.ist = soll;
-    if (x.ist === vor && !x.neu) return;
-    x.neu = false;
-    if (x.art === "ebenen") x.el.style.setProperty("--g", (9 + 15 * x.ist).toFixed(2)); else laufMale(x);
-  });
+  const lage = lauf.teile.map(x => x.el.getBoundingClientRect());
+  let weiter = false;
+  lauf.teile.forEach((x, i) => { if (x.s.takt(lage[i], dt, ruhig)) weiter = true; });
   if (weiter) laufAn();
 }
 addEventListener("scroll", laufAn, {passive:true});
-addEventListener("resize", () => {
-  lauf.teile.forEach(x => { const c = x.bogen && x.el.firstElementChild, w = c && Math.round(x.el.clientWidth * Math.min(3, devicePixelRatio || 1)); if (w && c.width !== w) { c.width = c.height = w; x.neu = true; } });
-  laufAn();
-});
+addEventListener("resize", laufAn);
 /* Kopien einer Kachel (für den Übergang zur Seite) sollen dasselbe Bild zeigen: cloneNode kopiert keine Canvas-Inhalte */
 function mitBildern(von, klon) {
   const a = von.querySelectorAll("canvas"), b = klon.querySelectorAll("canvas");
   a.forEach((c, i) => { if (c.width && b[i]) { b[i].width = c.width; b[i].height = c.height; b[i].getContext("2d").drawImage(c, 0, 0); } });
   return klon;
+}
+/* Eine Leinwand mit Kacheln: Farben passend zu Hell und Dunkel, weicht dem Finger aus. null = Gerät kann kein WebGL2 */
+const dunkel = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+function leinwand(el, bild) {
+  if (!window.Kacheln || reduced()) return null;
+  let k = null;
+  try { k = Kacheln.neu(bild); } catch (e) {}
+  if (!k) return null;
+  k.farben((dunkel() ? ["#0c0c0e", "#5b84ff", "#27304d", "#46619f", "#f5c542", "#24262e"] : ["#ffffff", "#1e4fd8", "#d3dcf2", "#8ea6ea", "#f2b91a", "#dfe3ec"]).map(hexRgb));
+  const f = {x:0, y:0, kraft:0, ziel:0};
+  const hin = e => { const r = bild.getBoundingClientRect(); f.x = e.clientX - r.left; f.y = e.clientY - r.top; f.ziel = 1; laufAn(); }, weg = () => { f.ziel = 0; };
+  el.addEventListener("pointerdown", hin, {passive:true});
+  el.addEventListener("pointermove", hin, {passive:true});
+  ["pointerup", "pointercancel", "pointerleave"].forEach(n => el.addEventListener(n, weg, {passive:true}));
+  k.finger = dt => { f.kraft += (f.ziel - f.kraft) * (1 - Math.pow(.86, dt / 16.7)); return [f.x, f.y, f.kraft]; };
+  return k;
+}
+/* Kopf eines Themas: Die Zeichnung lebt, beim Scrollen läuft sie in eine Linie aus und beim Zurückscrollen wieder zusammen */
+const TEMPO = {osi:.17, netz:.2, sicher:.22, admin:.34, platz:.2, wiso:.2, vorrat:.3, code:.12, woche:0};
+function kopfKacheln(el) {
+  const bild = el.querySelector("canvas"), id = el.dataset.id, k = leinwand(el, bild);
+  if (!k) { el.remove(); return null; }
+  const x = {ein:0, ist:0, zeit:0, w:0};
+  x.takt = (r, dt) => {
+    if (r.bottom < -20) return false;
+    if (x.w !== innerWidth) {
+      x.w = innerWidth; k.groesse();
+      const l = Kacheln.bild[id](k.w, k.h - 14, id === "vorrat" ? {alle:pzPool(pz.ap).length, gezogen:PZ_COUNT} : undefined);
+      k.bilder([l, Kacheln.bild.linie(k.w, k.h, {zahl:Math.min(l.length, Math.round(k.w / 5))})]);
+    }
+    x.zeit += dt / 1000; x.ein = Math.min(1, x.ein + dt / 1300);
+    x.ist += (klemm((scrollY - 14) / 250) * .999 - x.ist) * (1 - Math.pow(.82, dt / 16.7));
+    k.zeichne({stand:x.ist, ein:x.ein, zeit:x.zeit, tempo:[TEMPO[id], 0], finger:k.finger(dt)});
+    return true;
+  };
+  x.ende = () => k.ende();
+  return x;
 }
 
 /* ---------------- Die sieben Ebenen ----------------
@@ -4456,7 +4364,7 @@ function strecke(el) {
   sg = x;
   return x;
 }
-const pageHero = (c, {fig = "", ic = "", kicker = "", title, en = "", lede = "", extra = ""}) => `<section class="page-hero${fig && neuerLook() ? " mit-figur" : ""}" style="${onColor(c)};--akt:${tief(c, 6.2)}"><span class="ph-bg"></span>${fig && neuerLook() ? `<div class="ph-fig">${laufHTML(fig, "figur")}</div>` : ""}<div class="ph-c">${ic && !(fig && neuerLook()) ? `<span class="ph-ic">${ic}</span>` : ""}${kicker ? `<div class="ph-k">${kicker}</div>` : ""}<h1 class="large">${title}</h1>${en ? `<div class="ph-en">${en}</div>` : ""}${lede ? `<p class="ph-l">${lede}</p>` : ""}${extra}</div></section>`;
+const pageHero = (c, {fig = "", ic = "", kicker = "", title, en = "", lede = "", extra = ""}) => `<section class="page-hero${fig && neuerLook() ? " mit-figur" : ""}" style="${onColor(c)};--akt:${tief(c, 6.2)}"><span class="ph-bg"></span>${fig && neuerLook() ? `<div class="ph-fig" data-lauf="kopf" data-id="${fig}" aria-hidden="true"><canvas></canvas></div>` : ""}<div class="ph-c">${ic && !(fig && neuerLook()) ? `<span class="ph-ic">${ic}</span>` : ""}${kicker ? `<div class="ph-k">${kicker}</div>` : ""}<h1 class="large">${title}</h1>${en ? `<div class="ph-en">${en}</div>` : ""}${lede ? `<p class="ph-l">${lede}</p>` : ""}${extra}</div></section>`;
 const heroBar = v => `<div class="ph-bar"><span class="track"><i style="width:${v}%"></i></span><span data-count="${v}" data-suffix=" %">${v} %</span></div>`;
 const EASE_SOFT = "cubic-bezier(.16,1,.3,1)";
 const EINFACH = window.LERN_EINFACH || {units:{}, layers:{}, pages:{}, intro:{}};
@@ -5503,7 +5411,7 @@ function mnemoHTML(mode, withId) {
 }
 const modBar = m => { const v = modProgress(m.id); return `<div class="mbar-line" style="${onColor(m.color)}"><div class="track"><i style="width:${v}%"></i></div><span>${v} %</span></div>`; };
 const modCard = m => { const v = modProgress(m.id); return `<button class="mod-card" data-go="modul-${m.id}" style="${onColor(m.color)}">${modIc(m, 22)}<span><b>${m.title}</b><small>${m.sub}</small><span class="mc-bar" aria-hidden="true"><i style="width:${v}%"></i></span></span><span class="mc-v">${v} %</span></button>`; };
-const modTile = (go, ic, col, title, sub) => `<button class="mod-tile" data-go="${go}">${IC3D[ic] && has3d(IC3D[ic]) ? `<span class="si o3d-si o3d-tile">${obj3d(IC3D[ic])}</span>` : `<span class="si" style="${onColor(col)}">${icon(ic, 19)}</span>`}<span><b>${title}</b><small>${sub}</small></span></button>`;
+const modTile = (go, ic, col, title, sub) => `<button class="mod-tile" data-go="${go}"><span class="si" style="${onColor(col)}">${icon(ic, 19)}</span><span><b>${title}</b><small>${sub}</small></span></button>`;
 const greeting = () => { const h = new Date().getHours(); return h < 5 ? "Gute Nacht." : h < 11 ? "Guten Morgen." : h < 18 ? "Guten Tag." : "Guten Abend."; };
 const greetHTML = () => greeting().split(" ").map((w, i, a) => `<span class="gw"><span${i === a.length - 1 ? ' class="gw-c"' : ""} style="--d:${i * .09}s">${w}</span></span>`).join(" ");
 const shelfCard = (m, i) => `<button class="shelf-card" data-go="modul-${m.id}" style="${onColor(m.color)};--i:${i}">${icon(m.icon, 42)}<span class="shelf-text"><b>${m.title}</b><small>${m.sub}</small><span class="shelf-bar"><i style="width:${modProgress(m.id)}%"></i></span></span></button>`;
@@ -5876,20 +5784,26 @@ const openCurve = pts => {
 };
 let homeSel = null, accObs = null;
 const DAY_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
-/* ---------------- Startseite im neuen Design: die Blöcke ----------------
-   Vier Bilder, eine Handvoll Blöcke: Sie bilden dein nächstes Thema, fliegen beim Scrollen durchs Bild und bauen
-   daraus deine Woche (echte Zahlen), dann „AP“ für die Prüfung und „</>“ fürs Programmieren (code/bloecke.js).
+/* ---------------- Startseite im neuen Design ----------------
+   Vier Bilder aus denselben feinen Kacheln: dein nächstes Thema, deine Woche (eine Kachel je gelöster Aufgabe),
+   der Fragenvorrat mit den gezogenen Prüfungsfragen und Quelltext. Beim Scrollen fließen sie ineinander.
    Ohne WebGL2 oder mit „Animationen aus“ stehen die vier Abschnitte einfach untereinander. */
 function startNeu(d) {
   const {st, vals, ti, heute, streak, total, ux, uy, pr, summe, due, wrongN, dateTxt} = d;
   const noch = DAY_GOAL - heute, tage = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
   const kz = (w, t) => `<span><b>${w}</b><small>${t}</small></span>`;
+  actHandler = act => {
+    if (act !== "howto") return;
+    howtoSeen = true; haptic("light");
+    try { localStorage.setItem("itlernlabor.howto", "1"); } catch (e) {}
+    const h = view.querySelector(".bk-hilfe"); if (h) h.remove();
+  };
   paint(`
   <header class="dh hk">
     <div><small class="dh-d">${dateTxt}</small><h1 class="large">Übersicht</h1></div>
     <button class="nb-round" data-go="einstellungen" aria-label="Einstellungen">${icon("gear", 20)}</button>
   </header>
-  <section class="bk" data-lauf="bloecke" aria-label="Dein Lernstand">
+  <section class="bk" data-lauf="kacheln" aria-label="Dein Lernstand">
     <div class="bk-fest">
       <canvas class="bk-bild" aria-hidden="true"></canvas>
       <div class="bk-texte">
@@ -5899,12 +5813,12 @@ function startNeu(d) {
           <div class="kz">${kz(`${heute}/${DAY_GOAL}`, "heute")}${kz(streak, streak === 1 ? "Tag Serie" : "Tage Serie")}${kz(`${total} %`, "gelernt")}</div>
         </article>
         <article class="bk-t">
-          <small>Diese Woche</small><h2>${summe ? `${nf(summe)} ${summe === 1 ? "Aufgabe" : "Aufgaben"}` : "Noch keine Aufgaben"}</h2><p>${noch > 0 ? `Noch ${noch} bis zum Tagesziel. Jede Aufgabe baut hier weiter.` : "Dein Tagesziel für heute ist geschafft."}</p>
-          <div class="bk-tage">${tage.map((n, i) => `<span${i === ti ? ' class="jetzt"' : ""}><b>${i > ti ? "–" : vals[i]}</b>${n}</span>`).join("")}</div>
+          <div class="bk-tage">${tage.map((n, i) => `<span${i === ti ? ' class="jetzt"' : ""}>${n}<b>${i > ti ? "" : vals[i]}</b></span>`).join("")}</div>
+          <small>Diese Woche</small><h2>${summe ? `${nf(summe)} ${summe === 1 ? "Aufgabe" : "Aufgaben"}` : "Noch keine Aufgaben"}</h2><p>${noch > 0 ? `Heute noch ${noch} bis zum Tagesziel.` : "Dein Tagesziel für heute ist geschafft."} Jede Kachel steht für eine gelöste Aufgabe.</p>
           <div class="bk-kn"><button class="btn btn-fill" data-go="heute">Tagesmix${due ? `, ${due} fällig` : ""}</button><button class="btn btn-tint" data-go="statistik">Lernkurve</button></div>
         </article>
         <article class="bk-t">
-          <small>Probeprüfung</small><h2>Bereit für den Ernstfall?</h2><p>${PZ_COUNT} zufällige Fragen, ${PZ_MINUTES} Minuten, ohne Hinweise. Die Auswertung kommt am Ende.</p>
+          <small>Probeprüfung</small><h2>${PZ_COUNT} Fragen, ${PZ_MINUTES} Minuten</h2><p>Jedes Mal neu gezogen: aus ${pzPool("AP1").length} Fragen für AP1 und ${pzPool("AP2").length} für AP2. Ohne Hinweise, wie in echt.</p>
           <div class="bk-kn"><button class="btn btn-fill" data-go="pruefung-ap1">AP1 starten</button><button class="btn btn-fill" data-go="pruefung-ap2">AP2 starten</button></div>
         </article>
         ${CODE.length ? `<article class="bk-t">
@@ -5917,51 +5831,52 @@ function startNeu(d) {
   </section>
   <section class="section bk-themen">
     <h2 class="section-t">Alle Themen</h2>
-    <div class="inseln">${MODS.map(m => { const [x, y] = unitsOf(m); return `<button class="w bk-z" data-go="modul-${m.id}"><span class="w-cover">${laufCover(m.id)}</span><span class="w-text"><b>${m.title}</b><span>${x} von ${y} gelesen</span></span><span class="w-proz">${modProgress(m.id)}<small>%</small></span></button>`; }).join("")}
+    <div class="inseln">${MODS.map(m => { const [x, y] = unitsOf(m); return `<button class="w bk-z" data-go="modul-${m.id}"><span class="w-cover">${icon(m.icon, 24)}</span><span class="w-text"><b>${m.title}</b><span>${x} von ${y} gelesen</span></span><span class="w-proz">${modProgress(m.id)}<small>%</small></span></button>`; }).join("")}
       ${wrongN ? `<button class="w bk-z" data-go="trainieren"><span class="w-cover">${icon("reset", 22)}</span><span class="w-text"><b>Fehler wiederholen</b><span>${wrongN} ${wrongN === 1 ? "Frage wartet" : "Fragen warten"}</span></span>${icon("right", 16, "w-chev")}</button>` : ""}
     </div>
-  </section>`);
+  </section>
+  ${howtoSeen ? "" : `<section class="section bk-hilfe"><h2 class="section-t">So funktioniert’s</h2>
+    <ol>${[["Thema wählen und lesen", "Jedes Thema hat kurze Lernseiten, auf Wunsch in einfacher Sprache."], ["Üben", "Lernkarten und Fragen festigen das Wissen. Was du noch nicht kannst, kommt öfter dran."], ["Prüfen", "Die Probeprüfung zeigt dir, ob du für AP1 und AP2 bereit bist."]].map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join("")}</ol>
+    <button class="btn btn-tint" data-act="howto">Verstanden</button></section>`}`);
 }
-let bkForm = null;
-function bloecke(el) {
+let bkDaten = null;
+function startKacheln(el) {
   const fest = el.firstElementChild, bild = fest.querySelector("canvas"), texte = [...fest.querySelectorAll(".bk-t")], punkte = [...fest.querySelectorAll(".bk-punkte i")], n = texte.length;
-  const x = {ist:0, ein:0, jetzt:-1, flug:false}, still = () => { el.classList.add("still"); x.tot = true; };
-  if (!window.Bloecke || !bkForm || reduced()) { still(); x.takt = () => false; return x; }
-  const flach = {gier:-.4, nick:.3};
-  const formen = [{blocks:Bloecke.form(bkForm.thema), gier:-.66, nick:.46, ...(bkForm.thema === "osi" ? {flach:.26, mass:.93} : {})}, {blocks:Bloecke.form("woche", bkForm.woche), mass:1.05, ...flach}, {blocks:Bloecke.form("ap"), mass:1.1, ...flach}, {blocks:Bloecke.form("code"), mass:.9, ...flach}].slice(0, n);
-  let gl = null;
-  try { gl = Bloecke.neu(bild, formen); } catch (e) {}
-  if (!gl) { still(); x.takt = () => false; return x; }
-  bild.addEventListener("webglcontextlost", e => { e.preventDefault(); if (el.isConnected) still(); });
-  // Jedes Bild ruht kurz, dazwischen fliegen die Blöcke
-  const stand = p => { const u = klemm(p) * (n - 1), i = Math.min(n - 2, Math.floor(u)); return i + weich((u - i - .12) / .76); };
+  const k = bkDaten && leinwand(fest, bild);
+  if (!k) { el.classList.add("still"); return null; }
+  const namen = [bkDaten.thema, "woche", "vorrat", "code"].slice(0, n), x = {ist:0, ein:0, jetzt:-1, zeit:0, w:0, h:0};
+  bild.addEventListener("webglcontextlost", () => { if (el.isConnected) { el.classList.add("still"); x.tot = true; } });
+  const bauen = () => {
+    k.groesse();
+    // Auf breiten Schirmen steht das Bild links neben dem Text, sonst darüber
+    const breit = innerWidth >= 760, w = fest.clientWidth, links = breit ? (k.w - w) / 2 : 0, bw = breit ? Math.min(w * .52, 420) : k.w, bh = breit ? Math.min(380, k.h - 40) : k.h - texte[0].parentElement.offsetHeight - 10, oben = breit ? (k.h - bh) / 2 : 0;
+    const daten = {woche:{...bkDaten.woche, rand:breit ? 0 : 20}, vorrat:{alle:new Set([...pzPool("AP1"), ...pzPool("AP2")]).size, gezogen:PZ_COUNT, rand:breit ? 0 : 20}};
+    k.bilder(namen.map(b => Kacheln.bild[b](bw, b === "woche" ? bh : bh - 8, daten[b]).map(p => [p[0] + links, p[1] + oben, p[2], p[3], p[4], p[5]])));
+  };
+  // Jedes Bild ruht kurz, dazwischen fließen die Kacheln
+  const stand = p => { const u = klemm(p) * (n - 1), i = Math.min(n - 2, Math.floor(u)); return i + klemm((u - i - .14) / .72); };
   x.takt = (r, dt) => {
-    if (x.tot) return false;
-    if (x.w !== innerWidth || x.h !== fest.clientHeight) { x.w = innerWidth; x.h = fest.clientHeight; gl.groesse(); x.neu = true; }
-    if (r.bottom < 0) return false;
+    if (x.tot || r.bottom < 0) return false;
+    if (x.w !== innerWidth || x.h !== fest.clientHeight) { x.w = innerWidth; x.h = fest.clientHeight; bauen(); }
     const oben = parseFloat(getComputedStyle(fest).top) || 0, ziel = stand((oben - r.top) / Math.max(1, r.height - fest.offsetHeight));
-    x.ein = Math.min(1, x.ein + dt / 1500);
+    x.zeit += dt / 1000; x.ein = Math.min(1, x.ein + dt / 1500);
     const alt = x.ist;
-    x.ist += (ziel - x.ist) * (1 - Math.pow(.84, dt / 16.7));
-    const ruht = Math.abs(ziel - x.ist) < .0008;
-    if (ruht) x.ist = ziel;
-    if (alt !== x.ist || x.ein < 1 || x.neu) {
-      // Auf breiten Schirmen steht die Form links neben dem Text, die Wolke geht über die ganze Breite
-      const breit = innerWidth >= 760, fw = fest.clientWidth, bw = bild.clientWidth;
-      gl.zeichne(x.ist, x.ein, breit ? fest.clientHeight : fest.clientHeight - texte[0].parentElement.offsetHeight - 6, breit ? ((bw - fw) / 2 + fw * .27) / bw : .5, breit ? fw * .56 / bw : 1);
+    x.ist += (ziel - x.ist) * (1 - Math.pow(.86, dt / 16.7));
+    if (Math.abs(ziel - x.ist) < .0006) x.ist = ziel;
+    k.zeichne({stand:x.ist, ein:x.ein, zeit:x.zeit, tempo:namen.map(b => TEMPO[b]), finger:k.finger(dt)});
+    if (alt !== x.ist || x.jetzt < 0) {
       texte.forEach((t, i) => {
-        const a = Math.abs(x.ist - i), o = klemm(1 - a * 3.2);
+        const a = x.ist - i, o = klemm(1 - Math.abs(a) * 3.4);
         t.style.opacity = o.toFixed(3);
-        t.style.transform = `translate3d(0,${((i - x.ist) * 70).toFixed(1)}px,0)`;
+        t.style.transform = `translate3d(0,${(-a * 56).toFixed(1)}px,0)`;
         t.style.visibility = o > .02 ? "visible" : "hidden";
       });
       const j = Math.round(x.ist);
       if (j !== x.jetzt) { punkte.forEach((p, i) => p.classList.toggle("an", i === j)); if (x.jetzt >= 0) haptic("select"); x.jetzt = j; }
-      x.neu = false;
     }
-    return !ruht || x.ein < 1;
+    return true;
   };
-  x.ende = () => gl.ende();
+  x.ende = () => k.ende();
   return x;
 }
 function vStart() {
@@ -5984,7 +5899,7 @@ function vStart() {
   const balken = tage.map((n, i) => { const v = vals[i], k = i > ti ? "zukunft" : v >= DAY_GOAL ? "voll" : i === ti ? "jetzt" : v > 0 ? "teil" : "leer";
     return `<span class="w-bar ${k}" aria-label="${DAY_LONG[i]}: ${i > ti ? "noch offen" : `${v} Aufgaben`}"><span class="w-saeule"><i style="height:${i > ti ? 0 : Math.max(v ? 8 : 0, Math.round(v / maxV * 100))}%"></i></span><small>${n}</small></span>`; }).join("");
   if (neuerLook()) {
-    bkForm = {thema:st.m.id, woche:{werte:vals, heute:ti, max:maxV}};
+    bkDaten = {thema:st.m.id, woche:{werte:vals, heute:ti, ziel:DAY_GOAL}};
     startNeu({st, vals, ti, heute, streak, total, ux, uy, pr, summe, due, wrongN, dateTxt});
     return;
   }
@@ -5999,7 +5914,7 @@ function vStart() {
   <div class="inseln">
     <button class="w w-weiter" data-go="${st.go}" data-zoom style="${onColor(zielFarbe)}">
       <span class="w-zeile">
-        <span class="w-cover" aria-hidden="true">${neuerLook() && laufCover(st.m.id) || modCover(st.m, 26, "o3d-float")}</span>
+        <span class="w-cover" aria-hidden="true">${icon(st.m.icon, 26)}</span>
         <span class="w-text"><small class="w-eye">${st.started ? "Weiterlernen" : "Als Nächstes"}</small><b>${st.m.title}</b><span>${st.unit}</span></span>
         <span class="w-play" aria-hidden="true">${icon("play", 18)}</span>
       </span>
@@ -6016,11 +5931,11 @@ function vStart() {
       <span class="w-bars">${balken}</span>
     </section>
     <div class="w-reihe">
-      <button class="w w-pruef" data-go="pruefung-ap1" data-zoom style="${onColor(APPLE.orange)}"><span class="w-pi${has3d("timer") ? " o3d-pi" : ""}" aria-hidden="true">${neuerLook() ? laufHTML("timer", "mini") : ic3d("timer", 20)}</span><b>AP1</b><small>${PZ_COUNT} Fragen · ${PZ_MINUTES} Min</small></button>
-      <button class="w w-pruef" data-go="pruefung-ap2" data-zoom style="${onColor(APPLE.pink)}"><span class="w-pi${has3d("timer") ? " o3d-pi" : ""}" aria-hidden="true">${neuerLook() ? laufHTML("timer", "mini") : ic3d("timer", 20)}</span><b>AP2</b><small>${PZ_COUNT} Fragen · ${PZ_MINUTES} Min</small></button>
+      <button class="w w-pruef" data-go="pruefung-ap1" data-zoom style="${onColor(APPLE.orange)}"><span class="w-pi" aria-hidden="true">${icon("timer", 20)}</span><b>AP1</b><small>${PZ_COUNT} Fragen · ${PZ_MINUTES} Min</small></button>
+      <button class="w w-pruef" data-go="pruefung-ap2" data-zoom style="${onColor(APPLE.pink)}"><span class="w-pi" aria-hidden="true">${icon("timer", 20)}</span><b>AP2</b><small>${PZ_COUNT} Fragen · ${PZ_MINUTES} Min</small></button>
     </div>
     ${CODE.length ? `<button class="w w-code" data-go="code" data-zoom style="${onColor(KACHEL.code)}"><span class="w-kopfzeile"><b><span class="w-ki" aria-hidden="true">${icon("code", 14)}</span>Programmieren</b><span class="w-ak">${codeAll()} % gelernt</span></span><span class="w-chips">${CODE.map(l => `<span class="w-chip" style="${onColor(l.color)}">${l.badge}</span>`).join("")}</span></button>` : ""}
-    <button class="w w-liste" data-go="themen" data-zoom style="${onColor(KACHEL.themen)}"><span class="w-kopfzeile"><b><span class="w-ki" aria-hidden="true">${icon("themen", 14)}</span>Themen</b><span class="w-ak">Alle ${MODS.length}</span></span>${MODS.slice(0, 4).map(m => `<span class="w-zeile2"><span class="w-mi${has3d(m.id) ? " o3d-mi" : ""}" style="--mc:${m.color}" aria-hidden="true">${modCover(m, 15)}</span><span>${m.title}</span><span class="w-pz">${modProgress(m.id)} %</span></span>`).join("")}</button>
+    <button class="w w-liste" data-go="themen" data-zoom style="${onColor(KACHEL.themen)}"><span class="w-kopfzeile"><b><span class="w-ki" aria-hidden="true">${icon("themen", 14)}</span>Themen</b><span class="w-ak">Alle ${MODS.length}</span></span>${MODS.slice(0, 4).map(m => `<span class="w-zeile2"><span class="w-mi" style="--mc:${m.color}" aria-hidden="true">${icon(m.icon, 15)}</span><span>${m.title}</span><span class="w-pz">${modProgress(m.id)} %</span></span>`).join("")}</button>
     <button class="w w-pille" data-go="trainieren" data-zoom style="${onColor(KACHEL.trainieren)}"><span class="w-pi" aria-hidden="true">${icon("reset", 16)}</span><span>Fehler wiederholen</span><b>${wrongN}</b></button>
   </div>
   ${howtoSeen ? "" : sec("So funktioniert's", [["Thema wählen und lesen", "Jedes Thema hat kurze Lernseiten, auf Wunsch in einfacher Sprache."], ["Üben", "Lernkarten und Fragen festigen das Wissen. Was du noch nicht kannst, kommt öfter dran."], ["Prüfen", "Die Probeprüfung zeigt dir, ob du für AP1 und AP2 bereit bist."]].map(([t, x], i) => `<div class="prow ig-info"><span class="pr-ic rund ig-num" style="--c:${tief(APPLE.blau)}">${i + 1}</span><span class="pr-t"><b>${t}</b><small>${x}</small></span></div>`).join("") + `<button class="prow ig-link" data-act="howto"><span class="pr-t"><b>Verstanden</b></span></button>`)}
@@ -6065,7 +5980,7 @@ function vThemen() {
   const seiten = MODS.reduce((n, m) => n + unitsOf(m)[1], 0);
   paint(`
   ${kopfZahlen("Fachrichtung Systemintegration", "Themen", [[`${overallProgress()} %`, "gelernt"], [MODS.length, "Themen"], [seiten, "Lernseiten"]])}
-  <div class="inseln">${MODS.map(m => { const [x, y] = unitsOf(m); return kategorieInsel({go:`modul-${m.id}`, c:m.color, cover:neuerLook() && laufCover(m.id) || modCover(m, 26), eye:m.ap, title:m.title, sub:m.sub, v:modProgress(m.id), links:`${x} von ${y} gelesen`, rechts:`${m.cards.length} Karten`}); }).join("")}</div>
+  <div class="inseln">${MODS.map(m => { const [x, y] = unitsOf(m); return kategorieInsel({go:`modul-${m.id}`, c:m.color, cover:icon(m.icon, 26), eye:m.ap, title:m.title, sub:m.sub, v:modProgress(m.id), links:`${x} von ${y} gelesen`, rechts:`${m.cards.length} Karten`}); }).join("")}</div>
   <p class="group-f kat-f">Die Inhalte orientieren sich an den Prüfungsbereichen der Ausbildungsverordnung.</p>`);
 }
 function vModul(id) {
@@ -6073,7 +5988,7 @@ function vModul(id) {
   actHandler = act => { if (act === "drill") { mix.mod = id; haptic("light"); go("heute"); } };
   const known = m.cards.filter(c => S.known.includes(c.id)).length, st = S.mq[id];
   paint(`
-  ${pageHero(m.color, {fig:LAUF.has(m.id) ? m.id : "", ic:modCover(m, 42, "o3d-hero"), title:m.title, en:m.ap, extra:`${heroBar(modProgress(id))}<p class="exam-note">${m.exam.replace(/ %/g, "\u00a0%")}</p><button class="btn btn-fill btn-lg cta" data-act="drill">${icon("mix", 20)} Thema üben</button>`})}
+  ${pageHero(m.color, {fig:m.id, ic:icon(m.icon, 42), title:m.title, en:m.ap, extra:`${heroBar(modProgress(id))}<p class="exam-note">${m.exam.replace(/ %/g, "\u00a0%")}</p><button class="btn btn-fill btn-lg cta" data-act="drill">${icon("mix", 20)} Thema üben</button>`})}
   ${easyIntro(m)}
   <div class="mod-tiles">
     ${modTile(`modul-${id}-karten`, "karten", "#0a84ff", "Lernkarten", `${known} von ${m.cards.length} gewusst`)}
@@ -6539,7 +6454,7 @@ function drawPz() {
   if (pz.phase === "intro") {
     setNav();
     paint(`
-    ${pageHero(pz.ap === "AP1" ? APPLE.orange : APPLE.pink, {fig:"timer", kicker:"Unter Prüfungsbedingungen", title:`Probeprüfung ${pz.ap}`, lede:`${PZ_COUNT} zufällige Fragen, ${PZ_MINUTES} Minuten, ohne Hinweise. Die Auswertung kommt erst am Ende.`, extra:`<p class="exam-note">Die echte Prüfung nutzt überwiegend offene Aufgaben. Diese Probe trainiert dein Wissen und dein Tempo, ersetzt alte Prüfungen aber nicht.</p><button class="btn btn-fill btn-lg cta" data-act="pz-start">Prüfung starten</button>`})}
+    ${pageHero(pz.ap === "AP1" ? APPLE.orange : APPLE.pink, {fig:"vorrat", kicker:"Unter Prüfungsbedingungen", title:`Probeprüfung ${pz.ap}`, lede:`${PZ_COUNT} zufällige Fragen, ${PZ_MINUTES} Minuten, ohne Hinweise. Die Auswertung kommt erst am Ende.`, extra:`<p class="exam-note">Die echte Prüfung nutzt überwiegend offene Aufgaben. Diese Probe trainiert dein Wissen und dein Tempo, ersetzt alte Prüfungen aber nicht.</p><button class="btn btn-fill btn-lg cta" data-act="pz-start">Prüfung starten</button>`})}
     <button class="cell with-badge" data-go="modul-wiso-unit-pruefung" style="border-radius:22px;background:var(--surface);border:1px solid var(--glass-edge)">${modIc(MOD.wiso)}<span class="cell-main"><span class="cell-sub">Gut zu wissen</span><span class="cell-title">Deine Abschlussprüfung</span></span>${icon("right", 16, "chev")}</button>`, {anim:false});
     return;
   }
@@ -6593,7 +6508,7 @@ function vOsi() {
     }
   };
   paint(`
-  ${pageHero(MOD.osi.color, {ic:neuerLook() ? "" : modCover(MOD.osi, 42, "o3d-hero"), title:"OSI-Modell", en:MOD.osi.ap, extra:`${heroBar(modProgress("osi"))}<p class="exam-note">${MOD.osi.exam.replace(/ %/g, "\u00a0%")}</p><button class="btn btn-fill btn-lg cta" data-act="drill">${icon("mix", 20)} Thema üben</button>`})}
+  ${pageHero(MOD.osi.color, {ic:neuerLook() ? "" : icon(MOD.osi.icon, 42), title:"OSI-Modell", en:MOD.osi.ap, extra:`${heroBar(modProgress("osi"))}<p class="exam-note">${MOD.osi.exam.replace(/ %/g, "\u00a0%")}</p><button class="btn btn-fill btn-lg cta" data-act="drill">${icon("mix", 20)} Thema üben</button>`})}
   ${easyIntro(MOD.osi)}
   ${streckeHTML()}
   <div class="stat-grid" style="margin:0">
@@ -6990,15 +6905,15 @@ function vTrainieren() {
   paint(`
   ${kopfZahlen("Üben und prüfen", "Trainieren", [[due, "fällig"], [wrongN, "Fehler"], [ITEMS.length, "Übungen"]])}
   <div class="inseln">
-    <button class="w w-weiter" data-go="heute" data-zoom style="${onColor(KACHEL.heute)}"><span class="w-zeile"><span class="w-cover" aria-hidden="true">${ic3d("mix", 26, "o3d-float")}</span><span class="w-text"><small class="w-eye">Tagesmix</small><b>${due ? `${due} fällig, dazu Neues` : "Karten und Fragen"}</b><span>Passend für dich ausgewählt</span></span><span class="w-play" aria-hidden="true">${icon("play", 18)}</span></span></button>
+    <button class="w w-weiter" data-go="heute" data-zoom style="${onColor(KACHEL.heute)}"><span class="w-zeile"><span class="w-cover" aria-hidden="true">${icon("mix", 26)}</span><span class="w-text"><small class="w-eye">Tagesmix</small><b>${due ? `${due} fällig, dazu Neues` : "Karten und Fragen"}</b><span>Passend für dich ausgewählt</span></span><span class="w-play" aria-hidden="true">${icon("play", 18)}</span></span></button>
     <div class="w-reihe">
-      <button class="w w-pruef" data-go="pruefung-ap1" data-zoom style="${onColor(APPLE.orange)}"><span class="w-pi${has3d("timer") ? " o3d-pi" : ""}" aria-hidden="true">${neuerLook() ? laufHTML("timer", "mini") : ic3d("timer", 20)}</span><b>AP1</b><small>${PZ_COUNT} Fragen · ${PZ_MINUTES} Min</small></button>
-      <button class="w w-pruef" data-go="pruefung-ap2" data-zoom style="${onColor(APPLE.pink)}"><span class="w-pi${has3d("timer") ? " o3d-pi" : ""}" aria-hidden="true">${neuerLook() ? laufHTML("timer", "mini") : ic3d("timer", 20)}</span><b>AP2</b><small>${PZ_COUNT} Fragen · ${PZ_MINUTES} Min</small></button>
+      <button class="w w-pruef" data-go="pruefung-ap1" data-zoom style="${onColor(APPLE.orange)}"><span class="w-pi" aria-hidden="true">${icon("timer", 20)}</span><b>AP1</b><small>${PZ_COUNT} Fragen · ${PZ_MINUTES} Min</small></button>
+      <button class="w w-pruef" data-go="pruefung-ap2" data-zoom style="${onColor(APPLE.pink)}"><span class="w-pi" aria-hidden="true">${icon("timer", 20)}</span><b>AP2</b><small>${PZ_COUNT} Fragen · ${PZ_MINUTES} Min</small></button>
     </div>
     ${wrongN ? `<button class="w w-pille" data-act="wrongmix" style="${onColor(KACHEL.trainieren)}"><span class="w-pi" aria-hidden="true">${icon("reset", 16)}</span><span>Fehler wiederholen</span><b>${wrongN}</b></button>` : ""}
     <section class="w w-liste w-themen" aria-label="Nach Thema üben" style="${onColor(KACHEL.themen)}">
       <span class="w-kopfzeile"><b><span class="w-ki" aria-hidden="true">${icon("themen", 14)}</span>Nach Thema üben</b><span>${MODS.length} Themen</span></span>
-      ${MODS.map(m => `<button class="w-zeile2 w-tap" data-go="modul-${m.id}"><span class="w-mi${has3d(m.id) ? " o3d-mi" : ""}" style="--mc:${m.color}" aria-hidden="true">${modCover(m, 15)}</span><span><b>${m.title}</b><small>${m.cards.length} Karten, ${m.questions.length} Fragen</small></span><span class="w-pz">${modProgress(m.id)} %</span>${icon("right", 14, "w-chev")}</button>`).join("")}
+      ${MODS.map(m => `<button class="w-zeile2 w-tap" data-go="modul-${m.id}"><span class="w-mi" style="--mc:${m.color}" aria-hidden="true">${icon(m.icon, 15)}</span><span><b>${m.title}</b><small>${m.cards.length} Karten, ${m.questions.length} Fragen</small></span><span class="w-pz">${modProgress(m.id)} %</span>${icon("right", 14, "w-chev")}</button>`).join("")}
     </section>
   </div>`);
 }
