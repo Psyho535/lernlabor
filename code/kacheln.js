@@ -1,13 +1,13 @@
 /*! IT-Lernlabor · © 2026 Alexander S. · Alle Rechte vorbehalten. Nutzung nur nach LICENSE. */
 /* Große flache Blöcke, die Dinge aus der App zeichnen: deine Themen als Ebenen, deine Woche, die Prüfung, Netzpläne.
-   Ebenen klappen als Ganzes auf, dazwischen fliegen die Blöcke auseinander und setzen sich neu zusammen.
+   Ebenen heben sich einzeln ab, dazwischen fliegen die Blöcke auseinander und setzen sich neu zusammen.
    Jede Ebene ist eine Platte mit einem Streifen vorn, auf dem ihr Name steht. Flach und ohne Licht, eigenes WebGL2 ohne Bibliothek.
    Kacheln.bild[name](w, h, daten) -> Liste [x, y, größe, farbe, takt, form, ebene] in Bildpunkten, Ursprung oben links
      farbe: Platz in der Palette, 0 ist die Platte einer Ebene
      takt:  0 bis 1 = wann die Welle den Block trifft, -1 = nie, 2 = heute dran, 3 bis 4 = fällt in dieser Reihenfolge herein,
             5 bis 6 = wie 0 bis 1, der Block wird dabei blau (ein Signal läuft durch)
      form:  0 = flach zum Betrachter, 1 = liegt in einer schrägen Ebene
-   Kacheln.neu(canvas) -> {bilder(listen), farben(palette), zeichne({stand, ein, zeit, wild, ebenen, fall, finger, boden}), groesse(), ende()} */
+   Kacheln.neu(canvas) -> {bilder(listen), farben(palette), zeichne({stand, ein, zeit, wild, ebenen, fall, finger, boden, oben}), groesse(), ende()} */
 (() => {
 "use strict";
 const GRUND = 0, VOLL = 1, BLASS = 2, MITTEL = 3, HEUTE = 4, FREI = 5;
@@ -60,16 +60,6 @@ const bild = {
     }
     return Object.assign(l, {fest:true});
   },
-  /* Dieselben Ebenen, aufgeklappt zu Tafeln nebeneinander. orte = [[x, y]] je Mitte. Gleiche Reihenfolge wie im Stapel */
-  tafeln({orte, s, n, ebenen}) {
-    const l = [], {p} = platte(s, n);
-    for (let e = ebenen.length - 1; e >= 0; e--) {
-      const [x, y] = orte[e], {voll, heute = 0} = ebenen[e];
-      l.push([x, y, s, GRUND, -1, 0, e]);
-      folge(n).forEach(([i, j, k]) => { l.push([x + (i - (n - 1) / 2) * p, y + (j - (n - 1) / 2) * p, p * .86, k < voll ? VOLL : k < voll + heute ? HEUTE : BLASS, -1, 0, e]); });
-    }
-    return Object.assign(l, {fest:true});
-  },
   /* Kopf eines Themas: ein Zeichen aus Blöcken auf der obersten Platte, darunter leere Platten */
   zeichen({name, x, y, s, luft, ebenen}) {
     const z = ZEICHEN[name], n = z.length, l = [], {p, o} = platte(s, n);
@@ -108,7 +98,7 @@ layout(location=0) in vec2 ecke;
 layout(location=1) in vec4 a; layout(location=2) in vec3 a2;
 layout(location=3) in vec4 b; layout(location=4) in vec3 b2;
 layout(location=5) in vec4 z;
-uniform float t, ein, zeit, wild, fall, breite; uniform vec2 feld, licht; uniform vec3 finger, boden, farbe[6]; uniform vec2 ebenen[8];
+uniform float t, ein, zeit, wild, fall, breite; uniform vec2 feld, licht; uniform vec3 finger, boden, farbe[6]; uniform vec4 ebenen[8]; uniform float oben;
 out vec2 q; out vec4 f; flat out float halb, rund;
 float glatt(float x){ x = clamp(x, 0., 1.); return x*x*x*(x*(6.*x - 15.) + 10.); }
 // Weiche Strömung: Nachbarn bekommen fast dieselbe Richtung
@@ -123,18 +113,18 @@ float welle(float takt, float tempo){ if (takt > 4.5) takt -= 5.; if (takt < -.5
 struct Platz { vec2 ort; float gr, deckt; mat2 lage; };
 Platz platz(vec4 p, vec3 q2, float tempo){
   if (q2.y < .5) return Platz(p.xy, p.z, 1., mat2(1.));
-  // Ebenen: jede hat ihren eigenen Hub, Blöcke heben sich mit der Welle, was heute dran ist, schwebt
-  vec2 e = ebenen[int(q2.z + .5)], ort = p.xy + vec2(0., e.x);
+  // Ebenen: jede hat ihren eigenen Versatz (hoch, Deckkraft, zur Seite, Größe der Blöcke), Blöcke heben sich mit der Welle, was heute dran ist, schwebt
+  vec4 e = ebenen[int(q2.z + .5)]; vec2 ort = p.xy + e.zx;
   float deckt = e.y;
-  // Nur die oberste Platte hat Platz nach oben. Darunter würden angehobene Blöcke bis auf dünne Striche verschwinden
-  ort.y -= p.z * (q2.z < .5 ? .34 : .05) * welle(p.w, tempo);
+  // Nur die oberste Platte (oben) hat Platz nach oben. Darunter würden angehobene Blöcke bis auf dünne Striche verschwinden
+  ort.y -= p.z * (q2.z < oben + .5 ? .34 : .05) * welle(p.w, tempo);
   if (p.w > 1.5 && p.w < 2.5) ort.y -= p.z * (.16 + .16 * sin(zeit * 2.6));
   if (p.w > 2.5 && p.w < 4.5) { float r = clamp((fall * 1.45 - (p.w - 3.)) / .45, 0., 1.), k = 1. - r; ort.y -= feld.y * .5 * k * k * k + p.z * .5 * sin(3.14159 * clamp((r - .72) / .28, 0., 1.)) ; deckt *= smoothstep(0., .25, r); }
-  return Platz(ort, p.z, deckt, mat2(.7071, .3536, -.7071, .3536));
+  return Platz(ort, unterlage(q2.x) ? p.z : p.z*e.w, deckt, mat2(.7071, .3536, -.7071, .3536));
 }
 void main(){
   bool la = unterlage(a2.x), lb = unterlage(b2.x), lage = la || lb;
-  // Fliegen (wild 1): die Bewegung läuft als Welle durch das Bild. Klappen (wild 0): Ebene für Ebene, die oberste zuerst
+  // Fliegen (wild 1): die Bewegung läuft als Welle durch das Bild. Verschieben (wild 0): Ebene für Ebene, die oberste zuerst
   float versatz = mix(a2.z / 6., clamp(z.w*.75 + z.x*.25, 0., 1.), wild);
   float u = glatt(t*1.55 - versatz*.55), h = 1. - glatt(ein*1.6 - versatz*.6);
   Platz pa = platz(a, a2, licht.x), pb = platz(b, b2, licht.y);
@@ -156,7 +146,7 @@ void main(){
   if (form < .5) gr *= 1. + .16*schein;
   float deckt = mix(pa.deckt, pb.deckt, u);
   // Platten bleiben, solange es auf beiden Seiten eine gibt, sonst verschwinden sie, sobald der neue Boden unter ihnen liegt
-  if (lage && !(la && lb)) { gr = vorn ? (la ? a.z : 0.) : (lb ? b.z : 0.); ort = vorn ? pa.ort : pb.ort; c = vorn ? farbe[int(a2.x + .5)] : farbe[int(b2.x + .5)]; deckt = vorn ? 1. - smoothstep(.02, .1, t) : smoothstep(.9, .98, t); }
+  if (lage && !(la && lb)) { gr = vorn ? (la ? a.z : 0.) : (lb ? b.z : 0.); ort = vorn ? pa.ort : pb.ort; c = vorn ? farbe[int(a2.x + .5)] : farbe[int(b2.x + .5)]; deckt = vorn ? pa.deckt*(1. - smoothstep(.02, .1, t)) : pb.deckt*smoothstep(.9, .98, t); }
   // Blöcke weichen dem Finger aus
   vec2 fd = ort - finger.xy; float fl = length(fd);
   if (!lage) ort += fd/(fl + .01) * 20. * finger.z * exp(-fl*fl/2600.);
@@ -180,7 +170,7 @@ void main(){
   o = vec4(f.rgb*a, a);
 }`;
 
-const RUHIG = Array.from({length:8}, () => [0, 1]);
+const RUHIG = Array.from({length:8}, () => [0, 1, 0, 1]);
 const glatt = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };
 function neu(canvas) {
   const g = canvas.getContext("webgl2", {alpha:true, antialias:false, premultipliedAlpha:true});
@@ -190,7 +180,7 @@ function neu(canvas) {
   g.attachShader(p, teil(g.VERTEX_SHADER, VS)); g.attachShader(p, teil(g.FRAGMENT_SHADER, FS)); g.linkProgram(p);
   if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));
   g.useProgram(p);
-  const U = Object.fromEntries(["t", "ein", "zeit", "wild", "fall", "breite", "feld", "licht", "finger", "farbe", "ebenen", "boden"].map(k => [k, g.getUniformLocation(p, k)]));
+  const U = Object.fromEntries(["t", "ein", "zeit", "wild", "fall", "breite", "feld", "licht", "finger", "farbe", "ebenen", "boden", "oben"].map(k => [k, g.getUniformLocation(p, k)]));
   const attr = (ort, buf, n, schritt, ab, je) => { g.bindBuffer(g.ARRAY_BUFFER, buf); g.enableVertexAttribArray(ort); g.vertexAttribPointer(ort, n, g.FLOAT, false, schritt, ab); g.vertexAttribDivisor(ort, je); };
   const eck = g.createBuffer(), rausch = g.createBuffer();
   g.bindBuffer(g.ARRAY_BUFFER, eck); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
@@ -233,11 +223,11 @@ function neu(canvas) {
       });
       g.bindBuffer(g.ARRAY_BUFFER, rausch); g.bufferData(g.ARRAY_BUFFER, z, g.STATIC_DRAW); attr(5, rausch, 4, 0, 0, 1);
     },
-    zeichne({stand = 0, ein = 1, zeit = 0, tempo = [], wild = 1, fall = 1, breite = 1, ebenen = RUHIG, finger = [0, 0, 0], boden = [0, 0, 0]}) {
+    zeichne({stand = 0, ein = 1, zeit = 0, tempo = [], wild = 1, fall = 1, breite = 1, ebenen = RUHIG, finger = [0, 0, 0], boden = [0, 0, 0], oben = 0}) {
       const n = stufen.length, k = Math.min(Math.max(0, n - 2), Math.max(0, Math.floor(stand))), m = Math.min(n - 1, k + 1), t = Math.min(1, Math.max(0, stand - k));
       if (paar !== k + ":" + m) { paar = k + ":" + m; attr(1, stufen[k], 4, 28, 0, 1); attr(2, stufen[k], 3, 28, 16, 1); attr(3, stufen[m], 4, 28, 0, 1); attr(4, stufen[m], 3, 28, 16, 1); }
       g.uniform1f(U.t, t); g.uniform1f(U.ein, ein); g.uniform1f(U.zeit, zeit); g.uniform2f(U.feld, W, H);
-      g.uniform1f(U.wild, wild); g.uniform1f(U.fall, fall); g.uniform1f(U.breite, breite); g.uniform2fv(U.ebenen, ebenen.flat());
+      g.uniform1f(U.wild, wild); g.uniform1f(U.fall, fall); g.uniform1f(U.breite, breite); g.uniform4fv(U.ebenen, ebenen.flat()); g.uniform1f(U.oben, oben);
       g.uniform2f(U.licht, tempo[k] || 0, tempo[m] || 0); g.uniform3f(U.finger, ...finger); g.uniform3f(U.boden, ...boden);
       g.clear(g.COLOR_BUFFER_BIT); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, zahl);
     },

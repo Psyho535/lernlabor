@@ -2953,7 +2953,7 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
 /* ===== Wiederholsystem: wann kommt die Aufgabe wieder ===== */
 .explain small.wieder{display:block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--label-2)}
 /* ===== Startseite: gelbe Bühne mit Platten ===== */
-.bk{--bk-h:calc(100svh - 62px - env(safe-area-inset-bottom,0px));position:relative;height:calc(var(--bk-h) + 290svh);--tinte:var(--pr-auf-gelb,#1b1605)}
+.bk{--bk-h:calc(100svh - 62px - env(safe-area-inset-bottom,0px));position:relative;height:calc(var(--bk-h) + var(--wege,3) * 88svh);--tinte:var(--pr-auf-gelb,#1b1605)}
 .bk-fest{position:sticky;top:0;height:var(--bk-h);overflow:clip;touch-action:pan-y;background:var(--pr-yellow,#ffc629);color:var(--tinte)}
 .bk-boden{position:absolute;inset:0;background:var(--bg);clip-path:polygon(0 0,0 0,0 0)}
 .bk-fest[data-von="grund"]{background:var(--bg)}
@@ -2967,6 +2967,14 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
 .bk-o p{margin-top:14px;font-size:16.5px;line-height:1.4;font-weight:450;max-width:26em;text-wrap:pretty}
 .bk-t:is([data-b="0"],[data-b="1"]) .bk-o p{display:none}
 .bk-woche{color:var(--label)}
+/* Eine Platte nach der anderen: große Zahl, was gelesen ist und was als Nächstes kommt */
+.bk-zahl .z{display:block;margin:4px 0 0 -.03em;font:700 var(--zg,150px)/.9 var(--f-display);letter-spacing:-.045em;white-space:nowrap}
+.bk-zahl .z i{margin-left:.06em;font-size:.53em;font-style:normal;letter-spacing:-.04em}
+.bk .bk-t[data-b="1"] .bk-zahl p{display:block;margin-top:clamp(10px,1.9svh,18px);min-height:2.7em}
+.bk-zahl p span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bk-zahl p i{display:inline-block;width:.68em;height:.68em;margin-right:.45em;border-radius:.16em;background:var(--pr-blue,#1e4fd8)}
+.bk:not(.still) .bk-wo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bk.still :is(.bk-zahl,.bk-zahl + .bk-u){display:none}
 .bk-u{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
 .bk-u .btn{pointer-events:auto}
 .bk-woche .bk-u{grid-auto-columns:minmax(0,1.35fr) minmax(0,1fr)}
@@ -2980,14 +2988,12 @@ html[data-boden="grund"] .bk-zahn{color:var(--label)}
 html[data-boden="grund"] .bk-punkte{color:var(--label)}
 .bk-punkte i{width:4px;height:4px;border-radius:2px;background:currentColor;opacity:.3;transition:height .3s,opacity .3s}
 .bk-punkte .an{height:18px;opacity:1}
-/* Schilder auf den Platten: gleiche Schräge wie die Platte, --u klappt sie auf */
+/* Schilder auf den Platten: gleiche Schräge wie die Platte */
 .schild{position:absolute;left:0;top:0;width:var(--s);height:var(--s);padding:0;border:0;background:none;color:var(--pr-ink,var(--label));font:650 var(--f)/1 var(--f-ui);letter-spacing:-.02em;white-space:nowrap;text-align:left;pointer-events:none;opacity:0}
 button.schild{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .schild > *{position:absolute;font-weight:inherit}
-.schild b{left:0;bottom:0;transform-origin:0 100%;transform:translate(calc(var(--sx) * (1 - var(--u,0))),calc(var(--sy) + (var(--ty) - var(--sy)) * var(--u,0))) scale(calc(1 + (var(--k) - 1) * var(--u,0)))}
-.schild span{left:100%;bottom:0;transform-origin:0 100%;font-variant-numeric:tabular-nums;transform:translate(calc(var(--px) + (0px - var(--w) - var(--px)) * var(--u,0)),calc(var(--py) + (var(--ty) - var(--py)) * var(--u,0))) rotate(calc(-90deg * (1 - var(--u,0)))) scale(calc(1 + (var(--k) - 1) * var(--u,0)))}
-.schild.unten{color:var(--tinte)}
-.schild.unten span{font-weight:500}
+.schild b{left:0;bottom:0;transform-origin:0 100%;transform:translate(var(--sx),var(--sy))}
+.schild span{left:100%;bottom:0;transform-origin:0 100%;font-variant-numeric:tabular-nums;transform:translate(var(--sy),var(--py)) rotate(-90deg);opacity:var(--proz,1)}
 /* Tinte auf Gelb: der Knopf für das Wichtigste */
 html:root[data-look="pro"] :is(.btn-ink,.btn-gelb,.btn-leer){display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 20px;border:0!important;border-radius:14px!important;font:600 18px/1.15 var(--f-ui);letter-spacing:-.015em;text-align:left;white-space:nowrap}
 html:root[data-look="pro"] .btn-ink{background:#15130a!important;color:#fff!important}
@@ -4554,17 +4560,15 @@ function leinwand(el, bild) {
   k.finger = dt => { f.kraft += (f.ziel - f.kraft) * (1 - Math.pow(.86, dt / 16.7)); return [f.x, f.y, f.kraft]; };
   return k;
 }
-/* Schild auf einer Platte: links der Name, rechts die Prozente, beide liegen in der Ebene. Klappt die Platte auf (u = 1),
-   klappen sie mit und stehen darunter. Gerechnet wird wie im Shader, darum kleben sie an ihrer Platte. */
-function schildLage(b, x, y, s, ts, u) {
-  const g = (s + (ts - s) * u) / s, m = (v, z) => ((v + (z - v) * u) * g).toFixed(4);
-  b.style.transform = `matrix(${m(.7071, 1)},${m(.3536, 0)},${m(-.7071, 0)},${m(.3536, 1)},${(x - s / 2).toFixed(1)},${(y - s / 2).toFixed(1)})`;
+/* Schild auf einer Platte: links der Name, rechts die Prozente, beide liegen in der Ebene. Gerechnet wird wie im Shader,
+   darum kleben sie an ihrer Platte. m = Maßstab, wenn die Platte gerade größer oder kleiner ist als beim Messen */
+function schildLage(b, x, y, s, m = 1) {
+  const a = (.7071 * m).toFixed(4), c = (.3536 * m).toFixed(4);
+  b.style.transform = `matrix(${a},${c},-${a},${c},${(x - s / 2).toFixed(1)},${(y - s / 2).toFixed(1)})`;
 }
-/* Maße der Schilder: --f Schriftgröße auf der Platte, --k Vergrößerung für die aufgeklappte Tafel */
-function schildMass(el, schilder, s, n, ts = s, schrift = 0) {
-  const {steg, o, p} = Kacheln.platte(s, n), f = steg * .56, k = schrift ? schrift / f * s / ts : 1;
-  Object.entries({"--s":s + "px", "--f":f + "px", "--k":k, "--sx":s / 2 + o - p * .43 + "px", "--sy":-steg * .3 + "px", "--px":-steg * .3 + "px", "--py":-steg * 1.35 + "px", "--ty":f * k * 1.42 + "px"}).forEach(([n, v]) => el.style.setProperty(n, v));
-  schilder.forEach(b => b.style.setProperty("--w", b.lastElementChild.offsetWidth * k + "px"));
+function schildMass(el, s, n) {
+  const {steg, o, p} = Kacheln.platte(s, n);
+  Object.entries({"--s":s, "--f":steg * .56, "--sx":s / 2 + o - p * .43, "--sy":-steg * .3, "--py":-steg * 1.35}).forEach(([k, v]) => el.style.setProperty(k, v + "px"));
 }
 /* Kopf eines Themas: Auf der obersten Platte liegt das Zeichen des Themas, ein Signal läuft hindurch.
    Beim Scrollen gehen die Platten darunter auseinander. */
@@ -4582,7 +4586,7 @@ function kopfKacheln(el) {
       d.x = breit ? Math.min(k.w * .735, k.w / 2 + 420) : Math.max(10 + d.s * .7071, k.w - d.s * .57); d.y = breit ? Math.max(96, (k.h - d.s * .7071) * .42) + d.s * .3536 : 26 + d.s * .3536;
       d.luft = d.s * .13;
       k.bilder([Kacheln.bild.zeichen({name:id, x:d.x, y:d.y, s:d.s, luft:d.luft, ebenen:E})]);
-      schildMass(el, [schild], d.s, 11);
+      schildMass(el, d.s, 11);
       // Der Text daneben endet vor der linken Ecke der Platten
       if (breit) el.parentNode.style.setProperty("--tb", d.x - d.s * .7071 - el.parentNode.getBoundingClientRect().left - 20 + "px");
     }
@@ -4591,7 +4595,7 @@ function kopfKacheln(el) {
     const ebenen = d.schritt(dt);
     for (let e = 0; e < E; e++) ebenen[e][0] += e * d.s * .13 * x.ist - x.ist * d.s * .06;
     k.zeichne({zeit:x.zeit, tempo:[TEMPO[id], 0], ebenen, finger:k.finger(dt)});
-    schildLage(schild, d.x, d.y + ebenen[0][0], d.s, d.s, 0);
+    schildLage(schild, d.x, d.y + ebenen[0][0], d.s);
     schild.style.opacity = ebenen[0][1];
     return true;
   };
@@ -6130,9 +6134,9 @@ const openCurve = pts => {
 let homeSel = null, accObs = null;
 const DAY_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 /* ---------------- Startseite im neuen Design ----------------
-   Eine gelbe Bühne mit vier Szenen aus denselben Blöcken: die Runde für heute vor dem Stapel deiner Themen, die Platten
-   aufgeklappt als Übersicht, deine Woche und die Prüfung mit einem Block je Frage. Beim Scrollen geht eine in die andere über,
-   dazwischen wächst eine Platte aus der Mitte und wird zum neuen Boden.
+   Eine gelbe Bühne mit vier Szenen aus denselben Blöcken: die Runde für heute vor dem Stapel deiner Themen, dann hebt sich
+   eine Platte nach der anderen ab und zeigt ihr Thema, deine Woche und die Prüfung mit einem Block je Frage.
+   Beim Scrollen geht eine in die andere über, dazwischen wächst eine Platte aus der Mitte und wird zum neuen Boden.
    Ohne WebGL2 oder mit „Animationen aus“ stehen die vier Abschnitte einfach untereinander. */
 function startNeu(d) {
   const {vals, ti, heute, streak, summe, due} = d, p = rundenPlan(), {themen} = bkDaten;
@@ -6140,13 +6144,14 @@ function startNeu(d) {
   const teile = [p.alt.length ? `${p.alt.length} wiederholen` : "", p.lesen ? "kurz lesen" : "", p.neu.length ? `${p.neu.length} Aufgaben lösen` : ""].filter(Boolean).join(", ");
   const knopf = (ziel, text, art = "btn-ink") => `<button class="btn ${art}" data-go="${ziel}"><span>${text}</span>${icon("pfeil", 22)}</button>`;
   actHandler = act => {
+    if (act === "ueben") { mix.mod = themen[bkDaten.wahl || 0].id; haptic("light"); go("heute"); return; }
     if (act !== "howto") return;
     howtoSeen = true; haptic("light");
     try { localStorage.setItem("itlernlabor.howto", "1"); } catch (e) {}
     const h = view.querySelector(".bk-hilfe"); if (h) h.remove();
   };
   paint(`
-  <section class="bk" data-lauf="kacheln" aria-label="Dein Lernstand">
+  <section class="bk" data-lauf="kacheln" style="--wege:${3 + BK_SCHRITT * (themen.length - 1)}" aria-label="Dein Lernstand">
     <div class="bk-fest">
       <i class="bk-boden" aria-hidden="true"></i>
       <canvas class="bk-bild" aria-hidden="true"></canvas>
@@ -6156,7 +6161,9 @@ function startNeu(d) {
         <div class="bk-u">${knopf("runde", rundeOffen() ? "Runde fortsetzen" : "Runde starten")}</div>
       </article>
       <article class="bk-t" data-b="1">
-        <div class="bk-o"><small>Deine Themen</small><h2>Wo du stehst</h2><p>Je mehr du von einem Thema kannst, desto gelber wird seine Platte.</p></div>
+        <div class="bk-o bk-wo"><small>Deine Themen</small><h2>Wo du stehst</h2><p>Je mehr du von einem Thema kannst, desto gelber wird seine Platte.</p></div>
+        <div class="bk-o bk-zahl" aria-hidden="true"><small></small><b class="z"><span></span><i>%</i></b><p><span></span><span></span></p></div>
+        <div class="bk-u"><button class="btn btn-ink" data-act="ueben"><span></span>${icon("pfeil", 22)}</button></div>
       </article>
       <article class="bk-t bk-woche" data-b="2">
         <div class="bk-o"><small>Diese Woche${streak > 1 ? `, ${streak} Tage in Folge` : ""}</small><h2>${summe ? `${nf(summe)} ${summe === 1 ? "Aufgabe" : "Aufgaben"}` : "Noch keine Aufgaben"}</h2><p>${noch > 0 ? `Heute noch ${noch} bis zum Tagesziel.` : "Dein Tagesziel für heute ist geschafft."}${due ? ` ${due} ${due === 1 ? "Aufgabe ist" : "Aufgaben sind"} zum Wiederholen fällig.` : ""}</p></div>
@@ -6191,25 +6198,30 @@ function ebenenStapel(zahl, wahl) {
       d.sicht[e] = klemm(r * 4);
       d.fall[e] = -k * k * k * d.s * 1.1 + Math.sin(3.14159 * klemm((r - .62) / .38)) * d.s * .03;
     }
-    return Array.from({length:8}, (_, e) => e < zahl ? [d.hub[e] + d.fall[e], d.sicht[e]] : [0, 1]);
+    return Array.from({length:8}, (_, e) => e < zahl ? [d.hub[e] + d.fall[e], d.sicht[e], 0, 1] : [0, 1, 0, 1]);
   };
   d.mitte = e => d.y + d.luft * e + d.hub[e] + d.fall[e];
   return d;
 }
-const EB_N = 6, BREIT = matchMedia("(min-width:640px) and (min-aspect-ratio:6/5)");
+/* Blöcke je Seite einer Platte und wie weit man für die nächste Platte scrollt, 1 = von einer Szene zur nächsten */
+const EB_N = 4, BK_SCHRITT = .42, BREIT = matchMedia("(min-width:640px) and (min-aspect-ratio:6/5)");
 /* Große Überschrift: so groß wie möglich, aber kein Wort ragt hinaus und sie bleibt unter der erlaubten Höhe */
 function grossSetzen(h, max, hoehe) {
   let g = Math.round(max);
   h.style.fontSize = g + "px";
   while (g > 30 && (h.scrollWidth > h.clientWidth + 1 || h.offsetHeight > hoehe)) h.style.fontSize = (g -= 2) + "px";
 }
+/* Abstand unter der schwebenden Platte und zwischen den übrigen, als Teil der Kantenlänge. Eng = man sieht nur den Streifen mit dem Namen */
+const SPALT = .3, ENG = .084;
 let bkDaten = null;
 function startKacheln(el) {
   const fest = el.firstElementChild, bild = fest.querySelector("canvas"), boden = fest.querySelector(".bk-boden"), punkte = [...fest.querySelectorAll(".bk-punkte i")], tageEl = fest.querySelector(".bk-tage");
   const texte = [...fest.querySelectorAll("[data-b]")], n = texte.length, namen = [...fest.querySelectorAll(".eb-n")], T = namen.length;
+  const [art, zahl, satz, nun] = [".bk-zahl small", ".bk-zahl .z span", ".bk-zahl p span", ".bk-zahl p span + span"].map(s => fest.querySelector(s)), ueben = fest.querySelector("[data-act=ueben] span");
   const k = bkDaten && leinwand(fest, bild);
   if (!k) { el.classList.add("still"); return null; }
-  const x = {ist:0, jetzt:-1, zeit:0, w:0, h:0, orte:[], ts:0, grund:null}, d = ebenenStapel(T, 0), {ebenen} = bkDaten;
+  const x = {ist:0, thema:0, jetzt:-1, zeigt:-1, zeit:0, w:0, h:0, grund:null}, d = ebenenStapel(T, 0), q = {x:0, y:0, s:1}, {ebenen, stand} = bkDaten;
+  bkDaten.wahl = 0;
   bild.addEventListener("webglcontextlost", () => { if (el.isConnected) { el.classList.add("still"); x.tot = true; } });
   namen.forEach((b, e) => ["pointerenter", "pointerdown"].forEach(a => b.addEventListener(a, () => { if (x.ist < .1) { d.wahl = e; laufAn(); } })));
   fest.addEventListener("pointerleave", () => { d.wahl = 0; });
@@ -6220,9 +6232,10 @@ function startKacheln(el) {
     if (breit) { d.s = Math.min(W * .48, H * .8); d.x = W * .735; }
     const tb = breit ? d.x - d.s * .7071 - rand - 16 : W - rand * 2;
     fest.style.setProperty("--tb", tb + "px"); fest.style.setProperty("--tr", rand + "px");
-    texte.forEach(t => grossSetzen(t.querySelector("h1,h2"), breit ? Math.min(W * .0735, H * .16, 150) : Math.min(W * .182, H * .1, 104), breit ? H * .5 : t.dataset.b === "1" && H < 680 ? H * .13 : H * .3));
-    // Was zwischen Überschrift und Knöpfen frei ist, am PC die Fläche rechts neben dem Text
-    const frei = texte.map(t => { const o = t.querySelector(".bk-o"), u = t.querySelector(".bk-u"); return breit ? {x:rand + tb + 24, y:leiste + 24, b:W - rand * 2 - tb - 24, h:H - leiste - 54} : {x:rand, y:o.offsetTop + o.offsetHeight + 18, b:W - rand * 2, h:(u ? u.offsetTop - 18 : H - 16) - o.offsetTop - o.offsetHeight - 18}; });
+    texte.forEach((t, i) => { if (i !== 1) grossSetzen(t.querySelector("h1,h2"), breit ? Math.min(W * .0735, H * .16, 150) : Math.min(W * .182, H * .1, 104), breit ? H * .5 : H * .3); });
+    fest.style.setProperty("--zg", Math.min(breit ? Math.min(tb * .43, H * .3) : Math.min(W * .405, H * .2), stand.some(s => s.v > 99) ? tb * .36 : 999) + "px");
+    // Was zwischen Text und Knöpfen frei ist, am PC die Fläche rechts neben dem Text
+    const frei = texte.map(t => { const o = t.querySelector(".bk-zahl") || t.querySelector(".bk-o"), u = t.querySelector(".bk-u"); return breit ? {x:rand + tb + 24, y:leiste + 24, b:W - rand * 2 - tb - 24, h:H - leiste - 54} : {x:rand, y:o.offsetTop + o.offsetHeight + 18, b:W - rand * 2, h:u.offsetTop - 36 - o.offsetTop - o.offsetHeight}; });
     // Stapel: am Handy zwischen Überschrift und Knopf, rechts angeschnitten
     if (breit) { d.y = Math.max(H * .37, leiste - 2 + d.s * .3536); d.luft = Math.min(d.s * .133, (H - d.s * .085 - d.y) / (T - 1)); }
     else {
@@ -6230,58 +6243,80 @@ function startKacheln(el) {
       d.s = Math.min(W * .954, (unten - f.y) / .95); d.x = 10 + d.s * .7071;
       d.y = f.y + 4 + d.s * .3536; d.luft = Math.min(d.s * .155, (unten - d.y) / (T - 1)); d.y += Math.max(0, unten - d.y - d.luft * (T - 1)) * .5;
     }
-    // Tafeln: so groß es geht, zwei oder drei nebeneinander, Name und Prozent stehen darunter
-    // Die Schrift passt sich an, damit Name und Prozent nebeneinander Platz haben
-    const f = frei[1], em = parseFloat(getComputedStyle(namen[0]).fontSize), lang = Math.max(...namen.map(b => (b.firstElementChild.offsetWidth + b.lastElementChild.offsetWidth) / em)) + .5;
-    let schrift = breit ? 17 : 15.5;
-    const zeile = schrift * 1.42 + (breit ? 26 : 14), lx = breit ? 28 : 16;
-    const {s, sp, ze} = [2, 3].map(sp => { const ze = Math.ceil(T / sp); return {sp, ze, s:Math.min((f.b - (sp - 1) * lx) / sp, f.h / ze - zeile, 300)}; }).sort((a, b) => b.s - a.s)[0];
-    x.ts = s; schrift = Math.min(schrift, s / lang);
-    const x0 = f.x + (f.b - s * sp - lx * (sp - 1)) * (breit ? 1 : .5) + s / 2, y0 = f.y + (f.h - ze * (s + zeile) + zeile - schrift * 1.42) / 2 + s / 2;
-    x.orte = namen.map((_, e) => [x0 + (e % sp) * (s + lx), y0 + Math.floor(e / sp) * (s + zeile)]);
-    schildMass(fest, namen, d.s, EB_N, s, schrift);
+    schildMass(fest, d.s, EB_N);
+    // Eine Platte nach der anderen: Die oberste schwebt, darunter liegt die nächste, der Rest dicht gestapelt
+    const f = frei[1], hoch = .7071 + SPALT + (T - 2) * ENG;
+    q.s = breit ? Math.min(W * .44, f.h / hoch) : Math.min(W * .954, (f.h + 8) / hoch);
+    q.x = breit ? W * .735 : Math.max(10 + q.s * .7071, W * .56); q.y = f.y + (f.h - hoch * q.s) * .5 + q.s * .3536;
     // Woche: Säulen mit den Wochentagen darunter
-    const w = frei[2], wh = w.h - 46, wo = Kacheln.bild.woche(w.b, wh, bkDaten.woche), hoch = Math.min(...wo.map(p => p[1] - p[2] / 2)), wy = w.y - hoch / 2;
+    const w = frei[2], wh = w.h - 46, wo = Kacheln.bild.woche(w.b, wh, bkDaten.woche), wy = w.y - Math.min(...wo.map(p => p[1] - p[2] / 2)) / 2;
     Object.assign(tageEl.style, {left:w.x + "px", width:w.b + "px", top:wy + wh + 8 + "px"});
-    const q = frei[3], pr = Kacheln.bild.pruefung(q.b, q.h, {fragen:PZ_COUNT}), hin = (l, a, b) => l.map(p => [p[0] + a, p[1] + b, ...p.slice(2)]);
-    k.bilder([Kacheln.bild.stapel({x:d.x, y:d.y, s:d.s, luft:d.luft, n:EB_N, ebenen}), Kacheln.bild.tafeln({orte:x.orte, s, n:EB_N, ebenen}), hin(wo, w.x, wy), hin(pr, q.x, q.y)]);
+    const p = frei[3], pr = Kacheln.bild.pruefung(p.b, p.h, {fragen:PZ_COUNT}), hin = (l, a, b) => l.map(p => [p[0] + a, p[1] + b, ...p.slice(2)]);
+    // Auf jeder Platte ist blau, was als Nächstes drankommt
+    const naechste = ebenen.map((e, i) => i && stand[i].nun ? {...e, heute:1} : e);
+    k.bilder([Kacheln.bild.stapel({x:d.x, y:d.y, s:d.s, luft:d.luft, n:EB_N, ebenen}), Kacheln.bild.stapel({x:q.x, y:q.y, s:q.s, luft:0, n:EB_N, ebenen:naechste}), hin(wo, w.x, wy), hin(pr, p.x, p.y)]);
   };
-  // Die Schilder kleben an ihren Platten und klappen mit ihnen auf
-  const beschriften = () => {
-    const weg = klemm(1 - (x.ist - 1) * 6), klapp = klemm(x.ist);
-    namen.forEach((b, e) => {
-      const u = Kacheln.glatt(klapp * 1.55 - e / 6 * .55), [tx, ty] = x.orte[e], my = d.mitte(e);
-      schildLage(b, d.x + (tx - d.x) * u, my + (ty - my) * u, d.s, x.ts, u);
-      b.style.setProperty("--u", u.toFixed(3));
-      b.style.opacity = (d.sicht[e] * weg * (e ? klemm(1.6 - 2.6 * Math.sin(Math.PI * u)) : 1)).toFixed(2);
-      b.classList.toggle("unten", u > .55);
-      b.style.visibility = weg > .02 ? "visible" : "hidden";
+  // Wo Platte e liegt, wenn das Thema th vorn ist: Die davor sind nach rechts oben abgehoben, die danach rücken nach.
+  // Verdeckte Platten sind leer, ihre Blöcke kommen erst, wenn sie an der Reihe sind
+  const lage = (e, th) => {
+    const r = e - th, tiefe = v => SPALT * Math.min(v, 1) + ENG * Math.max(v - 1, 0), mitte = (tiefe(T - 1) - tiefe(T - 1 - th)) * .5, k = klemm(-r), w = k * k * (1.6 - .6 * k) * 1.25;
+    return [((r > 0 ? tiefe(r) : 0) + mitte - w * .3536) * q.s, 1 - weich((k - .4) / .55), w * .7071 * q.s, 1 - weich((r - 1) / .7)];
+  };
+  // Beides zusammen: Beim ersten Übergang wandert Platte für Platte in die neue Ordnung, der Shader rechnet mit derselben Kurve
+  const ordnen = hub => {
+    const klapp = klemm(x.ist), weg = klemm(1 - (x.ist - 1) * 7);
+    fest.style.setProperty("--proz", klemm(1 - klapp * 3).toFixed(2));
+    return hub.map((h, e) => {
+      if (e >= T) return h;
+      const u = Kacheln.glatt(klapp * 1.55 - e / 6 * .55), z = lage(e, x.thema), l = [h[0] + (z[0] - h[0]) * u, h[1] * (1 + (z[1] - 1) * u), z[2] * u, 1 + (z[3] - 1) * klemm(u * 3)];
+      const b = namen[e], s = d.s + (q.s - d.s) * u, ax = d.x, ay = d.y + d.luft * e, o = l[1] * weg;
+      schildLage(b, ax + (q.x - ax) * u + l[2], ay + (q.y - ay) * u + l[0], d.s, s / d.s);
+      b.style.opacity = o.toFixed(2);
+      b.style.visibility = o > .02 ? "visible" : "hidden";
+      return l;
     });
   };
-  // Jedes Bild ruht kurz, dazwischen bewegen sich die Blöcke
-  const stand = p => { const u = klemm(p) * (n - 1), i = Math.min(n - 2, Math.floor(u)); return i + klemm((u - i - .14) / .72); };
+  // Die Zahl zählt beim Scrollen mit, der Rest wechselt in der Mitte zwischen zwei Platten
+  const erzaehlen = () => {
+    const a = Math.min(T - 1, Math.floor(x.thema)), b = Math.min(T - 1, a + 1), j = Math.round(x.thema), v = stand[a].v + (stand[b].v - stand[a].v) * weich(x.thema - a), an = weich((x.ist - .5) / .45);
+    const da = klemm((.5 - Math.abs(x.thema - j)) * 7).toFixed(2), wert = String(Math.round(v * (x.ist < 1 ? an : 1)));
+    if (zahl.textContent !== wert) zahl.textContent = wert;
+    [art, satz.parentNode].forEach(e => { e.style.opacity = da; });
+    if (j === x.zeigt) return;
+    if (x.zeigt >= 0 && x.ist > .5) haptic("select");
+    x.zeigt = bkDaten.wahl = j;
+    const s = stand[j];
+    art.textContent = s.name; satz.textContent = s.gelesen; ueben.textContent = `${s.name} üben`;
+    nun.innerHTML = s.nun ? `<i></i>Als Nächstes: ${s.nun}` : "Jetzt nur noch üben";
+  };
+  // Der Weg beim Scrollen: Startbild, eine Platte nach der anderen, Woche, Prüfung. Jedes Bild ruht kurz
+  const ruhe = (v, r) => klemm((v - r) / (1 - 2 * r)), weg = (T - 1) * BK_SCHRITT;
+  const ziele = p => {
+    const v = klemm(p) * (n - 1 + weg), t = klemm(v - 1, 0, weg) / BK_SCHRITT, i = Math.min(T - 2, Math.floor(t)), s = v < 1 ? v : Math.max(1, v - weg), j = Math.min(n - 2, Math.floor(s));
+    return [j + ruhe(s - j, .13), i + ruhe(t - i, .16)];
+  };
   x.takt = (r, dt) => {
     if (x.tot || r.bottom < 0) return false;
-    if (x.w !== innerWidth || x.h !== fest.clientHeight) { x.w = innerWidth; x.h = fest.clientHeight; bauen(); }
-    const ziel = stand(-r.top / Math.max(1, r.height - fest.offsetHeight));
+    if (x.w !== innerWidth || x.h !== fest.clientHeight) { x.w = innerWidth; x.h = fest.clientHeight; erzaehlen(); bauen(); }
+    const [ziel, thema] = ziele(-r.top / Math.max(1, r.height - fest.offsetHeight)), f = 1 - Math.pow(.86, dt / 16.7);
     x.zeit += dt / 1000;
     const alt = x.ist;
-    x.ist += (ziel - x.ist) * (1 - Math.pow(.86, dt / 16.7));
+    x.ist += (ziel - x.ist) * f; x.thema += (thema - x.thema) * f;
     if (Math.abs(ziel - x.ist) < .0006) x.ist = ziel;
+    if (Math.abs(thema - x.thema) < .0006) x.thema = thema;
     if (x.ist > .1) d.wahl = 0;
     // Bodenwechsel: Erst wächst die neue Platte aus der Mitte, dann fliegen die Blöcke darauf los
-    const i = Math.min(n - 2, Math.floor(x.ist)), t = x.ist - i, W = k.w, H = k.h, r0 = i ? Kacheln.glatt(t / .34) * (W * .7072 + H * 1.415) : 0;
-    const f = k.finger(dt), hub = d.schritt(dt);
-    if (x.ist < 1) f[2] = 0;
-    k.zeichne({stand:i ? i + klemm((t - .24) / .76) : t, zeit:x.zeit, wild:i ? 1 : 0, tempo:[TEMPO.stapel, 0, 0, .1], ebenen:hub, finger:f, breite:x.ist > 1 ? .5 : 1, boden:i === 2 ? [W / 2, H / 2, r0] : [0, 0, 0]});
-    beschriften();
+    const i = Math.min(n - 2, Math.floor(x.ist)), t = x.ist - i, W = k.w, H = k.h, r0 = i ? Kacheln.glatt(t / .34) * (W * .7072 + H * 1.415) : 0, finger = k.finger(dt);
+    if (x.ist <= 1) finger[2] = 0;
+    k.zeichne({stand:i ? i + klemm((t - .24) / .76) : t, zeit:x.zeit, wild:i ? 1 : 0, tempo:[TEMPO.stapel, TEMPO.stapel, 0, .1], ebenen:ordnen(d.schritt(dt)), finger, breite:x.ist > 2 ? .5 : 1, boden:i === 2 ? [W / 2, H / 2, r0] : [0, 0, 0], oben:Math.round(x.thema)});
+    if (x.ist > 0 && x.ist < 2) erzaehlen();
     if (alt !== x.ist || x.jetzt < 0) {
       fest.dataset.von = i === 2 ? "grund" : "gelb";
       boden.style.clipPath = `polygon(50% ${(H / 2 - r0 * .3536).toFixed(1)}px,${(W / 2 + r0 * .7071).toFixed(1)}px 50%,50% ${(H / 2 + r0 * .3536).toFixed(1)}px,${(W / 2 - r0 * .7071).toFixed(1)}px 50%)`;
       const grund = i === 1 ? t > .22 : i === 2 && t < .22;
       if (grund !== x.grund) { x.grund = grund; document.documentElement.dataset.boden = grund ? "grund" : "gelb"; statusFarbe(); }
       texte.forEach((t, i) => {
-        const a = x.ist - i, o = klemm(1 - Math.abs(a) * 4);
+        const a = x.ist - i, o = klemm(1.15 - Math.abs(a) * 3.4);
         t.style.opacity = o.toFixed(3);
         t.style.transform = `translate3d(0,${(-a * 90).toFixed(1)}px,0)`;
         t.style.visibility = o > .02 ? "visible" : "hidden";
@@ -6312,13 +6347,13 @@ function ertragEbene(el) {
       for (let e = E - 1; e >= 0; e--) { l.push([d.x, d.y + d.luft * e, d.s, 0, -1, 1, e]); orte.forEach(([i, j]) => l.push([...ort(e, i, j), 2, -1, 1, e])); }
       erg.map((ok, i) => [ok, i]).sort((a, b) => b[1] - a[1]).forEach(([ok, i]) => { l.push([...ort(0, ...orte[i]), ok ? 1 : 3, 3 + i / erg.length, 1, 0]); });
       k.bilder([Object.assign(l, {fest:true})]);
-      schildMass(el, [schild], d.s, n);
+      schildMass(el, d.s, n);
     }
     x.zeit += dt / 1000;
     const fall = klemm((x.zeit - 1) / (.7 + erg.length * .11)), da = Math.floor(fall * 1.12 * erg.length), ebenen = d.schritt(dt);
     if (da > x.tick) { x.tick = da; haptic("select"); }
     k.zeichne({zeit:x.zeit, fall, ebenen});
-    schildLage(schild, d.x, d.mitte(0), d.s, d.s, 0);
+    schildLage(schild, d.x, d.mitte(0), d.s);
     schild.style.opacity = d.sicht[0];
     return true;
   };
@@ -6349,7 +6384,10 @@ function vStart() {
     // Das Thema von heute liegt obenauf
     const plan = rundenPlan(), alle = EB_N * EB_N, themen = [plan.m, ...MODS.filter(m => m !== plan.m)];
     bkDaten = {themen, woche:{werte:vals, heute:ti, ziel:DAY_GOAL},
-      ebenen:themen.map(m => { const v = modProgress(m.id), voll = v ? Math.max(1, Math.floor(v / 100 * alle)) : 0; return {voll, heute:m === plan.m ? Math.min(2, alle - voll) : 0}; })};
+      ebenen:themen.map(m => { const v = modProgress(m.id), voll = v ? Math.max(1, Math.floor(v / 100 * alle)) : 0; return {voll, heute:m === plan.m ? Math.min(2, alle - voll) : 0}; }),
+      // Was in einem Thema als Nächstes drankommt
+      stand:themen.map(m => { const [a, b] = unitsOf(m), nun = m.osi ? LAYERS.find(l => !S.learned[l.n]) : m.units.find(u => !S.unitsDone[`${m.id}.${u.id}`]);
+        return {id:m.id, name:KURZ[m.id] || m.title, v:modProgress(m.id), gelesen:a === b ? `Alle ${b} Seiten gelesen` : `${a} von ${b} Seiten gelesen`, nun:nun ? nun.de || nun.title : ""}; })};
     startNeu({vals, ti, heute, streak, summe, due, dateTxt});
     return;
   }
