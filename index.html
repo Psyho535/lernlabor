@@ -2972,6 +2972,54 @@ img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;poi
 .w-pi.o3d-pi{background:none!important;width:50px;height:50px;margin:-6px 0 -4px -6px}
 .w-pi.o3d-pi .o3d{width:50px;height:50px;filter:drop-shadow(0 5px 6px rgba(0,0,0,.32));transition:transform .5s var(--ease-spring);animation:o3dIn .8s var(--ease-spring) .12s backwards}
 .w-pruef:active .o3d-pi .o3d{transform:rotate(-18deg) scale(.9);transition-duration:.12s}
+/* ===== 3D-Schichtenturm: Glasplatten in echtem 3D, Licht folgt der Drehung, Paket mit Header-Ringen ===== */
+.t3-card{padding:0 0 18px!important;overflow:hidden;display:flex;flex-direction:column;align-items:stretch}
+.t3-stage{position:relative;height:350px;perspective:980px;perspective-origin:50% 38%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.t3-stage:active{cursor:grabbing}
+.t3-floor{position:absolute;left:50%;top:298px;width:250px;height:46px;margin-left:-125px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.42),transparent);filter:blur(4px);transition:background .5s}
+.t3-stage.wire .t3-floor{background:radial-gradient(closest-side,color-mix(in srgb,var(--p-teal) 70%,transparent),transparent);animation:t3wire .6s ease-in-out infinite alternate}
+@keyframes t3wire{to{transform:scaleX(1.2);opacity:.6}}
+.t3-scene{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(var(--rx,-20deg)) rotateY(var(--ry,-34deg))}
+.t3-l{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;outline:none;cursor:pointer;
+  transform:translateY(var(--y)) rotateY(calc(-1 * var(--ry,0deg))) translateZ(calc(var(--out,0) * 54px)) rotateY(var(--ry,0deg))}
+.t3-l .f{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font:700 11px/1 var(--f-ui);letter-spacing:.01em;white-space:nowrap;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .35s}
+.t3-l .f.tp,.t3-l .f.bt{width:176px;height:176px;margin:-88px 0 0 -88px;border-radius:7px}
+.t3-l .f.tp{transform:rotateX(90deg) translateZ(11px);background:linear-gradient(135deg,color-mix(in srgb,var(--lc) 52%,#fff) 0%,color-mix(in srgb,var(--lc) 90%,transparent) 48%,color-mix(in srgb,var(--lc) 74%,transparent) 100%);box-shadow:inset 0 0 0 var(--rw,1.5px) rgba(255,255,255,var(--ra,.45)),inset 0 0 var(--gb,26px) rgba(255,255,255,var(--gi,.18))}
+.t3-l .f.bt{transform:rotateX(-90deg) translateZ(11px);background:color-mix(in srgb,color-mix(in srgb,var(--lc) 45%,#000) 85%,transparent)}
+.t3-l .f.fr,.t3-l .f.bk,.t3-l .f.rt,.t3-l .f.lf{width:176px;height:22px;margin:-11px 0 0 -88px;background:color-mix(in srgb,color-mix(in srgb,var(--lc) calc(var(--l,.8) * 100%),#000) 86%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.t3-l .f.fr{--l:.96;transform:translateZ(88px)}
+.t3-l .f.rt{--l:.7;transform:rotateY(90deg) translateZ(88px)}
+.t3-l .f.bk{--l:.82;transform:rotateY(180deg) translateZ(88px)}
+.t3-l .f.lf{--l:.62;transform:rotateY(-90deg) translateZ(88px)}
+.t3-l .f b{display:inline-grid;place-items:center;min-width:15px;height:15px;padding:0 3px;border-radius:5px;background:rgba(255,255,255,.26);font:800 10.5px/1 var(--f-rund,var(--f-ui))}
+.t3-l .f .ic{width:12px;height:12px}
+.t3-l.off .f{opacity:.3}
+.t3-l.on .f.tp{--rw:2px;--ra:1;--gi:.5;--gb:34px}
+.t3-l.on .f:not(.tp):not(.bt),.t3-l.hit .f:not(.tp):not(.bt){--l:1;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.t3-l.hit .f.tp{--rw:2px;--ra:.9;--gi:.6;--gb:40px}
+.t3-halo{position:absolute;left:50%;top:calc(46% + var(--hy,0px));width:330px;height:120px;margin:-60px 0 0 -165px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--hc,#fff) 62%,transparent),transparent);opacity:0;pointer-events:none;transition:top .5s var(--ease-ios),opacity .35s,background .35s}
+.t3-halo.on{opacity:1}
+.t3-l:focus-visible .f.tp{--rw:3px;--ra:1}
+.t3-p{position:absolute;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;pointer-events:none;opacity:0;transition:opacity .35s;
+  transform:translateY(var(--py,-180px)) rotateY(calc(-1 * var(--ry,0deg))) rotateX(calc(-1 * var(--rx,0deg))) translateZ(150px)}
+.t3-p.on{opacity:1}
+.t3-p i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0%,#eef7ff 38%,#a9dbff 100%);box-shadow:var(--sh,0 0 16px 5px rgba(255,255,255,.55));transition:box-shadow .45s var(--ease-spring)}
+.t3-cap{min-height:44px;margin:-4px 18px 0;text-align:center;font-size:15px;font-weight:600;line-height:1.4;color:var(--label);text-wrap:balance}
+.t3-cap.in{animation:rise .4s var(--ease-ios)}
+.t3-ctrl{display:flex;justify-content:center;margin-top:12px}
+.t3-ctrl .btn{min-width:190px}
+.t3-info{margin:12px 16px 0;padding:14px;border-radius:18px;background:var(--fill-2);display:flex;flex-direction:column;gap:12px}
+.t3-info.in{animation:rise .45s var(--ease-ios)}
+.t3-info[hidden]{display:none}
+.t3-ih{display:flex;align-items:center;gap:12px}
+.t3-ih b{display:block;font:700 17px/1.25 var(--f-display)}
+.t3-ih small{display:block;color:var(--label-2);font-size:13.5px}
+.t3-num{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:var(--lc);color:#fff;font:800 17px/1 var(--f-rund,var(--f-display));box-shadow:0 6px 16px -6px var(--lc)}
+.t3-kv{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.t3-kv div{padding:9px 11px;border-radius:12px;background:var(--surface);min-width:0}
+.t3-kv dt{font-size:12px;color:var(--label-2)}
+.t3-kv dd{margin:2px 0 0;font-size:14px;font-weight:550;line-height:1.35;overflow-wrap:anywhere}
+.t3-open{align-self:flex-start}
 .ph-ic:has(> .o3d-hero){position:relative;width:132px;height:132px;margin:-14px 0 10px -10px}
 .ph-ic:has(> .o3d-hero)::after{content:"";position:absolute;z-index:-1;left:24%;right:24%;bottom:2px;height:14px;border-radius:50%;background:rgba(0,0,0,.34);filter:blur(7px);animation:o3dShadow 5.5s ease-in-out 1s infinite}
 .o3d-hero{width:132px;height:132px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.3));
@@ -5904,11 +5952,168 @@ function drawPz() {
 }
 
 /* ---------------- OSI-Register ---------------- */
+/* ---------------- 3D-Schichtenturm: drehen, antippen, ein Paket durchschicken ----------------
+   Sieben Glasplatten in echtem CSS-3D. Ziehen dreht den Turm, Tippen holt eine Schicht nach vorn.
+   „Paket senden“ lässt ein Datenpaket von Schicht 7 nach 1 fallen: Jede Schicht legt einen Ring in ihrer Farbe
+   darum (Kapselung). Über die Leitung geht es zum Webserver, dort fallen die Ringe von 1 bis 7 wieder ab. */
+const T3 = {step:33};
+function turmHTML() {
+  const lab = n => `<b>${n}</b><span>${shortName(n)}</span>${S.learned[n] ? icon("check", 12) : ""}`;
+  const slabs = [7, 6, 5, 4, 3, 2, 1].map(n => `<div class="t3-l" role="button" tabindex="0" data-n="${n}" aria-label="Schicht ${n}, ${L(n).de}" style="--lc:${HUE[n]};--y:${(4 - n) * T3.step}px">
+      <span class="f tp"></span><span class="f bt"></span><span class="f fr">${lab(n)}</span><span class="f bk">${lab(n)}</span><span class="f rt">${lab(n)}</span><span class="f lf">${lab(n)}</span></div>`).join("");
+  return `<section class="card t3-card" aria-label="3D-Schichtenturm">
+    <div class="t3-stage" id="t3Stage"><div class="t3-floor" aria-hidden="true"></div><div class="t3-halo" id="t3Halo" aria-hidden="true"></div><div class="t3-scene" id="t3Scene">${slabs}<div class="t3-p" id="t3Paket" aria-hidden="true"><i></i></div></div></div>
+    <p class="t3-cap" id="t3Cap" aria-live="polite">Ziehe am Turm, um ihn zu drehen. Tippe auf eine Schicht.</p>
+    <div class="t3-info" id="t3Info" hidden></div>
+    <div class="t3-ctrl"><button class="btn btn-fill" data-act="t3play" id="t3Play">${icon("play", 18)} Paket senden</button></div>
+  </section>`;
+}
+let t3 = null;
+function wireTurm() {
+  const stage = $("#t3Stage"), scene = $("#t3Scene");
+  if (!stage) return;
+  const pk = $("#t3Paket"), cap = $("#t3Cap"), info = $("#t3Info"), btn = $("#t3Play"), halo = $("#t3Halo");
+  // Lichtschein hinter dem Turm auf Höhe einer Schicht. Er ist flach und liegt außerhalb der 3D-Szene: Schatten an den
+  // 3D-Flächen selbst würden sie unsichtbar vergrößern, und der Browser zeichnet die Flächen dann in falscher Reihenfolge.
+  const glow = n => { halo.classList.toggle("on", !!n); if (n) { halo.style.setProperty("--hy", ((4 - n) * T3.step * Math.cos(st.rx * Math.PI / 180)).toFixed(1) + "px"); halo.style.setProperty("--hc", HUE[n]); } };
+  const layers = [...scene.querySelectorAll(".t3-l")];
+  const st = t3 = {ry:-34, rx:-20, vy:0, drag:null, sel:0, run:null, raf:0, seen:true, last:performance.now(), out:{}};
+  const yOf = n => (4 - n) * T3.step;
+  const ALL = [7, 6, 5, 4, 3, 2, 1];
+  const apply = () => {
+    scene.style.setProperty("--ry", st.ry.toFixed(2) + "deg");
+    scene.style.setProperty("--rx", st.rx.toFixed(2) + "deg");
+    // Ausgewählte Schicht gleitet nach vorn, die gerade vom Paket besuchte ein Stück
+    layers.forEach(l => {
+      const n = +l.dataset.n, ziel = n === st.sel ? 1 : l.classList.contains("hit") ? .38 : 0, cur = st.out[n] || 0;
+      const nx = reduced() ? ziel : cur + (ziel - cur) * .18;
+      if (Math.abs(nx - cur) > .001 || (nx === ziel && cur !== ziel)) { st.out[n] = Math.abs(nx - ziel) < .002 ? ziel : nx; l.style.setProperty("--out", st.out[n].toFixed(3)); }
+    });
+  };
+  const loop = t => {
+    if (!scene.isConnected) { st.raf = 0; if (t3 === st) t3 = null; return; }
+    const dt = Math.min(50, t - st.last); st.last = t;
+    if (!st.drag) {
+      if (Math.abs(st.vy) > .004) { st.ry += st.vy * dt; st.vy *= Math.pow(.93, dt / 16); }
+      // Von selbst dreht er sich nur, solange nichts gewählt ist und kein Paket unterwegs ist
+      else if (!reduced() && !st.sel && !st.run) st.ry += .007 * dt;
+    }
+    if (st.run) stepRun(t);
+    apply();
+    st.raf = st.seen ? requestAnimationFrame(loop) : 0;
+  };
+  const kick = () => { if (!st.raf && scene.isConnected) { st.last = performance.now(); st.raf = requestAnimationFrame(loop); } };
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(([e]) => { st.seen = e.isIntersecting; if (st.seen) kick(); });
+    io.observe(stage);
+  }
+  const select = n => {
+    if (n && n === st.sel) n = 0;
+    st.sel = n;
+    layers.forEach(l => { const k = +l.dataset.n; l.classList.toggle("on", k === n); l.classList.toggle("off", !!n && k !== n); });
+    glow(n);
+    if (!n) { info.hidden = true; return; }
+    haptic("select");
+    st.vy = 0;
+    const l = L(n);
+    info.innerHTML = `<div class="t3-ih" style="--lc:${HUE[n]}"><span class="t3-num">${n}</span><span><b>${l.de}</b><small>${l.en}</small></span></div>
+      <dl class="t3-kv"><div><dt>Dateneinheit</dt><dd>${l.pdu}</dd></div><div><dt>Adresse</dt><dd>${l.addr}</dd></div><div><dt>Geräte</dt><dd>${l.devices.slice(0, 3).join(", ")}</dd></div><div><dt>Protokolle</dt><dd>${l.protocols.slice(0, 3).join(", ")}</dd></div></dl>
+      <button class="btn btn-tint t3-open" data-go="schicht${n}">Schicht ${n} öffnen ${icon("right", 16)}</button>`;
+    info.hidden = false;
+    info.classList.remove("in"); void info.offsetWidth; info.classList.add("in");
+  };
+  // Ziehen dreht, kurzes Tippen wählt eine Schicht. Senkrecht wischen scrollt weiter die Seite.
+  stage.addEventListener("pointerdown", e => {
+    if (e.button > 0) return;
+    const now = performance.now();
+    st.drag = {x:e.clientX, y:e.clientY, ry:st.ry, rx:st.rx, moved:false, lx:e.clientX, lt:now};
+    st.vy = 0;
+    try { stage.setPointerCapture(e.pointerId); } catch (er) {}
+  });
+  stage.addEventListener("pointermove", e => {
+    const d = st.drag;
+    if (!d) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.moved && Math.hypot(dx, dy) > 6) d.moved = true;
+    if (!d.moved) return;
+    st.ry = d.ry + dx * .5;
+    if (e.pointerType === "mouse") st.rx = Math.max(-44, Math.min(-6, d.rx - dy * .25));
+    const now = performance.now();
+    st.vy = (e.clientX - d.lx) * .5 / Math.max(8, now - d.lt);
+    d.lx = e.clientX; d.lt = now;
+  });
+  stage.addEventListener("pointerup", e => {
+    const d = st.drag;
+    st.drag = null;
+    if (performance.now() - (d ? d.lt : 0) > 80) st.vy = 0;
+    if (d && !d.moved) { const hit = document.elementFromPoint(e.clientX, e.clientY), l = hit && hit.closest(".t3-l"); select(l ? +l.dataset.n : 0); }
+  });
+  stage.addEventListener("pointercancel", () => { st.drag = null; });
+  scene.addEventListener("keydown", e => {
+    const l = e.target.closest(".t3-l");
+    if (l && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(+l.dataset.n); }
+    if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); st.vy = 0; st.ry += e.key === "ArrowLeft" ? -15 : 15; }
+  });
+  // Das Paket: jede Station hat Höhe, Ringe (Schichten, deren Header gerade drum sind) und einen Satz dazu
+  const ringe = list => list.length ? list.map((k, i) => `0 0 0 ${(i + 1) * 3}px ${HUE[k]}`).join(",") + `,0 0 ${14 + list.length * 3}px ${4 + list.length}px rgba(255,255,255,.35)` : "0 0 16px 5px rgba(255,255,255,.55)";
+  const plan = () => [
+    {y:yOf(7) - 66, ring:[], cap:"Dein Browser schickt eine Anfrage an example.com los …", wait:900},
+    ...ENCAP.send.map((x, i) => ({y:yOf(x.L), n:x.L, ring:ENCAP.send.slice(0, i + 1).map(z => z.L), cap:`Schicht ${x.L}: ${x.title}`, wait:1500})),
+    {y:yOf(1) + 70, ring:ALL, cap:"Als Signal über die Leitung zum Webserver …", wait:1300, wire:true},
+    ...ENCAP.recv.map(x => ({y:yOf(x.L), n:x.L, ring:ALL.filter(k => k > x.L), cap:`Beim Server, Schicht ${x.L}: ${x.title}`, wait:1500})),
+    {y:yOf(7) - 66, ring:[], cap:"Angekommen. Der Webserver liest „GET /index.html“ und antwortet.", wait:1600, end:true}
+  ];
+  const arrive = p => {
+    cap.textContent = p.cap;
+    cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in");
+    pk.style.setProperty("--sh", ringe(p.ring));
+    layers.forEach(l => l.classList.toggle("hit", +l.dataset.n === (p.n || 0)));
+    glow(p.n || 0);
+    stage.classList.toggle("wire", !!p.wire);
+    if (p.n) haptic("light");
+    if (p.end) { haptic("success"); const r = stage.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height * .2, 30); }
+  };
+  const stepRun = t => {
+    const r = st.run, p = r.plan[r.i], move = reduced() ? 1 : 460;
+    const k = Math.min(1, (t - r.t0) / move), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    pk.style.setProperty("--py", (r.y0 + (p.y - r.y0) * e).toFixed(1) + "px");
+    if (k >= 1 && !r.arrived) { r.arrived = true; r.ta = t; arrive(p); }
+    if (r.arrived && t - r.ta > p.wait) {
+      if (r.i + 1 >= r.plan.length) { stopRun(); return; }
+      r.y0 = p.y; r.i++; r.t0 = t; r.arrived = false;
+    }
+  };
+  const setBtn = on => { btn.innerHTML = on ? `${icon("pause", 18)} Anhalten` : `${icon("play", 18)} Paket senden`; btn.classList.toggle("btn-gray", on); btn.classList.toggle("btn-fill", !on); };
+  const stopRun = () => {
+    st.run = null;
+    layers.forEach(l => l.classList.remove("hit"));
+    glow(0);
+    stage.classList.remove("wire");
+    pk.classList.remove("on");
+    setBtn(false);
+  };
+  st.toggle = () => {
+    if (st.run) { stopRun(); cap.textContent = "Angehalten. Tippe auf „Paket senden“, um neu zu starten."; return; }
+    select(0);
+    st.vy = 0;
+    const P = plan(), y0 = P[0].y - 50;
+    pk.style.setProperty("--py", y0 + "px");
+    pk.style.setProperty("--sh", ringe([]));
+    pk.classList.add("on");
+    st.run = {plan:P, i:0, t0:performance.now(), y0, arrived:false};
+    setBtn(true);
+    haptic("medium");
+    kick();
+  };
+  apply();
+  kick();
+}
 function vOsi() {
   const p = progress();
   const wrongN = S.wrong.filter(id => Q_BY_ID[id] && Q_BY_ID[id].m === "osi").length;
   actHandler = (act, el) => {
     if (act === "drill") { mix.mod = "osi"; haptic("light"); go("heute"); return; }
+    if (act === "t3play") { if (t3 && t3.toggle) t3.toggle(); return; }
     if (act === "mnemo") {
       if (mnemoMode === el.dataset.v) return;
       mnemoMode = el.dataset.v; haptic("select");
@@ -5927,15 +6132,7 @@ function vOsi() {
   paint(`
   ${pageHero(MOD.osi.color, {ic:modCover(MOD.osi, 42, "o3d-hero"), title:"OSI-Modell", en:MOD.osi.ap, extra:`${heroBar(modProgress("osi"))}<p class="exam-note">${MOD.osi.exam.replace(/ %/g, "\u00a0%")}</p><button class="btn btn-fill btn-lg cta" data-act="drill">${icon("mix", 20)} Thema üben</button>`})}
   ${easyIntro(MOD.osi)}
-  <section class="card stack-card">
-    <div class="stack" role="group" aria-label="Die 7 Schichten">
-      <span class="signal" aria-hidden="true"></span>
-      ${[7, 6, 5, 4, 3, 2, 1].map((n, k) => `<button class="prow" data-go="schicht${n}" aria-label="Schicht ${n}, ${L(n).de}" style="--lh:${HUE[n]};--m:${mastery(n).toFixed(2)};--t:${(k * .817 - 7).toFixed(2)}s;z-index:${8 - n}">
-        <span class="pw"><span class="plate"></span></span>
-        <span class="pl"><b>${shortName(n)}</b><small>Schicht ${n}, ${L(n).pduS}${S.learned[n] ? ` ${icon("check", 13)}` : ""}</small></span>
-      </button>`).join("")}
-    </div>
-  </section>
+  ${turmHTML()}
   <div class="stat-grid" style="margin:0">
     <div class="mini"><span>Schichten</span><b class="tnum">${p.learned}/7</b><div class="bar"><i style="width:${Math.round(p.pL * 100)}%"></i></div></div>
     <div class="mini"><span>Quiz-Bestwert</span><b class="tnum">${S.quizBest || 0} %</b><div class="bar"><i style="width:${Math.round(p.pQ * 100)}%"></i></div></div>
@@ -5961,6 +6158,7 @@ function vOsi() {
     <div class="fact"><span class="fact-ic">${icon("spark", 21)}</span>
       <div><div class="kicker">Wusstest du?</div><p id="factText">${FACTS[factIdx]}</p><button class="btn btn-plain" data-act="fact">Nächster Fakt</button></div></div>
   </section>`);
+  wireTurm();
 }
 
 /* ---------------- Einstellungen ---------------- */
