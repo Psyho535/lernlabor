@@ -1,5 +1,6 @@
 """3D-Objekte für das IT-Lernlabor im Porzellan-Stil: mattes Weiß, ein sattes Blau, Gelb als Detail.
-Rendern:     RES=768 SAMPLES=160 blenv/bin/python porzellan.py AUSGABE [name ...]
+Rendern:     EXPO=0.0 RES=768 SAMPLES=160 blenv/bin/python tools/3d/porzellan.py AUSGABE [name ...]
+Zuschneiden: python3 tools/3d/zuschneiden.py AUSGABE img/3d osi netz ...
 Braucht objekte.py (Hilfsfunktionen) im selben Ordner."""
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

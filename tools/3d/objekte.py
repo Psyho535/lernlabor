@@ -412,6 +412,7 @@ def mix():
     render("mix")
 
 
-ALL = dict(osi=osi, netz=netz, sicher=sicher, admin=admin, platz=platz, wiso=wiso, karten=karten, quiz=quiz, rechnen=rechnen, timer=timer, mix=mix)
-for n in (ONLY or ALL):
+if __name__ == "__main__":
+  ALL = dict(osi=osi, netz=netz, sicher=sicher, admin=admin, platz=platz, wiso=wiso, karten=karten, quiz=quiz, rechnen=rechnen, timer=timer, mix=mix)
+  for n in (ONLY or ALL):
     ALL[n]()
