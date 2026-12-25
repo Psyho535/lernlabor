@@ -2952,40 +2952,87 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
 .navbar.ueber-kopf::before{opacity:0!important}
 /* ===== Wiederholsystem: wann kommt die Aufgabe wieder ===== */
 .explain small.wieder{display:block;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--label-2)}
-/* ===== Startseite: feine Kacheln, die von Bild zu Bild fließen ===== */
-.bk{--bk-o:var(--nbh,52px);--bk-h:calc(100svh - var(--bk-o) - 62px - env(safe-area-inset-bottom,0px));position:relative;height:calc(var(--bk-h) + 270svh);margin-inline:-16px}
-.bk-fest{position:sticky;top:var(--bk-o);height:var(--bk-h);overflow:clip;touch-action:pan-y}
+/* ===== Startseite: gelbe Bühne mit Platten ===== */
+.bk{--bk-h:calc(100svh - 62px - env(safe-area-inset-bottom,0px));position:relative;height:calc(var(--bk-h) + 290svh);--tinte:var(--pr-auf-gelb,#1b1605)}
+.bk-fest{position:sticky;top:0;height:var(--bk-h);overflow:clip;touch-action:pan-y;background:var(--pr-yellow,#ffc629);color:var(--tinte)}
+.bk-boden{position:absolute;inset:0;background:var(--bg);clip-path:polygon(0 0,0 0,0 0)}
+.bk-fest[data-von="grund"]{background:var(--bg)}
+.bk-fest[data-von="grund"] .bk-boden{background:var(--pr-yellow,#ffc629)}
 .bk-bild{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.bk-texte{position:absolute;left:0;right:0;bottom:0;height:286px;pointer-events:none}
-.bk-t{pointer-events:auto}
-.bk-t{position:absolute;inset:0;padding:0 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;will-change:transform,opacity}
+.bk-t{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:space-between;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 18px;box-sizing:border-box;pointer-events:none;will-change:transform,opacity}
 .bk-t + .bk-t{opacity:0;visibility:hidden}
-.bk-t > small{font-size:14px;font-weight:500;color:var(--label-2)}
-.bk-t h2{margin:2px 0 4px;font:650 28px/1.12 var(--f-display);letter-spacing:-.032em;color:var(--label)}
-.bk-t p{font-size:15.5px;line-height:1.45;color:var(--label-2);text-wrap:pretty}
-.bk-t > :is(.btn,.kz,.bk-kn,.bk-spr,.bk-tage){flex:none}
-.bk-t > .btn{margin-top:16px}
-.bk-t .kz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px!important}
-.bk-kn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.bk-kn .btn,.bk-spr .btn{height:48px}
-.bk-spr{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.bk-spr .btn{height:42px;padding-inline:15px}
-.bk-tage{display:grid;grid-template-columns:repeat(7,1fr);margin:-4px 0 22px}
-.bk-tage span{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;line-height:1.2;color:var(--label-3)}
-.bk-tage b{min-height:18px;font-size:14px;font-weight:550;font-variant-numeric:tabular-nums;color:var(--label-2)}
-.bk-tage .jetzt,.bk-tage .jetzt b{color:var(--label);font-weight:650}
-.bk-tage .jetzt b{box-shadow:0 2px 0 var(--pr-blue,var(--accent))}
-.bk-punkte{position:absolute;right:6px;top:32%;display:flex;flex-direction:column;gap:7px}
-.bk-punkte i{width:4px;height:4px;border-radius:2px;background:var(--label-3);opacity:.5;transition:height .3s,background .3s,opacity .3s}
-.bk-punkte .an{height:18px;background:var(--pr-yellow,var(--accent));opacity:1}
+.bk-o{width:var(--tb,100%)}
+.bk-o small{display:block;font-size:15px;line-height:1.3;font-weight:550}
+.bk-o :is(h1,h2){margin:7px 0 0 -.05em;font:700 64px/.92 var(--f-display);letter-spacing:-.055em;hyphens:manual;text-wrap:balance}
+.bk-o p{margin-top:14px;font-size:16.5px;line-height:1.4;font-weight:450;max-width:26em;text-wrap:pretty}
+.bk-t:is([data-b="0"],[data-b="1"]) .bk-o p{display:none}
+.bk-woche{color:var(--label)}
+.bk-u{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}
+.bk-u .btn{pointer-events:auto}
+.bk-woche .bk-u{grid-auto-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.bk-tage{position:absolute;display:grid;grid-template-columns:repeat(7,1fr)}
+.bk-tage span{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:14px;line-height:1.25;color:var(--label-3)}
+.bk-tage b{min-height:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--label-2)}
+.bk-tage .jetzt,.bk-tage .jetzt b{color:var(--label);font-weight:700}
+.bk-zahn{position:absolute;z-index:11;right:8px;top:calc(8px + env(safe-area-inset-top,0px));display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--tinte);cursor:pointer}
+html[data-boden="grund"] .bk-zahn{color:var(--label)}
+.bk-punkte{position:absolute;z-index:11;right:7px;top:50%;display:flex;flex-direction:column;gap:7px;translate:0 -50%;color:var(--tinte)}
+html[data-boden="grund"] .bk-punkte{color:var(--label)}
+.bk-punkte i{width:4px;height:4px;border-radius:2px;background:currentColor;opacity:.3;transition:height .3s,opacity .3s}
+.bk-punkte .an{height:18px;opacity:1}
+/* Schilder auf den Platten: gleiche Schräge wie die Platte, --u klappt sie auf */
+.schild{position:absolute;left:0;top:0;width:var(--s);height:var(--s);padding:0;border:0;background:none;color:var(--pr-ink,var(--label));font:650 var(--f)/1 var(--f-ui);letter-spacing:-.02em;white-space:nowrap;text-align:left;pointer-events:none;opacity:0}
+button.schild{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.schild > *{position:absolute;font-weight:inherit}
+.schild b{left:0;bottom:0;transform-origin:0 100%;transform:translate(calc(var(--sx) * (1 - var(--u,0))),calc(var(--sy) + (var(--ty) - var(--sy)) * var(--u,0))) scale(calc(1 + (var(--k) - 1) * var(--u,0)))}
+.schild span{left:100%;bottom:0;transform-origin:0 100%;font-variant-numeric:tabular-nums;transform:translate(calc(var(--px) + (0px - var(--w) - var(--px)) * var(--u,0)),calc(var(--py) + (var(--ty) - var(--py)) * var(--u,0))) rotate(calc(-90deg * (1 - var(--u,0)))) scale(calc(1 + (var(--k) - 1) * var(--u,0)))}
+.schild.unten{color:var(--tinte)}
+.schild.unten span{font-weight:500}
+/* Tinte auf Gelb: der Knopf für das Wichtigste */
+html:root[data-look="pro"] :is(.btn-ink,.btn-gelb,.btn-leer){display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding:0 20px;border:0!important;border-radius:14px!important;font:600 18px/1.15 var(--f-ui);letter-spacing:-.015em;text-align:left;white-space:nowrap}
+html:root[data-look="pro"] .btn-ink{background:#15130a!important;color:#fff!important}
+html:root[data-look="pro"] .btn-gelb{background:var(--pr-yellow)!important;color:var(--pr-auf-gelb)!important}
+html:root[data-look="pro"] .btn-leer{justify-content:center;background:none!important;color:inherit!important;border:1.5px solid currentColor!important}
+:is(.btn-ink,.btn-gelb) .ic{flex:none;stroke-width:2.2;transition:translate .25s cubic-bezier(.2,.8,.2,1)}
+.btn-ink small{display:block;margin-top:3px;font-size:13.5px;font-weight:450;letter-spacing:0;opacity:.7}
+@media (max-width:389px){html:root[data-look="pro"] :is(.btn-ink,.btn-gelb,.btn-leer){height:56px;padding:0 16px;font-size:16.5px}}
+@media (max-width:345px){.bk-u .btn-ink:not(:only-child) .ic{display:none}}
+@media (hover:hover){:is(.btn-ink,.btn-gelb):hover .ic{translate:4px 0}html:root[data-look="pro"] .btn-ink:hover{background:#000!important}}
+/* Quer und am PC: Text links, Bild rechts */
+@media (min-width:640px) and (min-aspect-ratio:6/5){
+  .bk-t{justify-content:center;gap:clamp(18px,4.4svh,38px);padding:calc(var(--leiste,0px) * .5) 0 0 var(--tr,56px)}
+  .bk-o small{font-size:clamp(15px,1.4vw,20px);font-weight:500}
+  .bk-o :is(h1,h2){margin-top:12px}
+  .bk-o p{margin-top:clamp(12px,2.6svh,26px);font-size:clamp(15px,1.45vw,21px)}
+  .bk-t:is([data-b="0"],[data-b="1"]) .bk-o p{display:block}
+  .bk-u{grid-auto-flow:row;justify-content:start;grid-template-columns:min(300px,var(--tb,300px));pointer-events:none}
+  .bk-woche .bk-u{grid-auto-columns:auto}
+  .bk-tage span{font-size:15px}
+}
+@media (min-width:900px) and (min-height:560px){
+  .bk{--bk-h:100svh}
+  .bk-zahn{display:none}
+  .bk-punkte{right:14px}
+  html:root[data-look="pro"] :is(.btn-ink,.btn-gelb,.btn-leer){height:66px;padding:0 26px;font-size:19px}
+}
+/* Ohne Animationen: alles untereinander, die Themen als Liste */
 .bk.still{height:auto}
-.bk.still .bk-fest{position:static;height:auto}
-.bk.still :is(.bk-bild,.bk-punkte){display:none}
-.bk.still .bk-texte{position:static;height:auto}
-.bk.still .bk-t{position:static;opacity:1!important;visibility:visible!important;transform:none!important;padding:22px 16px;border-bottom:1px solid var(--sep)}
-.bk-z{flex-direction:row!important;align-items:center;gap:16px!important}
-.bk-z .w-cover{background:none}
-.bk-themen{gap:4px}
+.bk.still .bk-fest{position:static;height:auto;display:flex;flex-direction:column;background:var(--bg)}
+.bk.still :is(.bk-bild,.bk-punkte,.bk-boden){display:none}
+.bk.still .bk-t{position:static;opacity:1;visibility:visible;gap:22px;padding:24px 20px;justify-content:flex-start;color:var(--label)}
+.bk.still .bk-t:is([data-b="0"],[data-b="3"]){background:var(--pr-yellow,#ffc629);color:var(--tinte);padding-bottom:28px}
+.bk.still .bk-o{width:auto}
+.bk.still .bk-o :is(h1,h2){font-size:clamp(40px,11vw,84px)}
+.bk.still .bk-t:is([data-b="0"],[data-b="1"]) .bk-o p{display:block}
+.bk.still .bk-t[data-b="1"]{order:1;padding-bottom:8px}
+.bk.still .eb-n{order:2}
+.bk.still :is(.bk-t[data-b="2"],.bk-t[data-b="3"]){order:3}
+.bk.still .bk-t[data-b="2"]{padding-top:44px}
+.bk.still .bk-tage{position:static}
+.bk.still .bk-zahn{position:absolute}
+.bk.still .eb-n{position:static;display:flex;justify-content:space-between;align-items:center;margin:0 20px;width:auto;height:52px;opacity:1;font-size:17px;border-bottom:1px solid var(--sep);transform:none!important}
+.bk.still .eb-n > *{position:static;transform:none}
+.bk-hilfe{padding:28px 20px 40px}
 .bk-hilfe ol{list-style:none;counter-reset:h;margin:0;padding:0}
 .bk-hilfe li{counter-increment:h;position:relative;padding:14px 0 14px 34px;border-bottom:1px solid var(--sep)}
 .bk-hilfe li::before{content:counter(h);position:absolute;left:0;top:14px;font-weight:650;color:var(--label)}
@@ -2993,23 +3040,7 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
 .bk-hilfe b{font-size:16px;font-weight:600}
 .bk-hilfe span{margin-top:2px;font-size:14.5px;line-height:1.45;color:var(--label-2)}
 .bk-hilfe .btn{align-self:flex-start;margin-top:8px}
-@media (max-height:700px){.bk-texte{height:262px}.bk-t h2{font-size:24px}}
-@media (min-width:760px){
-  .bk{margin-inline:0}
-  .bk-fest{overflow:visible}
-  .bk-bild{left:50%;width:calc(100vw - var(--bk-s,0px));transform:translateX(-50%)}
-  .bk-texte{left:58%;height:300px;bottom:auto;top:calc(50% - 150px)}
-  .bk-t{padding-inline:0}
-  .bk-punkte{right:-30px;top:calc(50% - 25px)}
-  .bk-t h2{font-size:36px}
-  .bk-t p{font-size:17px}
-  .bk-t > .btn{align-self:flex-start;width:fit-content;min-width:220px}
-  .bk-kn{grid-template-columns:repeat(2,max-content)}
-  .bk-kn .btn{min-width:150px}
-  /* Die Wochentage stehen auch am PC unter ihren Kacheln */
-  .bk-tage{position:absolute;left:calc(-58% / .42);width:var(--bk-b);top:calc(150px + var(--bk-u) + 4px);margin:0}
-}
-@media (min-width:900px){.bk{--bk-s:260px;--bk-h:calc(100svh - var(--bk-o) - 20px)}}
+@media (min-width:900px) and (min-height:560px){.bk-hilfe{max-width:760px;padding:56px}.bk.still .bk-t{padding:56px}.bk.still .bk-t[data-b="0"]{padding-top:130px}.bk.still .eb-n{margin:0 56px;max-width:760px}}
 
 /* ===== Die sieben Ebenen: flache, dünne Flächen, die sich beim Scrollen auseinanderziehen ===== */
 .sg{--sg-l:color-mix(in srgb,var(--label) 26%,var(--surface));--sg-a:var(--pr-yellow,var(--accent));--sg-t:var(--pr-auf-gelb,#fff);--sg-g:var(--pr-blue,#1e4fd8);--sg-o:var(--nbh,52px);position:relative;height:calc(100svh + 190svh);margin-inline:-16px}
@@ -3092,11 +3123,11 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
 html:root[data-look="pro"]{
   --pr-blue:#1e4fd8;--pr-knopf:var(--pr-yellow);--pr-blue-press:#1a43b8;--pr-blue-tint:#eef2fd;--pr-blue-line:#c9d6f8;
   --pr-yellow:#ffc629;--pr-yellow-press:#f3b511;--pr-yellow-line:#ffe39a;--pr-yellow-tint:#fff5d6;--pr-yellow-ink:#7a5a00;--pr-auf-gelb:#1b1605;
-  --pr-ink:#0b0b0d;--pr-ink-2:#5c6068;--pr-ink-3:#9a9da5;--pr-line:#ebebee;--pr-line-2:#dedee3;--pr-fill:#f1f1f3;--pr-band:#f7f7f8;
+  --pr-ink:#15130a;--pr-ink-2:#5f5b4e;--pr-ink-3:#8b8674;--pr-line:#ece9df;--pr-line-2:#dcd8ca;--pr-fill:#f2efe4;--pr-band:#f8f6ef;
   --f-ui:"Geist",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
   --f-display:var(--f-ui);--f-rund:var(--f-ui);--f-mono:"Geist Mono",ui-monospace,Menlo,monospace;
-  --bg:#ffffff;--side:#ffffff;--surface:#ffffff;--fill:var(--pr-fill);--fill-2:#f8f8fa;--fill-3:#e8e8ec;
-  --label:var(--pr-ink);--label-2:var(--pr-ink-2);--label-3:var(--pr-ink-3);--sep:#efeff2;
+  --bg:#ffffff;--side:#ffffff;--surface:#ffffff;--fill:var(--pr-fill);--fill-2:#f8f6ef;--fill-3:#e8e4d7;
+  --label:var(--pr-ink);--label-2:var(--pr-ink-2);--label-3:var(--pr-ink-3);--sep:#efece3;
   --accent:var(--pr-blue);--accent-tint:var(--pr-blue-tint);--on-accent:#fff;
   --w-bg:#fff;--w-2:var(--pr-ink-2);--glass-edge:var(--pr-line);
   --lg-bg:#fff;--lg-sel:var(--pr-fill);--lg-sh:none;--lg-fx:none;
@@ -3149,7 +3180,6 @@ html:root[data-look="pro"] .inseln{gap:0!important}
 html:root[data-look="pro"] .inseln > *{--trenn:var(--sep)}
 html:root[data-look="pro"] .inseln > .w + .w:not(.w-weiter){border-top:1px solid var(--trenn)!important}
 html:root[data-look="pro"] .inseln > .w{padding:22px 0!important}
-html:root[data-look="pro"] .inseln > .bk-z{padding:17px 0!important}
 html:root[data-look="pro"] .inseln > .w-weiter,html:root[data-look="pro"] .w-reihe > .w{background:var(--pr-band)!important;border:0!important;border-radius:20px!important;padding:16px!important}
 html:root[data-look="pro"] .inseln > .w-weiter + .w{border-top:0!important}
 html:root[data-look="pro"] .w-reihe{margin:6px 0 20px}
@@ -3222,7 +3252,7 @@ html:root[data-look="pro"] .lk-dz.auf,html:root[data-look="pro"] .lk-kopf .auf{c
 html:root[data-look="pro"] :is(.lk-spark,.lk-plot) .ln{stroke:var(--pr-ink)!important;stroke-width:2!important}
 
 /* ---------- Seitenköpfe: weiß, große ruhige Titel ---------- */
-html:root[data-look="pro"] .title-block.farbkopf{background:transparent!important;color:var(--pr-ink)!important;border-radius:0!important}
+html:root[data-look="pro"] .title-block.farbkopf{color:var(--pr-ink)!important;border-radius:0!important}
 html:root[data-look="pro"] .title-block.farbkopf .large{color:var(--pr-ink)!important}
 html:root[data-look="pro"] .title-block.farbkopf :is(.lede,small){color:var(--pr-ink-2)!important}
 html:root[data-look="pro"] .kz{gap:0!important;margin-top:16px!important}
@@ -3249,9 +3279,7 @@ html:root[data-look="pro"] .ph-c{animation:none!important}
 html:root[data-look="pro"] .navbar.scrolled.ueber-kopf::before{opacity:1!important}
 html:root[data-look="pro"] .acc-ic{background:var(--pr-yellow)!important;color:var(--pr-auf-gelb)!important;border-radius:10px}
 html:root[data-look="pro"] .page-hero{border-bottom:0}
-html:root[data-look="pro"] .ph-fig{position:relative;height:calc(var(--nbh,52px) + 232px);padding-top:calc(var(--nbh,52px) - 14px);box-sizing:border-box;touch-action:pan-y}
 html:root[data-look="pro"] .ph-fig canvas{display:block;width:100%;height:100%}
-html:root[data-look="pro"] .col > .page-hero.mit-figur:first-child .ph-fig + .ph-c{padding-top:20px!important}
 html:root[data-look="pro"] .easy-sw{position:relative!important;top:auto!important;background:var(--pr-fill)!important;border-radius:12px!important;height:42px}
 html:root[data-look="pro"] .easy-sw .easy-thumb{border-radius:9px!important;background:var(--surface)!important;box-shadow:0 0 0 1px var(--pr-line-2)!important}
 /* Kleine bewegte Zeichen in Listen */
@@ -3335,8 +3363,10 @@ html:root[data-look="pro"] :is(.back,.nb-round){background:var(--surface)!import
 html:root[data-look="pro"] .navbar::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:var(--bg)!important;bottom:0!important;border-bottom:1px solid var(--pr-line)}
 html:root[data-look="pro"] .sidebar{background:var(--surface)!important;border-right:1px solid var(--pr-line)!important}
 html:root[data-look="pro"] .side-item[aria-current="page"]{background:var(--pr-fill)!important;color:var(--pr-ink)!important}
-html:root[data-look="pro"] .lx-ic{border-radius:20px;background:var(--pr-yellow);box-shadow:none}
-html:root[data-look="pro"] .lx-ic i{background:var(--pr-auf-gelb);border-radius:2.5px}
+html:root[data-look="pro"] #intro{background:var(--pr-yellow)}
+html:root[data-look="pro"] .lx-n{color:#15130a}
+html:root[data-look="pro"] .lx-ic{border-radius:20px;background:#15130a;box-shadow:none}
+html:root[data-look="pro"] .lx-ic i{background:var(--pr-yellow);border-radius:2.5px}
 html:root[data-look="pro"] .app-mark{background:var(--pr-yellow)!important}
 html:root[data-look="pro"] .app-mark i{background:var(--pr-auf-gelb)!important}
 html:root[data-look="pro"] .lp[aria-current="page"]{background:var(--pr-yellow)!important;color:var(--pr-auf-gelb)!important}
@@ -3345,53 +3375,6 @@ html:root[data-look="pro"] .side-item[aria-current="page"] .ic{color:var(--pr-in
 
 /* ---------- 3D-Objekte: ruhig, ohne Schatten ---------- */
 
-/* ---------- Startseite: Themen als Ebenen, Tagesrunde ---------- */
-.bk{margin-top:-20px}
-.eb-n{position:absolute;left:0;top:0;z-index:1;display:flex;align-items:center;gap:8px;height:34px;padding:0 0 0 24px;border:0;background:none;text-align:left;white-space:nowrap;cursor:pointer;opacity:0;color:var(--label-2);font:500 14.5px/1 var(--f-ui);letter-spacing:-.01em;will-change:transform,opacity;transition:color .2s}
-.eb-n{padding-left:calc(24px * (1 - var(--u,0)))}
-.eb-n::before{content:"";position:absolute;left:0;top:50%;width:15px;height:1.25px;background:var(--label-3);opacity:calc(1 - var(--u,0) * 3);transition:width .25s,background .25s}
-.eb-n b{font-weight:inherit}
-.eb-n span{font-size:13px;color:var(--label-3);font-variant-numeric:tabular-nums}
-.eb-n.an{color:var(--label);font-weight:650}
-.eb-n.an::before{height:2.5px;background:var(--pr-yellow,var(--accent))}
-.eb-n.an span{font-weight:500;color:var(--label-2)}
-.tafeln .eb-n{width:var(--ts);height:calc(var(--ts) + 34px);align-items:flex-start;justify-content:space-between;padding-top:9px;color:var(--label);font-weight:600}
-.tafeln .eb-n span{font-weight:500;color:var(--label-2)}
-.knapp .eb-n span{opacity:var(--u,0)}
-.bk.still .eb-n span{opacity:1}
-.bk-heute{justify-content:flex-end}
-.bk-heute > .btn{margin-top:18px}
-.bk-t .bk-leg{display:flex;gap:18px;margin-top:16px;font-size:13.5px;color:var(--label-2)}
-.bk-leg span{display:flex;align-items:center;gap:7px;white-space:nowrap}
-.bk-leg i{width:10px;height:10px;border-radius:2.5px;background:var(--pr-yellow,var(--accent))}
-.bk-leg .g{background:var(--pr-blue,#1e4fd8)}
-.bk-karte{pointer-events:none!important;padding:0!important}
-.bk-karte header{padding:18px 20px 0}
-.bk-karte header :is(small,p){display:none}
-.bk.still{margin-top:0}
-.bk.still .bk-fest{display:flex;flex-direction:column;padding-inline:var(--rand,16px)}
-.bk.still .bk-texte{display:contents}
-.bk.still .bk-t{order:2;padding-inline:0!important}
-.bk.still .bk-heute{order:0}
-.bk.still .bk-heute .bk-leg{display:none}
-.bk.still :is(.bk-karte,.eb-n){order:1}
-.bk.still .bk-karte{padding:22px 0 0!important;border:0}
-.bk.still .bk-karte header{position:static;width:auto;transform:none;padding:0 0 8px}
-.bk.still .bk-karte header p{display:block}
-.bk.still .eb-n{position:static;display:flex;justify-content:space-between;width:100%;height:46px;padding:0;opacity:1;color:var(--label);font-size:16px;border-bottom:1px solid var(--sep)}
-.bk.still .eb-n::before{display:none}
-.bk.still .eb-n span{font-size:15px;color:var(--label-2)}
-@media (min-width:760px){
-  .knapp .bk-kn{grid-template-columns:minmax(0,220px)}
-  .bk-heute{justify-content:center}
-  .bk-texte{left:0;right:auto;width:40%}
-  .bk-texte .bk-tage{left:115%}
-  .bk-karte header{position:absolute;left:0;top:50%;width:38%;transform:translateY(-50%);padding:0}
-  .bk-karte header :is(small,p){display:block}
-  .bk-karte header small{font-size:14px;font-weight:500;color:var(--label-2)}
-  .eb-n{font-size:16.5px}.eb-n span{font-size:14.5px}
-}
-@media (hover:hover){.eb-n:hover{color:var(--label)}.tafeln .eb-n:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--pr-yellow,var(--accent))}}
 /* ---------- In einer Runde zählt nur die Aufgabe ---------- */
 .mix-seg{display:flex;gap:4px;margin-top:6px}
 .mix-seg i{flex:1 1 0;height:8px;border-radius:2.5px;background:var(--pr-fill,var(--fill));transition:background .3s}
@@ -3405,15 +3388,6 @@ html:root[data-look="pro"] .side-item[aria-current="page"] .ic{color:var(--pr-in
 .kurz{padding:16px 0 4px;border-top:1px solid var(--sep);font-size:15.5px;line-height:1.55}
 .kurz b{display:block;margin-bottom:4px;font-size:16px}
 .kurz p + p{margin-top:8px;color:var(--label-2)}
-.erg{display:flex;flex-direction:column;gap:8px}
-.erg-bild{position:relative;height:min(44svh,360px);touch-action:pan-y}
-.erg-bild canvas{width:100%;height:100%;display:block}
-.erg-text{display:flex;flex-direction:column;gap:10px}
-.erg-text > small{font-size:14.5px;color:var(--label-2)}
-.erg-text .large{margin-top:-6px}
-.erg-text > p{font-size:16px;line-height:1.5;color:var(--label-2);text-wrap:pretty}
-.erg-text .kz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0!important}
-.erg-text .erg-n{font-size:14px;text-align:center}
 html.fokus[data-look="pro"] :is(#tabbar,.sidebar){display:none!important}
 html.fokus[data-look="pro"] main{margin-left:0!important}
 html.fokus[data-look="pro"] #view{max-width:680px}
@@ -3433,10 +3407,6 @@ html:root[data-look="pro"] .qcard .explain small.wieder{font-weight:500}
 @media (hover:hover){html:root[data-look="pro"] .qcard .opt:not(:disabled):hover{border-color:var(--pr-ink)!important}}
 @media (max-width:759px){html.fokus[data-look="pro"] #nextMix{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 0 0 12px var(--bg),0 30px 0 12px var(--bg)!important}}
 @media (min-width:900px) and (min-height:560px){
-  html.fokus[data-look="pro"] #view:has(.erg){max-width:980px}
-  .erg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;gap:56px;min-height:calc(100svh - 170px)}
-  .erg-bild{height:min(70svh,560px)}
-  .erg-text .erg-n{text-align:left}
   html.fokus[data-look="pro"] .lese > .btn,html.fokus[data-look="pro"] #nextMix{align-self:flex-start;width:auto;min-width:240px}
 }
 
@@ -3450,8 +3420,7 @@ html:root[data-look="pro"] #view > .title-block.farbkopf:first-child{padding-inl
 html:root[data-look="pro"] #view > .page-hero:not(:first-child){margin-inline:calc(var(--rand) * -1)}
 html:root[data-look="pro"] #layerBody > .page-hero > .ph-c{padding-inline:0!important}
 html:root[data-look="pro"] :is(.dh,.section-t,.w-kopfzeile){padding-inline:0!important}
-html:root[data-look="pro"] :is(.bk,.sg){margin-inline:calc(var(--rand) * -1)}
-@media (min-width:760px) and (max-width:899px){html:root[data-look="pro"] .bk{margin-inline:0}.bk .bk-punkte{right:-12px}}
+html:root[data-look="pro"] .sg{margin-inline:calc(var(--rand) * -1)}
 html:root[data-look="pro"] .island{box-shadow:none!important}
 /* PC: breitere Bühne, Knöpfe so breit wie nötig, Zeichnung neben dem Titel */
 @media (min-width:900px) and (min-height:560px){
@@ -3460,28 +3429,163 @@ html:root[data-look="pro"] .island{box-shadow:none!important}
   html:root[data-look="pro"] .navbar{padding-inline:16px}
   html:root[data-look="pro"] .col{max-width:min(1040px,100%)}
   /* Ab hier hat die Spalte eigene Ränder, Köpfe müssen nicht mehr ausbrechen */
-  html:root[data-look="pro"] #view > :is(.page-hero,.title-block.farbkopf):first-child,html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero,html:root[data-look="pro"] #view > .page-hero:not(:first-child),html:root[data-look="pro"] :is(.bk,.sg){margin-inline:0!important}
+  html:root[data-look="pro"] #view > :is(.page-hero,.title-block.farbkopf):first-child,html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero,html:root[data-look="pro"] #view > .page-hero:not(:first-child),html:root[data-look="pro"] .sg{margin-inline:0!important}
   html:root[data-look="pro"] #view > :is(.page-hero,.page-hero:first-child) > .ph-c,html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero > .ph-c,html:root[data-look="pro"] #view > .title-block.farbkopf:first-child{padding-inline:0!important}
   html:root[data-look="pro"] .large{font-size:38px!important}
   html:root[data-look="pro"] .page-hero .large{font-size:42px!important}
   html:root[data-look="pro"] #view .page-hero .cta,html:root[data-look="pro"] .page-hero .btn-lg{width:fit-content!important;min-width:210px;padding-inline:26px}
   html:root[data-look="pro"] .page-hero :is(.ph-bar,.exam-note,.ph-l){max-width:560px}
-  html:root[data-look="pro"] #view > .page-hero.mit-figur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:40px;min-height:360px;padding-top:calc(var(--nbh,52px) + 12px)}
-  html:root[data-look="pro"] .page-hero.mit-figur > .ph-fig{grid-area:1/2;height:330px;padding-top:0}
-  html:root[data-look="pro"] #view > .page-hero.mit-figur > .ph-c{grid-area:1/1;padding-block:0!important}
   html:root[data-look="pro"] .easy-sw{width:320px}
   html:root[data-look="pro"] .mod-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   html:root[data-look="pro"] .mod-tile:last-child:nth-child(odd){grid-column:auto}
   html:root[data-look="pro"] :is(.lb,.lesson > *,.layer-body > *){max-width:760px}
   html:root[data-look="pro"] .title-block .kz{max-width:620px}
   html:root[data-look="pro"] :is(.set-sec,.stage){max-width:760px}
-  html:root[data-look="pro"] :is(.w-tap,.cell,.bk-z,.mod-tile,.tile,.side-item){transition:background-color .15s}
+  html:root[data-look="pro"] :is(.w-tap,.cell,.mod-tile,.tile,.side-item){transition:background-color .15s}
   html:root[data-look="pro"] :is(.mod-tile,.tile,.hub,.mode,.w-weiter,.w-reihe > .w):hover{background:var(--pr-fill)!important}
-  html:root[data-look="pro"] :is(.w-tap,.bk-z,button.cell,.w-kat):hover :is(b,.cell-title){color:var(--pr-ink)!important}
+  html:root[data-look="pro"] :is(.w-tap,button.cell,.w-kat):hover :is(b,.cell-title){color:var(--pr-ink)!important}
   html:root[data-look="pro"] :is(.btn-fill):hover{background:var(--pr-yellow-press)!important}
   html:root[data-look="pro"] .btn-tint:hover{border-color:var(--pr-ink-3)!important}
 }
 
+/* ---------- Gelbe Bühne: Startseite, Seitenköpfe, Ergebnis ---------- */
+html.buehne[data-look="pro"] body,html.buehne[data-look="pro"] #aurora{background:var(--pr-yellow)!important}
+html.buehne[data-look="pro"][data-boden="grund"] :is(body,#aurora){background:var(--bg)!important}
+html.buehne[data-look="pro"] #navbar{display:none}
+html.buehne[data-look="pro"] main{padding:0 0 calc(62px + env(safe-area-inset-bottom,0px))!important}
+html.buehne[data-look="pro"] #view{max-width:none;padding:0;gap:0;background:var(--bg)}
+/* Seitenköpfe: gelbe Fläche von Rand zu Rand, große Schrift in Tinte */
+html:root[data-look="pro"] :is(.page-hero,.title-block){--rand:inherit}
+html:root[data-look="pro"] .page-hero .btn-ink{width:100%;margin-top:18px}
+html:root[data-look="pro"] main{overflow-x:clip}
+html:root[data-look="pro"] :is(#view,#layerBody) > :is(.page-hero,.title-block.farbkopf){position:relative;color:var(--pr-auf-gelb)!important}
+html:root[data-look="pro"] .page-hero .ph-bg,html:root[data-look="pro"] .title-block.farbkopf{background:var(--pr-yellow)!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > .title-block.farbkopf:first-child{padding-bottom:26px!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > :is(.page-hero,.title-block.farbkopf) :is(.large,.kicker,.ph-k,.ph-en,.ph-l,.lede,.exam-note,.kz b,.kz small){color:inherit!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > :is(.page-hero,.title-block.farbkopf) .large{margin-left:-.04em;font-size:clamp(40px,13.6vw,60px)!important;font-weight:700!important;line-height:.94!important;letter-spacing:-.052em!important;text-wrap:balance}
+html:root[data-look="pro"] :is(#view,#layerBody) > :is(.page-hero,.title-block.farbkopf) :is(.kicker,.ph-k){margin-bottom:8px;font-size:15px!important;font-weight:550!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero .ph-en{margin-top:12px;font-size:16px;font-weight:550}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero :is(.ph-l,.exam-note),html:root[data-look="pro"] :is(#view,#layerBody) > .title-block .lede{margin-top:10px!important;font-size:16.5px;line-height:1.42;max-width:34em;text-wrap:pretty}
+html:root[data-look="pro"] :is(#view,#layerBody) > .title-block .kz > span + span{border-left-color:rgba(27,22,5,.22)}
+html:root[data-look="pro"] :is(#view,#layerBody) > .title-block .kz b{font-size:26px!important;font-weight:650!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero .ph-bar .track{background:rgba(27,22,5,.16)!important;height:6px;border-radius:3px}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero .ph-bar i{background:var(--pr-auf-gelb)!important;border-radius:3px}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero .ph-bar span{color:inherit!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero.mit-figur .ph-bar{display:none}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero .btn.btn-fill{background:#15130a!important;color:#fff!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero :is(.btn-tint,.btn.done){background:none!important;color:inherit!important;border:1.5px solid currentColor!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero .lang-hero{background:#15130a!important;color:var(--pr-yellow)!important}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero .btn-lg{height:60px!important;margin-top:18px;border-radius:14px!important;font-size:18px}
+/* Mit Zeichnung: am Handy liegen die Platten unter dem Text, rechts und unten angeschnitten */
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero.mit-figur{display:flex;flex-direction:column}
+html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero.mit-figur > .ph-c{order:1;padding:calc(var(--nbh,52px) + 6px) var(--rand) 0!important}
+html:root[data-look="pro"] .page-hero.mit-figur > .ph-fig{order:2;position:relative;height:clamp(230px,72vw,330px);padding:0;overflow:hidden;color:var(--pr-ink)}
+/* Leiste über gelbem Kopf */
+html:root[data-look="pro"] .navbar.ueber-kopf{color:var(--pr-auf-gelb)}
+html:root[data-look="pro"] .navbar.ueber-kopf::before{background:var(--pr-yellow)!important;border-bottom-color:transparent}
+html:root[data-look="pro"] .navbar.ueber-kopf :is(.back,.nb-round){background:none!important;border-color:transparent!important;color:var(--pr-auf-gelb)!important}
+html:root[data-look="pro"] .navbar :is(.back,.nb-round){border-color:transparent!important}
+/* Tab-Leiste: nur Worte */
+html:root[data-look="pro"] .tabbar{padding:0 8px env(safe-area-inset-bottom,0px)!important;border-top:0!important}
+html:root[data-look="pro"]:not(.buehne) .tabbar{border-top:1px solid var(--pr-line)!important}
+html:root[data-look="pro"] .tabbar .tab{height:62px!important;color:var(--pr-ink)!important;opacity:1}
+html:root[data-look="pro"] .tabbar .tab .ic{display:none!important}
+html:root[data-look="pro"] .tabbar .tab span{font-size:clamp(12px,3.5vw,14px)!important;font-weight:500!important;letter-spacing:-.01em;opacity:.58}
+html:root[data-look="pro"] .tabbar .tab[aria-current="page"] span{font-weight:700!important;opacity:1}
+html:root[data-look="pro"] .tabbar .tab[aria-current="page"]::after{display:none}
+html:root[data-look="pro"] .combo{background:#15130a!important;color:var(--pr-yellow)!important;font-weight:600}
+/* Ergebnis einer Runde: ganze Seite gelb, die neue Platte liegt obenauf */
+html.fokus[data-look="pro"]:has(.erg) :is(body,#aurora){background:var(--pr-yellow)!important}
+html.fokus[data-look="pro"]:has(.erg) .navbar{display:none}
+html.fokus[data-look="pro"]:has(.erg) main{padding:0!important}
+html.fokus[data-look="pro"]:has(.erg) #view{max-width:none;padding:0}
+.erg{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:clip;background:var(--pr-yellow,#ffc629);color:var(--pr-auf-gelb,#1b1605)}
+.erg-text{position:relative;z-index:2;padding:calc(24px + env(safe-area-inset-top,0px)) 20px 0;pointer-events:none}
+.erg-text > small{font-size:15px;font-weight:550}
+html:root[data-look="pro"] .erg-text .large{margin:8px 0 0 -.05em;color:inherit!important;font-size:clamp(48px,16.4vw,76px)!important;font-weight:700!important;line-height:.92!important;letter-spacing:-.055em!important;text-wrap:balance}
+.erg-text > p{margin-top:14px;font-size:16.5px;line-height:1.4;font-weight:450;text-wrap:pretty}
+html:root[data-look="pro"] .erg-text .kz{display:flex;margin-top:18px!important}
+html:root[data-look="pro"] .erg-text .kz > span + span{border-left-color:rgba(27,22,5,.22)}
+html:root[data-look="pro"] .erg-text .kz :is(b,small){color:inherit!important}
+.erg-bild{position:relative;flex:1 1 auto;min-height:250px;margin-top:6px;color:var(--pr-ink,var(--label));touch-action:pan-y}
+.erg-bild canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.erg-kn{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
+.erg-kn .btn-leer{background:var(--pr-yellow,#ffc629)!important}
+@media (min-width:640px) and (min-aspect-ratio:6/5){
+  .erg{justify-content:center;padding-left:clamp(28px,3.9vw,56px);gap:32px}
+  .erg-text{max-width:36vw;padding:0}
+  html:root[data-look="pro"] .erg-text .large{font-size:clamp(44px,min(6.6vw,13svh),132px)!important}
+  .erg-bild{position:absolute;inset:0;margin:0}
+  .erg-kn{position:relative;left:auto;right:auto;bottom:auto;grid-template-columns:min(320px,34vw)}
+}
+/* Eine Schicht: die Leiste mit den sieben Schichten steht mit auf dem gelben Kopf */
+html:root[data-look="pro"] #layerBody > .page-hero .ph-bg{inset:-160px calc(var(--rand) * -1) 0}
+html:root[data-look="pro"] #layerBody > .page-hero .ph-c{padding-block:6px 24px!important}
+html:root[data-look="pro"] .layer-pick{position:relative;z-index:2}
+html:root[data-look="pro"] #layerBody > .page-hero .ph-row .btn{height:54px;border-radius:14px!important}
+@media (min-width:900px) and (min-height:560px){html:root[data-look="pro"] #layerBody > .page-hero .ph-bg{inset:-260px calc(50% - 50vw) 0!important}}
+html:root[data-look="pro"] :is(.page-hero,.page-hero .ph-bg){border-radius:0!important}
+html:root[data-look="pro"] .lp[aria-current="page"]{background:#15130a!important;color:var(--pr-yellow)!important}
+html:root[data-look="pro"] .lp[aria-current="page"] :is(.si,.ic){color:var(--pr-yellow)!important}
+html:root[data-look="pro"] .lp:not([aria-current]){color:var(--pr-auf-gelb)!important}
+html:root[data-look="pro"] .lp.learned::after{background:#15130a!important;border-color:var(--pr-yellow);box-shadow:none!important}
+html:root[data-look="pro"] .page-hero .large{hyphens:manual;-webkit-hyphens:manual}
+html:root[data-look="pro"] .lk-kopf :is(.lk-dz,.lk-dz.auf,.lk-zr,.lk-wert small),html:root[data-look="pro"] .lk-kopf .auf{color:inherit!important}
+
+/* PC: Navigation oben statt an der Seite */
+@media (min-width:900px) and (min-height:560px){
+  html:root[data-look="pro"]{--leiste:76px}
+  html:root[data-look="pro"] .sidebar{inset:0 0 auto 0;z-index:30;display:flex;flex-direction:row;align-items:center;gap:32px;width:auto;height:var(--leiste);padding:0 clamp(28px,3.9vw,56px);overflow:visible;border:0!important;background:var(--bg)!important;color:var(--pr-ink);transition:background-color .2s}
+  html:root[data-look="pro"] .sidebar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--pr-line)}
+  html.kopf-gelb[data-look="pro"] .sidebar{background:var(--pr-yellow)!important;color:var(--pr-auf-gelb)}
+  html.buehne[data-look="pro"] .sidebar{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--pr-auf-gelb)}
+  html.buehne[data-look="pro"][data-boden="grund"] .sidebar{color:var(--pr-ink)}
+  html:is(.kopf-gelb,.buehne)[data-look="pro"] .sidebar::after{opacity:0}
+  html:root[data-look="pro"] .side-head{gap:12px;margin-right:auto;padding:0}
+  html:root[data-look="pro"] .side-head b{font-size:16.5px;font-weight:650;letter-spacing:-.02em}
+  html:root[data-look="pro"] .side-head small,html:root[data-look="pro"] .side-foot{display:none}
+  html:root[data-look="pro"] .app-mark{width:36px;height:36px;border-radius:9px;background:var(--pr-yellow)!important}
+  html:is(.kopf-gelb,.buehne)[data-look="pro"] .app-mark{background:#15130a!important}
+  html:is(.kopf-gelb,.buehne)[data-look="pro"] .app-mark i{background:var(--pr-yellow)!important}
+  html:root[data-look="pro"] .side-nav{display:flex;flex-direction:row;gap:4px;margin-right:-14px}
+  html:root[data-look="pro"] .side-item,html:root[data-look="pro"] .side-item[aria-current="page"]{display:flex;width:auto;height:44px;margin:0;padding:0 14px;border:0;border-radius:10px;background:none!important;color:inherit!important;font-size:16px;font-weight:500}
+  html:root[data-look="pro"] .side-item span{opacity:.62;transition:opacity .15s}
+  html:root[data-look="pro"] .side-item:hover span,html:root[data-look="pro"] .side-item[aria-current="page"] span{opacity:1}
+  html:root[data-look="pro"] .side-item[aria-current="page"]{font-weight:680}
+  html:root[data-look="pro"] .side-item .ic{display:none}
+  html:root[data-look="pro"] .side-item[data-nav="einstellungen"] .ic{display:block;color:inherit!important}
+  html:root[data-look="pro"] .side-item[data-nav="einstellungen"] span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  html:root[data-look="pro"] main{margin-left:0;padding-top:var(--leiste)}
+  html.buehne[data-look="pro"] main{padding:0!important}
+  html:root[data-look="pro"] .read-bar{left:0}
+  html:root[data-look="pro"] .navbar{position:relative;top:auto;max-width:min(1040px,100%);margin-inline:auto;padding-inline:0}
+  html:root[data-look="pro"] .navbar::before,html:root[data-look="pro"] .navbar .nav-title{display:none}
+  html:root[data-look="pro"] .navbar .back{width:auto;margin-left:-6px;padding:0 12px 0 0!important;gap:2px;font-size:16px;font-weight:550}
+  html:root[data-look="pro"] .navbar .back span{position:static;width:auto;height:auto;clip-path:none}
+  html:root[data-look="pro"] .page-hero .btn-ink{width:300px;margin-top:26px}
+  html.fokus[data-look="pro"] main{padding-top:0}
+  html:root[data-look="pro"] #view > :is(.page-hero,.title-block.farbkopf):first-child,html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero{margin-top:calc((var(--nbh,52px) + var(--leiste) + 4px) * -1)!important;padding-top:calc(var(--nbh,52px) + var(--leiste) + 10px)!important}
+  html:root[data-look="pro"] #view > :is(.page-hero,.page-hero:first-child) > .ph-c,html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero > .ph-c{padding-top:0!important}
+  html:root[data-look="pro"] #view > :is(.page-hero,.title-block.farbkopf):first-child,html:root[data-look="pro"] #view > .page-hero .ph-bg{border-radius:0!important}
+  html:root[data-look="pro"] #view > .title-block.farbkopf:first-child{background:none!important;padding-bottom:44px!important}
+  html:root[data-look="pro"] #view > .title-block.farbkopf:first-child::before,html:root[data-look="pro"] :is(#view,#layerBody) > .page-hero .ph-bg{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--pr-yellow)}
+  html:root[data-look="pro"] :is(#view,#layerBody) > :is(.page-hero,.title-block.farbkopf) .large{font-size:clamp(52px,6vw,88px)!important}
+  html:root[data-look="pro"] #view > .page-hero{padding-bottom:44px}
+  html:root[data-look="pro"] #view > .page-hero.mit-figur{display:block;min-height:clamp(420px,58svh,600px);padding-bottom:56px}
+  html:root[data-look="pro"] #view > .page-hero.mit-figur > .ph-c{max-width:46%}
+  html:root[data-look="pro"] .page-hero.mit-figur > .ph-fig{position:absolute;z-index:0;inset:0 calc(50% - 50vw);height:auto;pointer-events:none}
+  html:root[data-look="pro"] .page-hero.mit-figur > .ph-c{position:relative;z-index:1}
+  html:root[data-look="pro"] #view > .page-hero.mit-figur > .ph-c{padding-inline:0!important}
+  html:root[data-look="pro"] .navbar .nb-left{min-width:max-content}
+  html:root[data-look="pro"] .navbar .back{max-width:none}
+  html:root[data-look="pro"] #layerBody > .page-hero{max-width:none;padding-bottom:30px}
+  html:root[data-look="pro"] #layerBody > .page-hero .ph-c{max-width:640px}
+  html:root[data-look="pro"] #view > .page-hero.mit-figur > .ph-c > :is(.exam-note,.ph-l){max-width:var(--tb,420px)}
+  /* Übersichten: Platten rechts neben der Überschrift */
+  html:root[data-look="pro"] .title-block.farbkopf > .ph-fig{position:absolute;z-index:-1;inset:0 calc(50% - 50vw);overflow:hidden;color:var(--pr-ink);pointer-events:none}
+  html:root[data-look="pro"] #view > .title-block.farbkopf:has(.ph-fig){min-height:clamp(380px,50svh,520px)}
+  html:root[data-look="pro"] .title-block.farbkopf > .ph-fig ~ :is(.large,.kz){max-width:46%}
+}
 </style>
 
 <div id="statusSchleier" aria-hidden="true"></div>
@@ -3588,6 +3692,7 @@ const ICONS = {
   ueben:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 14v6M14 17h6"/>',
   check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   right:'<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
+  pfeil:'<path d="M4.5 12h15"/><path d="m13 5.5 6.5 6.5-6.5 6.5"/>',
   left:'<path d="m14.5 5.5-6.5 6.5 6.5 6.5"/>',
   up:'<path d="M12 19.5v-15"/><path d="m6 10.5 6-6 6 6"/>',
   down:'<path d="M12 4.5v15"/><path d="m6 13.5 6 6 6-6"/>',
@@ -4440,7 +4545,7 @@ function leinwand(el, bild) {
   let k = null;
   try { k = Kacheln.neu(bild); } catch (e) {}
   if (!k) return null;
-  k.farben((dunkel() ? ["#0c0c0e", "#ffc629", "#3a3011", "#7d6218", "#5b84ff", "#24262e", "#34343a"] : ["#ffffff", "#ffc629", "#fff0c2", "#ffdf85", "#1e4fd8", "#dfe3ec", "#dcdcd6"]).map(hexRgb));
+  k.farben((dunkel() ? ["#0c0c0e", "#ffc629", "#24221b", "#7a5d10", "#5b84ff", "#0c0c0e"] : ["#ffffff", "#ffc629", "#f4f1e6", "#ffe39a", "#1e4fd8", "#ffffff"]).map(hexRgb));
   const f = {x:0, y:0, kraft:0, ziel:0};
   const hin = e => { const r = bild.getBoundingClientRect(); f.x = e.clientX - r.left; f.y = e.clientY - r.top; f.ziel = 1; laufAn(); }, weg = () => { f.ziel = 0; };
   el.addEventListener("pointerdown", hin, {passive:true});
@@ -4449,22 +4554,45 @@ function leinwand(el, bild) {
   k.finger = dt => { f.kraft += (f.ziel - f.kraft) * (1 - Math.pow(.86, dt / 16.7)); return [f.x, f.y, f.kraft]; };
   return k;
 }
-/* Kopf eines Themas: Die Zeichnung lebt, beim Scrollen läuft sie in eine Linie aus und beim Zurückscrollen wieder zusammen */
-const TEMPO = {netz:.2, sicher:.22, admin:.34, platz:.2, wiso:.2, pruefung:.1, stapel:.16};
+/* Schild auf einer Platte: links der Name, rechts die Prozente, beide liegen in der Ebene. Klappt die Platte auf (u = 1),
+   klappen sie mit und stehen darunter. Gerechnet wird wie im Shader, darum kleben sie an ihrer Platte. */
+function schildLage(b, x, y, s, ts, u) {
+  const g = (s + (ts - s) * u) / s, m = (v, z) => ((v + (z - v) * u) * g).toFixed(4);
+  b.style.transform = `matrix(${m(.7071, 1)},${m(.3536, 0)},${m(-.7071, 0)},${m(.3536, 1)},${(x - s / 2).toFixed(1)},${(y - s / 2).toFixed(1)})`;
+}
+/* Maße der Schilder: --f Schriftgröße auf der Platte, --k Vergrößerung für die aufgeklappte Tafel */
+function schildMass(el, schilder, s, n, ts = s, schrift = 0) {
+  const {steg, o, p} = Kacheln.platte(s, n), f = steg * .56, k = schrift ? schrift / f * s / ts : 1;
+  Object.entries({"--s":s + "px", "--f":f + "px", "--k":k, "--sx":s / 2 + o - p * .43 + "px", "--sy":-steg * .3 + "px", "--px":-steg * .3 + "px", "--py":-steg * 1.35 + "px", "--ty":f * k * 1.42 + "px"}).forEach(([n, v]) => el.style.setProperty(n, v));
+  schilder.forEach(b => b.style.setProperty("--w", b.lastElementChild.offsetWidth * k + "px"));
+}
+/* Kopf eines Themas: Auf der obersten Platte liegt das Zeichen des Themas, ein Signal läuft hindurch.
+   Beim Scrollen gehen die Platten darunter auseinander. */
+const TEMPO = {netz:.24, sicher:.26, admin:.4, platz:.24, wiso:.24, pruefung:.24, osi:.24, themen:.24, code:.5, ziel:.3, stapel:.16};
 function kopfKacheln(el) {
-  const bild = el.querySelector("canvas"), id = el.dataset.id, k = leinwand(el, bild);
+  const bild = el.querySelector("canvas"), schild = el.querySelector(".schild"), id = el.dataset.id, k = leinwand(el, bild), E = 4;
   if (!k) { el.remove(); return null; }
-  const x = {ein:0, ist:0, zeit:0, w:0};
+  const x = {ist:0, zeit:0, w:0, h:0}, d = ebenenStapel(E, 9);
   x.takt = (r, dt) => {
     if (r.bottom < -20) return false;
-    if (x.w !== innerWidth) {
-      x.w = innerWidth; k.groesse();
-      const l = Kacheln.bild[id](k.w, k.h - 14, id === "pruefung" ? {fragen:PZ_COUNT} : undefined);
-      k.bilder([l, Kacheln.bild.linie(k.w, k.h, {zahl:Math.min(l.length, Math.round(k.w / 9))})]);
+    if (x.w !== innerWidth || x.h !== el.clientHeight) {
+      x.w = innerWidth; x.h = el.clientHeight; k.groesse();
+      const breit = PC.matches;
+      d.s = breit ? Math.min(k.w * .43, 640) : Math.min(k.w * .954, 440);
+      d.x = breit ? Math.min(k.w * .735, k.w / 2 + 420) : Math.max(10 + d.s * .7071, k.w - d.s * .57); d.y = breit ? Math.max(96, (k.h - d.s * .7071) * .42) + d.s * .3536 : 26 + d.s * .3536;
+      d.luft = d.s * .13;
+      k.bilder([Kacheln.bild.zeichen({name:id, x:d.x, y:d.y, s:d.s, luft:d.luft, ebenen:E})]);
+      schildMass(el, [schild], d.s, 11);
+      // Der Text daneben endet vor der linken Ecke der Platten
+      if (breit) el.parentNode.style.setProperty("--tb", d.x - d.s * .7071 - el.parentNode.getBoundingClientRect().left - 20 + "px");
     }
-    x.zeit += dt / 1000; x.ein = Math.min(1, x.ein + dt / 1300);
-    x.ist += (klemm((scrollY - 14) / 250) * .999 - x.ist) * (1 - Math.pow(.82, dt / 16.7));
-    k.zeichne({stand:x.ist, ein:x.ein, zeit:x.zeit, tempo:[TEMPO[id], 0], finger:k.finger(dt), breite:id === "pruefung" ? .5 : 1});
+    x.zeit += dt / 1000;
+    x.ist += (klemm((scrollY - 6) / 320) - x.ist) * (1 - Math.pow(.84, dt / 16.7));
+    const ebenen = d.schritt(dt);
+    for (let e = 0; e < E; e++) ebenen[e][0] += e * d.s * .13 * x.ist - x.ist * d.s * .06;
+    k.zeichne({zeit:x.zeit, tempo:[TEMPO[id], 0], ebenen, finger:k.finger(dt)});
+    schildLage(schild, d.x, d.y + ebenen[0][0], d.s, d.s, 0);
+    schild.style.opacity = ebenen[0][1];
     return true;
   };
   x.ende = () => k.ende();
@@ -4570,7 +4698,11 @@ function strecke(el) {
   sg = x;
   return x;
 }
-const pageHero = (c, {fig = "", ic = "", kicker = "", title, en = "", lede = "", extra = ""}) => `<section class="page-hero${fig && neuerLook() ? " mit-figur" : ""}" style="${onColor(c)};--akt:${tief(c, 6.2)}"><span class="ph-bg"></span>${fig && neuerLook() ? `<div class="ph-fig" data-lauf="kopf" data-id="${fig}" aria-hidden="true"><canvas></canvas></div>` : ""}<div class="ph-c">${ic && !(fig && neuerLook()) ? `<span class="ph-ic">${ic}</span>` : ""}${kicker ? `<div class="ph-k">${kicker}</div>` : ""}<h1 class="large">${title}</h1>${en ? `<div class="ph-en">${en}</div>` : ""}${lede ? `<p class="ph-l">${lede}</p>` : ""}${extra}</div></section>`;
+/* Der eine Knopf im Seitenkopf */
+const hauptKnopf = (attr, ic, text) => neuerLook() ? `<button class="btn btn-ink" ${attr}><span>${text}</span>${icon("pfeil", 22)}</button>` : `<button class="btn btn-fill btn-lg cta" ${attr}>${ic ? `${icon(...ic)} ` : ""}${text}</button>`;
+const pageHero = (c, {fig = "", schild = ["", ""], ic = "", kicker = "", title, en = "", lede = "", extra = ""}) => `<section class="page-hero${fig && neuerLook() ? " mit-figur" : ""}" style="${onColor(c)};--akt:${tief(c, 6.2)}"><span class="ph-bg"></span>${fig && neuerLook() ? `<div class="ph-fig" data-lauf="kopf" data-id="${fig}" aria-hidden="true"><canvas></canvas><div class="schild"><b>${schild[0] || ""}</b><span>${schild[1] || ""}</span></div></div>` : ""}<div class="ph-c">${ic && !(fig && neuerLook()) ? `<span class="ph-ic">${ic}</span>` : ""}${kicker ? `<div class="ph-k">${kicker}</div>` : ""}<h1 class="large">${neuerLook() ? trenne(title) : title}</h1>${en ? `<div class="ph-en">${en}</div>` : ""}${lede ? `<p class="ph-l">${lede}</p>` : ""}${extra}</div></section>`;
+/* Lange Wörter dürfen in großen Überschriften an der richtigen Stelle umbrechen */
+const trenne = s => s.replace(/([A-Za-zäöüß]{3})(dienste|lösungen|betrieb|ziele|bedarf|schutz|software|maßnahmen|beratung|management|vertrag|zahlen|formen|recht|versicherung|prüfung|schicht|platz|training|bedingungen|tragungs|sierung|tration|lungen|selung|mieren|kunde)(?![a-zäöü]*\u00ad)/g, "$1\u00ad$2").replace(/arbeits(?=\u00adschutz)/, "\u00adarbeits");
 const heroBar = v => `<div class="ph-bar"><span class="track"><i style="width:${v}%"></i></span><span data-count="${v}" data-suffix=" %">${v} %</span></div>`;
 const EASE_SOFT = "cubic-bezier(.16,1,.3,1)";
 const EINFACH = window.LERN_EINFACH || {units:{}, layers:{}, pages:{}, intro:{}};
@@ -4671,10 +4803,13 @@ document.addEventListener("keydown", e => {
   setEasy(map[e.key]);
 }, true);
 /* Seitenkopf mit Kennzahlen (wie die Ziffern einer Live-Aktivität) */
-const kopfZahlen = (kicker, title, zahlen) => `<header class="title-block">${kicker ? `<div class="kicker">${kicker}</div>` : ""}<h1 class="large">${title}</h1><div class="kz">${zahlen.map(([w, t]) => `<span><b>${w}</b><small>${t}</small></span>`).join("")}</div></header>`;
+/* Zeichnung im Kopf einer Übersicht, nur wo daneben Platz ist */
+const PC = matchMedia("(min-width:900px) and (min-height:560px)");
+const kopfFigur = (id, links, rechts) => neuerLook() && PC.matches ? `<div class="ph-fig" data-lauf="kopf" data-id="${id}" aria-hidden="true"><canvas></canvas><div class="schild"><b>${links}</b><span>${rechts}</span></div></div>` : "";
+const kopfZahlen = (kicker, title, zahlen, figur = "") => `<header class="title-block">${figur}${kicker ? `<div class="kicker">${kicker}</div>` : ""}<h1 class="large">${neuerLook() ? trenne(title) : title}</h1><div class="kz">${zahlen.map(([w, t]) => `<span><b>${w}</b><small>${t}</small></span>`).join("")}</div></header>`;
 /* Eine Insel pro Kategorie: Symbol, Name, Kurzinfo, Prozent und Fortschritt */
 const kategorieInsel = ({go, c, cover, eye = "", title, sub, v, links, rechts}) => `<button class="w w-kat" data-go="${go}" data-zoom style="${onColor(c)}"><span class="w-zeile"><span class="w-cover" aria-hidden="true">${cover}</span><span class="w-text">${eye ? `<small class="w-eye">${eye}</small>` : ""}<b>${title}</b><span>${sub}</span></span><span class="w-proz" aria-label="${v} Prozent">${v}<small>%</small></span></span><span class="w-fort"><span>${links}</span><i aria-hidden="true"><b style="width:${v}%"></b></i><span>${rechts}</span></span></button>`;
-const titleBlock = (kicker, title, lede) => `<header class="title-block">${kicker ? `<div class="kicker">${kicker}</div>` : ""}<h1 class="large">${title}</h1>${lede ? `<p class="lede" style="margin-top:6px">${lede}</p>` : ""}</header>`;
+const titleBlock = (kicker, title, lede) => `<header class="title-block">${kicker ? `<div class="kicker">${kicker}</div>` : ""}<h1 class="large">${neuerLook() ? trenne(title) : title}</h1>${lede ? `<p class="lede" style="margin-top:6px">${lede}</p>` : ""}</header>`;
 
 /* ---------------- Navigation ---------------- */
 const TABS = [["start","Übersicht","Start"],["themen","Themen","Themen"],["code","Programmieren","Code"],["trainieren","Trainieren","Trainieren"],["suche","Suche","Suche"]];
@@ -4686,7 +4821,7 @@ const PUSHED = {einstellungen:{parent:"start", title:"Einstellungen"}, "set-size
   schichten:{parent:"modul-osi", title:"Schichten", depth:3}, kapselung:{parent:"modul-osi", title:"Kapselung", depth:3}, fakten:{parent:"modul-osi", title:"Fakten", depth:3}, quiz:{parent:"modul-osi", title:"Quiz", depth:3}, karten:{parent:"modul-osi", title:"Lernkarten", depth:3}, ueben:{parent:"modul-osi", title:"Übungen", depth:3},
   "pruefung-ap1":{parent:"trainieren", title:"Probeprüfung AP1"}, "pruefung-ap2":{parent:"trainieren", title:"Probeprüfung AP2"},
   pro:{parent:"einstellungen", title:"Pro", depth:3}, datenschutz:{parent:"einstellungen", title:"Datenschutz", depth:3}, nutzungsbedingungen:{parent:"einstellungen", title:"Nutzungsbedingungen", depth:3}, impressum:{parent:"einstellungen", title:"Impressum", depth:3}};
-$("#sideNav").innerHTML = TABS.map(([k, label]) => `<button class="side-item" data-go="${k}" data-nav="${k}">${icon(k)}<span>${label}</span></button>`).join("") + `<button class="side-item" data-go="einstellungen" data-nav="einstellungen">${icon("gear")}<span>Einstellungen</span></button>`;
+$("#sideNav").innerHTML = TABS.map(([k, , label]) => `<button class="side-item" data-go="${k}" data-nav="${k}">${icon(k)}<span>${label}</span></button>`).join("") + `<button class="side-item" data-go="einstellungen" data-nav="einstellungen">${icon("gear")}<span>Einstellungen</span></button>`;
 $("#tabbar").insertAdjacentHTML("beforeend", TABS.map(([k, , short]) => `<button class="tab" data-go="${k}" data-nav="${k}">${icon(k, 23)}<span>${short}</span></button>`).join(""));
 
 let actHandler = null, keyHandler = null, encTimer = null, odTimer = null, pzTimer = null, prevRoute = null, curRoute = null, enterT = null;
@@ -5089,11 +5224,12 @@ function vtWechsel(ziel, richtung, vorher, nachher) {
 let statusLetzte = "", statusRaf = 0;
 function statusFarbe() {
   statusRaf = 0;
-  const kopf = view.querySelector(":scope > .page-hero:first-child .ph-bg, :scope > .read-bar:first-child + .page-hero .ph-bg, :scope > .title-block.farbkopf:first-child");
-  const nb = $("#navbar"), grenze = nb ? nb.offsetHeight : 0;
+  const kopf = view.querySelector(":scope > .page-hero:first-child .ph-bg, :scope > .read-bar:first-child + .page-hero .ph-bg, :scope > .title-block.farbkopf:first-child, #layerBody > .page-hero:first-child .ph-bg");
+  const nb = $("#navbar"), leiste = $(".sidebar"), grenze = neuerLook() && leiste.offsetHeight ? leiste.offsetHeight : nb ? nb.offsetHeight : 0;
   let farbe = getComputedStyle(document.body).backgroundColor;
   const ueberKopf = !!(kopf && kopf.getBoundingClientRect().bottom > grenze);
   if (nb) nb.classList.toggle("ueber-kopf", ueberKopf);
+  document.documentElement.classList.toggle("kopf-gelb", ueberKopf);
   if (ueberKopf) farbe = getComputedStyle(kopf).backgroundColor;
   const m = (farbe.match(/[0-9.]+/g) || []).map(Number);
   if (m.length < 3) return;
@@ -5168,6 +5304,7 @@ function render() {
   if (r.mod) curMod = MOD[r.mod];
   // In einer Runde stört kein Menü
   document.documentElement.classList.toggle("fokus", r.view === "heute" || r.view === "runde");
+  document.documentElement.classList.toggle("buehne", r.view === "start" && neuerLook());
   const tabKey = r.tab ? r.tab : r.view === "einstellungen" || r.parent === "einstellungen" ? "einstellungen" : r.mod ? "themen" : r.parent || r.view;
   document.querySelectorAll("[data-nav]").forEach(b => { if (b.dataset.nav === tabKey) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   const tabI = TABS.findIndex(t => t[0] === tabKey);
@@ -5193,8 +5330,8 @@ function render() {
   if (moving && !silentNav) zaehlHoch(view);
   // Farbschleier der Kachel oben auf der Zielseite (nicht, wo die Seite schon eine farbige Kopfkarte hat)
   document.documentElement.style.setProperty("--nbh", $("#navbar").offsetHeight + "px");
-  const kopf = KACHEL[r.view] && view.querySelector(":scope > .title-block");
-  if (kopf) { kopf.classList.add("farbkopf"); kopf.setAttribute("style", onColor(KACHEL[r.view]) + ";--akt:" + tief(KACHEL[r.view], 6.2)); }
+  const kf = KACHEL[r.view] || (neuerLook() ? APPLE.gelb : ""), kopf = kf && view.querySelector(KACHEL[r.view] ? ":scope > .title-block" : ":scope > .title-block:first-child");
+  if (kopf) { kopf.classList.add("farbkopf"); kopf.setAttribute("style", onColor(kf) + ";--akt:" + tief(kf, 6.2)); }
   view.classList.remove("getoent");
   if (moving && !reduced() && !silentNav && !vtAktiv) {
     const oldShelf = ghostEl && ghostEl.querySelector(".shelf");
@@ -5993,13 +6130,15 @@ const openCurve = pts => {
 let homeSel = null, accObs = null;
 const DAY_LONG = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 /* ---------------- Startseite im neuen Design ----------------
-   Vier Bilder aus denselben großen Blöcken: deine Themen als Ebenen mit der Runde für heute, die Ebenen aufgeklappt zu Tafeln,
-   deine Woche und die Prüfung mit einem Block je Frage. Beim Scrollen geht eins ins andere über.
+   Eine gelbe Bühne mit vier Szenen aus denselben Blöcken: die Runde für heute vor dem Stapel deiner Themen, die Platten
+   aufgeklappt als Übersicht, deine Woche und die Prüfung mit einem Block je Frage. Beim Scrollen geht eine in die andere über,
+   dazwischen wächst eine Platte aus der Mitte und wird zum neuen Boden.
    Ohne WebGL2 oder mit „Animationen aus“ stehen die vier Abschnitte einfach untereinander. */
 function startNeu(d) {
-  const {vals, ti, heute, streak, summe, due, dateTxt} = d, p = rundenPlan();
-  const noch = DAY_GOAL - heute, tage = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"], kann = MODS.map(m => modProgress(m.id));
+  const {vals, ti, heute, streak, summe, due} = d, p = rundenPlan(), {themen} = bkDaten;
+  const noch = DAY_GOAL - heute, tage = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
   const teile = [p.alt.length ? `${p.alt.length} wiederholen` : "", p.lesen ? "kurz lesen" : "", p.neu.length ? `${p.neu.length} Aufgaben lösen` : ""].filter(Boolean).join(", ");
+  const knopf = (ziel, text, art = "btn-ink") => `<button class="btn ${art}" data-go="${ziel}"><span>${text}</span>${icon("pfeil", 22)}</button>`;
   actHandler = act => {
     if (act !== "howto") return;
     howtoSeen = true; haptic("light");
@@ -6007,127 +6146,116 @@ function startNeu(d) {
     const h = view.querySelector(".bk-hilfe"); if (h) h.remove();
   };
   paint(`
-  <header class="dh hk">
-    <div><small class="dh-d">${dateTxt}</small><h1 class="large">Heute</h1></div>
-    <button class="nb-round" data-go="einstellungen" aria-label="Einstellungen">${icon("gear", 20)}</button>
-  </header>
   <section class="bk" data-lauf="kacheln" aria-label="Dein Lernstand">
     <div class="bk-fest">
+      <i class="bk-boden" aria-hidden="true"></i>
       <canvas class="bk-bild" aria-hidden="true"></canvas>
-      <article class="bk-t bk-karte" data-b="1"><header><small>Deine Themen</small><h2>Wo du stehst</h2><p>Je mehr du von einem Thema kannst, desto gelber wird seine Ebene.</p></header></article>
-      ${MODS.map((m, e) => `<button class="eb-n" data-go="modul-${m.id}" aria-label="${m.title}, ${kann[e]} Prozent"><b>${KURZ[m.id] || m.title}</b><span>${kann[e]} %</span></button>`).join("")}
-      <div class="bk-texte">
-        <article class="bk-t bk-heute" data-b="0">
-          <small>${p.ort}, etwa ${p.minuten} Minuten</small><h2>${p.titel}</h2><p>${teile.charAt(0).toUpperCase() + teile.slice(1)}.</p>
-          <button class="btn btn-fill btn-lg" data-go="runde">${icon("play", 18)} ${rundeOffen() ? "Runde fortsetzen" : "Runde starten"}</button>
-          <p class="bk-leg"><span><i class="b"></i>kannst du</span><span><i class="g"></i>heute dran</span></p>
-        </article>
-        <article class="bk-t" data-b="2">
-          <div class="bk-tage">${tage.map((n, i) => `<span${i === ti ? ' class="jetzt"' : ""}>${n}<b>${i > ti ? "" : vals[i]}</b></span>`).join("")}</div>
-          <small>Diese Woche${streak > 1 ? `, ${streak} Tage in Folge` : ""}</small><h2>${summe ? `${nf(summe)} ${summe === 1 ? "Aufgabe" : "Aufgaben"}` : "Noch keine Aufgaben"}</h2><p>${noch > 0 ? `Heute noch ${noch} bis zum Tagesziel.` : "Dein Tagesziel für heute ist geschafft."} Jeder Block ist eine gelöste Aufgabe.</p>
-          <div class="bk-kn"><button class="btn btn-fill" data-go="heute">Tagesmix${due ? `, ${due} fällig` : ""}</button><button class="btn btn-tint" data-go="statistik">Lernkurve</button></div>
-        </article>
-        <article class="bk-t" data-b="3">
-          <small>Probeprüfung</small><h2>${PZ_COUNT} Fragen, ${PZ_MINUTES} Minuten</h2><p>Jedes Mal neu gezogen: aus ${pzPool("AP1").length} Fragen für AP1 und ${pzPool("AP2").length} für AP2. Ohne Hinweise, wie in echt.</p>
-          <div class="bk-kn"><button class="btn btn-fill" data-go="pruefung-ap1">AP1 starten</button><button class="btn btn-fill" data-go="pruefung-ap2">AP2 starten</button></div>
-        </article>
-      </div>
+      ${themen.map((m, e) => { const v = modProgress(m.id); return `<button class="eb-n schild" style="z-index:${9 - e}" data-go="modul-${m.id}" aria-label="${m.title}, ${v} Prozent"><b>${KURZ[m.id] || m.title}</b><span>${v} %</span></button>`; }).join("")}
+      <article class="bk-t" data-b="0">
+        <div class="bk-o"><small>Heute, ${p.minuten} Minuten</small><h1>${trenne(p.titel)}</h1><p>${teile.charAt(0).toUpperCase() + teile.slice(1)}.</p></div>
+        <div class="bk-u">${knopf("runde", rundeOffen() ? "Runde fortsetzen" : "Runde starten")}</div>
+      </article>
+      <article class="bk-t" data-b="1">
+        <div class="bk-o"><small>Deine Themen</small><h2>Wo du stehst</h2><p>Je mehr du von einem Thema kannst, desto gelber wird seine Platte.</p></div>
+      </article>
+      <article class="bk-t bk-woche" data-b="2">
+        <div class="bk-o"><small>Diese Woche${streak > 1 ? `, ${streak} Tage in Folge` : ""}</small><h2>${summe ? `${nf(summe)} ${summe === 1 ? "Aufgabe" : "Aufgaben"}` : "Noch keine Aufgaben"}</h2><p>${noch > 0 ? `Heute noch ${noch} bis zum Tagesziel.` : "Dein Tagesziel für heute ist geschafft."}${due ? ` ${due} ${due === 1 ? "Aufgabe ist" : "Aufgaben sind"} zum Wiederholen fällig.` : ""}</p></div>
+        <div class="bk-tage">${tage.map((n, i) => `<span${i === ti ? ' class="jetzt"' : ""}>${n}<b>${i > ti ? "" : vals[i]}</b></span>`).join("")}</div>
+        <div class="bk-u">${knopf("heute", "Tagesmix", "btn-gelb")}<button class="btn btn-leer" data-go="statistik">Lernkurve</button></div>
+      </article>
+      <article class="bk-t" data-b="3">
+        <div class="bk-o"><small>Probeprüfung</small><h2>${PZ_COUNT}\u00a0Fragen, ${PZ_MINUTES}\u00a0Minuten</h2><p>Jedes Mal neu gezogen, ohne Hinweise, wie in echt.</p></div>
+        <div class="bk-u">${knopf("pruefung-ap1", "AP1 starten")}${knopf("pruefung-ap2", "AP2 starten")}</div>
+      </article>
+      <button class="bk-zahn" data-go="einstellungen" aria-label="Einstellungen">${icon("gear", 23)}</button>
       <div class="bk-punkte" aria-hidden="true">${"<i></i>".repeat(4)}</div>
     </div>
   </section>
   ${howtoSeen ? "" : `<section class="section bk-hilfe"><h2 class="section-t">So funktioniert’s</h2>
-    <ol>${[["Runde starten", "Eine Seite lesen und gleich ein paar Aufgaben dazu lösen. Mehr musst du nicht planen."], ["Ebenen füllen", "Jedes Thema ist eine Ebene. Je mehr du davon kannst, desto gelber wird sie."], ["Dranbleiben", "Was du noch nicht kannst, kommt öfter dran. Was sitzt, seltener."]].map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join("")}</ol>
+    <ol>${[["Runde starten", "Eine Seite lesen und gleich ein paar Aufgaben dazu lösen. Mehr musst du nicht planen."], ["Platten füllen", "Jedes Thema ist eine Platte. Je mehr du davon kannst, desto gelber wird sie."], ["Dranbleiben", "Was du noch nicht kannst, kommt öfter dran. Was sitzt, seltener."]].map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join("")}</ol>
     <button class="btn btn-tint" data-act="howto">Verstanden</button></section>`}`);
 }
-/* Ein Stapel aus Themen-Ebenen, der lebt: Die Ebenen fallen nacheinander herein, um die gewählte öffnet sich eine Lücke,
-   Antippen oder Zeigen wählt eine andere. Liefert je Ebene Hub und Deckkraft für die Zeichnung. */
-function ebenenStapel(el, zahl, wahl) {
-  const d = {wahl, zeit:0, x:0, y:0, s:100, luft:40, an:true, hub:Array(zahl).fill(0), sicht:Array(zahl).fill(0), da:0, tipp:null};
-  const ziel = Array(zahl).fill(0);
-  d.schritt = (dt, ruhig) => {
+/* Ein Stapel aus Platten, der lebt: Sie fallen nacheinander herein, neben der gewählten öffnet sich eine Lücke.
+   Liefert je Platte Hub und Deckkraft für die Zeichnung. */
+function ebenenStapel(zahl, wahl) {
+  const d = {wahl, zeit:0, x:0, y:0, s:100, luft:40, hub:Array(zahl).fill(0), sicht:Array(zahl).fill(0), fall:Array(zahl).fill(0)};
+  d.schritt = dt => {
     d.zeit += dt / 1000;
-    // Abstände: neben der gewählten Ebene mehr Luft, sonst weniger, die Gesamthöhe bleibt gleich
-    const g = Array.from({length:zahl - 1}, (_, j) => 1 + 1.15 * (j === d.wahl || j === d.wahl - 1 ? 1 : 0)), summe = g.reduce((a, b) => a + b, 0) || 1;
+    // Neben der gewählten Platte sieht man eine ganze Reihe Blöcke der nächsten, dafür rücken die anderen zusammen
+    const offen = j => j === d.wahl || j === d.wahl - 1, weit = d.s * .174, viele = [...Array(zahl - 1).keys()].filter(offen).length, rest = (d.luft * (zahl - 1) - weit * viele) / Math.max(1, zahl - 1 - viele), f = 1 - Math.pow(.87, dt / 16.7);
     let y = 0;
-    for (let e = 0; e < zahl; e++) { ziel[e] = y * d.luft * (zahl - 1) / summe - e * d.luft; y += g[e] || 0; }
-    const f = 1 - Math.pow(.87, dt / 16.7);
     for (let e = 0; e < zahl; e++) {
-      d.hub[e] += (ziel[e] - d.hub[e]) * f;
-      // Die unterste Ebene kommt zuerst, die anderen setzen sich darauf
-      const r = klemm((d.zeit - .15 - (zahl - 1 - e) * .13) / .75), k = 1 - r;
-      d.sicht[e] = klemm(r * 3);
-      d.fall = d.fall || []; d.fall[e] = -k * k * k * d.s * .9 + Math.sin(3.14159 * klemm((r - .62) / .38)) * d.s * .035;
+      d.hub[e] += (y - e * d.luft - d.hub[e]) * f; y += offen(e) ? weit : rest;
+      // Die unterste Platte kommt zuerst, die anderen setzen sich darauf
+      const r = klemm((d.zeit - .12 - (zahl - 1 - e) * .11) / .8), k = 1 - r;
+      d.sicht[e] = klemm(r * 4);
+      d.fall[e] = -k * k * k * d.s * 1.1 + Math.sin(3.14159 * klemm((r - .62) / .38)) * d.s * .03;
     }
-    d.da = klemm((d.zeit - .7) / .5);
     return Array.from({length:8}, (_, e) => e < zahl ? [d.hub[e] + d.fall[e], d.sicht[e]] : [0, 1]);
   };
   d.mitte = e => d.y + d.luft * e + d.hub[e] + d.fall[e];
-  const treffer = ev => {
-    if (!d.an || ev.target.closest("button,a,.bk-t")) return -1;
-    const r = el.getBoundingClientRect(), x = ev.clientX - r.left - d.x, y = ev.clientY - r.top;
-    for (let e = 0; e < zahl; e++) if (Math.abs(x) / (d.s * .7071) + Math.abs(y - d.mitte(e)) / (d.s * .3536) <= 1) return e;
-    return -1;
-  };
-  el.addEventListener("pointermove", ev => { if (ev.pointerType !== "mouse") return; const e = treffer(ev); el.style.cursor = e < 0 ? "" : "pointer"; if (e >= 0 && e !== d.wahl) { d.wahl = e; laufAn(); } });
-  el.addEventListener("pointerdown", ev => { d.tipp = [ev.clientX, ev.clientY, treffer(ev), d.wahl]; });
-  el.addEventListener("pointerup", ev => {
-    const t = d.tipp; d.tipp = null;
-    if (!t || t[2] < 0 || Math.hypot(ev.clientX - t[0], ev.clientY - t[1]) > 9) return;
-    haptic("select");
-    // Mit der Maus ist die Ebene schon gewählt, mit dem Finger wählt der erste Tipp und der zweite öffnet
-    if (ev.pointerType === "mouse" || t[2] === t[3]) go("modul-" + MODS[t[2]].id); else { d.wahl = t[2]; laufAn(); }
-  });
   return d;
 }
-const EB_N = 6;
+const EB_N = 6, BREIT = matchMedia("(min-width:640px) and (min-aspect-ratio:6/5)");
+/* Große Überschrift: so groß wie möglich, aber kein Wort ragt hinaus und sie bleibt unter der erlaubten Höhe */
+function grossSetzen(h, max, hoehe) {
+  let g = Math.round(max);
+  h.style.fontSize = g + "px";
+  while (g > 30 && (h.scrollWidth > h.clientWidth + 1 || h.offsetHeight > hoehe)) h.style.fontSize = (g -= 2) + "px";
+}
 let bkDaten = null;
 function startKacheln(el) {
-  const fest = el.firstElementChild, bild = fest.querySelector("canvas"), punkte = [...fest.querySelectorAll(".bk-punkte i")];
-  const texte = [...fest.querySelectorAll("[data-b]")].sort((a, b) => a.dataset.b - b.dataset.b), n = texte.length, namen = [...fest.querySelectorAll(".eb-n")], kopfText = fest.querySelector(".bk-karte header");
+  const fest = el.firstElementChild, bild = fest.querySelector("canvas"), boden = fest.querySelector(".bk-boden"), punkte = [...fest.querySelectorAll(".bk-punkte i")], tageEl = fest.querySelector(".bk-tage");
+  const texte = [...fest.querySelectorAll("[data-b]")], n = texte.length, namen = [...fest.querySelectorAll(".eb-n")], T = namen.length;
   const k = bkDaten && leinwand(fest, bild);
   if (!k) { el.classList.add("still"); return null; }
-  const x = {ist:0, ein:0, jetzt:-1, zeit:0, w:0, h:0, links:0, orte:[], ts:0}, d = ebenenStapel(fest, MODS.length, bkDaten.thema), T = MODS.length;
+  const x = {ist:0, jetzt:-1, zeit:0, w:0, h:0, orte:[], ts:0, grund:null}, d = ebenenStapel(T, 0), {ebenen} = bkDaten;
   bild.addEventListener("webglcontextlost", () => { if (el.isConnected) { el.classList.add("still"); x.tot = true; } });
+  namen.forEach((b, e) => ["pointerenter", "pointerdown"].forEach(a => b.addEventListener(a, () => { if (x.ist < .1) { d.wahl = e; laufAn(); } })));
+  fest.addEventListener("pointerleave", () => { d.wahl = 0; });
+  if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { x.w = 0; laufAn(); });
   const bauen = () => {
     k.groesse();
-    // Auf breiten Schirmen steht das Bild rechts neben dem Text, sonst darüber
-    const breit = innerWidth >= 760, w = fest.clientWidth, h = k.h, unten = texte[0].parentElement.offsetHeight, letzte = texte[0].lastElementChild, text = letzte.offsetTop + letzte.offsetHeight - texte[0].firstElementChild.offsetTop + 20, links = x.links = breit ? (k.w - w) / 2 : 0;
-    const bx = breit ? w * .46 : 0, bw = breit ? w - bx : w, bh = breit ? Math.min(480, h - 90) : h - unten - 10, oben = breit ? (h - bh) / 2 : 0;
-    // Stapel: links die Ebenen, rechts daneben ihre Namen, die Prozente nur auf breiten Schirmen
-    fest.classList.toggle("knapp", w < 980);
-    const name = Math.max(...namen.map(b => 24 + b.firstElementChild.offsetWidth)) + (w < 980 ? 14 : 62);
-    const platz = breit ? h - 40 : h - text - 34, rand = breit ? 0 : 20;
-    d.s = Math.min((bw - rand * 2 - name) / 1.4142, platz * .36, 330);
-    d.luft = Math.min((platz - d.s * .7071) / (T - 1), d.s * .42);
-    d.x = bx + rand + d.s * .7071; d.y = (platz - d.s * .7071 - d.luft * (T - 1)) / 2 + d.s * .3536 + (breit ? 20 : 22);
-    // Tafeln: so groß es geht, zwei oder drei nebeneinander
-    const kopf = breit ? 0 : kopfText.offsetHeight + 16, fw = bw - rand * 2, fh = h - kopf - (breit ? 24 : 12), schrift = 46;
-    const wahl = [2, 3].map(sp => { const ze = Math.ceil(T / sp); return {sp, ze, s:Math.min((fw - (sp - 1) * 22) / sp, fh / ze - schrift, 230)}; }).sort((a, b) => b.s - a.s)[0], {sp, ze} = wahl;
-    x.ts = wahl.s;
-    const sx = Math.min((fw - x.ts * sp) / (sp - 1), 34), x0 = bx + rand + (fw - (x.ts * sp + sx * (sp - 1))) * (breit ? 1 : .5), y0 = kopf + (fh - ze * (x.ts + schrift)) / 2 + (breit ? 12 : 0);
-    x.orte = MODS.map((m, e) => [x0 + (e % sp) * (x.ts + sx), y0 + Math.floor(e / sp) * (x.ts + schrift)]);
-    fest.style.setProperty("--ts", x.ts + "px");
-    const ebenen = bkDaten.ebenen;
-    fest.style.setProperty("--bk-b", bw + "px"); fest.style.setProperty("--bk-u", bh / 2 + "px");
-    k.bilder([Kacheln.bild.stapel({x:d.x + links, y:d.y, s:d.s, luft:d.luft, n:EB_N, ebenen}), Kacheln.bild.tafeln({orte:x.orte.map(([a, b]) => [a + links + x.ts / 2, b + 34 + x.ts / 2]), s:x.ts, n:EB_N, ebenen}), ...["woche", "pruefung"].map(b => {
-      const l = Kacheln.bild[b](bw, b === "woche" ? bh : bh - 8, b === "woche" ? {...bkDaten.woche, rand} : {fragen:PZ_COUNT});
-      // Am PC steht die Woche in der Mitte statt am unteren Rand, die Wochentage rücken mit
-      const hoch = breit && b === "woche" ? Math.min(...l.map(p => p[1])) / 2 : 0;
-      if (hoch) fest.style.setProperty("--bk-u", bh / 2 - hoch + "px");
-      return l.map(p => [p[0] + links + bx, p[1] + oben - hoch, p[2], p[3], p[4], p[5]]);
-    })]);
+    const W = k.w, H = k.h, breit = BREIT.matches, leiste = $(".sidebar").offsetHeight, rand = breit ? Math.max(28, Math.min(56, W * .039)) : 20;
+    if (breit) { d.s = Math.min(W * .48, H * .8); d.x = W * .735; }
+    const tb = breit ? d.x - d.s * .7071 - rand - 16 : W - rand * 2;
+    fest.style.setProperty("--tb", tb + "px"); fest.style.setProperty("--tr", rand + "px");
+    texte.forEach(t => grossSetzen(t.querySelector("h1,h2"), breit ? Math.min(W * .0735, H * .16, 150) : Math.min(W * .182, H * .1, 104), breit ? H * .5 : t.dataset.b === "1" && H < 680 ? H * .13 : H * .3));
+    // Was zwischen Überschrift und Knöpfen frei ist, am PC die Fläche rechts neben dem Text
+    const frei = texte.map(t => { const o = t.querySelector(".bk-o"), u = t.querySelector(".bk-u"); return breit ? {x:rand + tb + 24, y:leiste + 24, b:W - rand * 2 - tb - 24, h:H - leiste - 54} : {x:rand, y:o.offsetTop + o.offsetHeight + 18, b:W - rand * 2, h:(u ? u.offsetTop - 18 : H - 16) - o.offsetTop - o.offsetHeight - 18}; });
+    // Stapel: am Handy zwischen Überschrift und Knopf, rechts angeschnitten
+    if (breit) { d.y = Math.max(H * .37, leiste - 2 + d.s * .3536); d.luft = Math.min(d.s * .133, (H - d.s * .085 - d.y) / (T - 1)); }
+    else {
+      const f = frei[0], unten = f.y + f.h - 24;
+      d.s = Math.min(W * .954, (unten - f.y) / .95); d.x = 10 + d.s * .7071;
+      d.y = f.y + 4 + d.s * .3536; d.luft = Math.min(d.s * .155, (unten - d.y) / (T - 1)); d.y += Math.max(0, unten - d.y - d.luft * (T - 1)) * .5;
+    }
+    // Tafeln: so groß es geht, zwei oder drei nebeneinander, Name und Prozent stehen darunter
+    // Die Schrift passt sich an, damit Name und Prozent nebeneinander Platz haben
+    const f = frei[1], em = parseFloat(getComputedStyle(namen[0]).fontSize), lang = Math.max(...namen.map(b => (b.firstElementChild.offsetWidth + b.lastElementChild.offsetWidth) / em)) + .5;
+    let schrift = breit ? 17 : 15.5;
+    const zeile = schrift * 1.42 + (breit ? 26 : 14), lx = breit ? 28 : 16;
+    const {s, sp, ze} = [2, 3].map(sp => { const ze = Math.ceil(T / sp); return {sp, ze, s:Math.min((f.b - (sp - 1) * lx) / sp, f.h / ze - zeile, 300)}; }).sort((a, b) => b.s - a.s)[0];
+    x.ts = s; schrift = Math.min(schrift, s / lang);
+    const x0 = f.x + (f.b - s * sp - lx * (sp - 1)) * (breit ? 1 : .5) + s / 2, y0 = f.y + (f.h - ze * (s + zeile) + zeile - schrift * 1.42) / 2 + s / 2;
+    x.orte = namen.map((_, e) => [x0 + (e % sp) * (s + lx), y0 + Math.floor(e / sp) * (s + zeile)]);
+    schildMass(fest, namen, d.s, EB_N, s, schrift);
+    // Woche: Säulen mit den Wochentagen darunter
+    const w = frei[2], wh = w.h - 46, wo = Kacheln.bild.woche(w.b, wh, bkDaten.woche), hoch = Math.min(...wo.map(p => p[1] - p[2] / 2)), wy = w.y - hoch / 2;
+    Object.assign(tageEl.style, {left:w.x + "px", width:w.b + "px", top:wy + wh + 8 + "px"});
+    const q = frei[3], pr = Kacheln.bild.pruefung(q.b, q.h, {fragen:PZ_COUNT}), hin = (l, a, b) => l.map(p => [p[0] + a, p[1] + b, ...p.slice(2)]);
+    k.bilder([Kacheln.bild.stapel({x:d.x, y:d.y, s:d.s, luft:d.luft, n:EB_N, ebenen}), Kacheln.bild.tafeln({orte:x.orte, s, n:EB_N, ebenen}), hin(wo, w.x, wy), hin(pr, q.x, q.y)]);
   };
-  // Jede Ebene nimmt ihren Namen mit: erst steht er rechts daneben, dann über der Tafel
+  // Die Schilder kleben an ihren Platten und klappen mit ihnen auf
   const beschriften = () => {
-    const klapp = klemm(x.ist), weg = klemm(1 - (x.ist - 1) * 5);
-    fest.classList.toggle("tafeln", x.ist > .85 && x.ist < 1.15);
+    const weg = klemm(1 - (x.ist - 1) * 6), klapp = klemm(x.ist);
     namen.forEach((b, e) => {
-      const u = Kacheln.glatt(klapp * 1.55 - e / 6 * .55), ax = d.x + d.s * .7071 + 8, ay = d.mitte(e) - 17, [tx, ty] = x.orte[e];
-      b.style.transform = `translate3d(${(ax + (tx - ax) * u).toFixed(1)}px,${(ay + (ty - ay) * u).toFixed(1)}px,0)`;
-      b.style.opacity = (Math.min(d.sicht[e], d.da) * weg * (1 - .9 * Math.sin(Math.PI * u))).toFixed(2);
+      const u = Kacheln.glatt(klapp * 1.55 - e / 6 * .55), [tx, ty] = x.orte[e], my = d.mitte(e);
+      schildLage(b, d.x + (tx - d.x) * u, my + (ty - my) * u, d.s, x.ts, u);
       b.style.setProperty("--u", u.toFixed(3));
+      b.style.opacity = (d.sicht[e] * weg * (e ? klemm(1.6 - 2.6 * Math.sin(Math.PI * u)) : 1)).toFixed(2);
+      b.classList.toggle("unten", u > .55);
       b.style.visibility = weg > .02 ? "visible" : "hidden";
-      b.classList.toggle("an", e === d.wahl && u < .5);
     });
   };
   // Jedes Bild ruht kurz, dazwischen bewegen sich die Blöcke
@@ -6135,21 +6263,27 @@ function startKacheln(el) {
   x.takt = (r, dt) => {
     if (x.tot || r.bottom < 0) return false;
     if (x.w !== innerWidth || x.h !== fest.clientHeight) { x.w = innerWidth; x.h = fest.clientHeight; bauen(); }
-    const oben = parseFloat(getComputedStyle(fest).top) || 0, ziel = stand((oben - r.top) / Math.max(1, r.height - fest.offsetHeight));
+    const ziel = stand(-r.top / Math.max(1, r.height - fest.offsetHeight));
     x.zeit += dt / 1000;
     const alt = x.ist;
     x.ist += (ziel - x.ist) * (1 - Math.pow(.86, dt / 16.7));
     if (Math.abs(ziel - x.ist) < .0006) x.ist = ziel;
-    d.an = x.ist < .12;
-    const f = k.finger(dt), ebenen = d.schritt(dt);
+    if (x.ist > .1) d.wahl = 0;
+    // Bodenwechsel: Erst wächst die neue Platte aus der Mitte, dann fliegen die Blöcke darauf los
+    const i = Math.min(n - 2, Math.floor(x.ist)), t = x.ist - i, W = k.w, H = k.h, r0 = i ? Kacheln.glatt(t / .34) * (W * .7072 + H * 1.415) : 0;
+    const f = k.finger(dt), hub = d.schritt(dt);
     if (x.ist < 1) f[2] = 0;
-    k.zeichne({stand:x.ist, zeit:x.zeit, wild:x.ist < 1 ? 0 : 1, tempo:[TEMPO.stapel, 0, 0, TEMPO.pruefung], ebenen, finger:f, breite:x.ist > 1 ? .5 : 1});
+    k.zeichne({stand:i ? i + klemm((t - .24) / .76) : t, zeit:x.zeit, wild:i ? 1 : 0, tempo:[TEMPO.stapel, 0, 0, .1], ebenen:hub, finger:f, breite:x.ist > 1 ? .5 : 1, boden:i === 2 ? [W / 2, H / 2, r0] : [0, 0, 0]});
     beschriften();
     if (alt !== x.ist || x.jetzt < 0) {
+      fest.dataset.von = i === 2 ? "grund" : "gelb";
+      boden.style.clipPath = `polygon(50% ${(H / 2 - r0 * .3536).toFixed(1)}px,${(W / 2 + r0 * .7071).toFixed(1)}px 50%,50% ${(H / 2 + r0 * .3536).toFixed(1)}px,${(W / 2 - r0 * .7071).toFixed(1)}px 50%)`;
+      const grund = i === 1 ? t > .22 : i === 2 && t < .22;
+      if (grund !== x.grund) { x.grund = grund; document.documentElement.dataset.boden = grund ? "grund" : "gelb"; statusFarbe(); }
       texte.forEach((t, i) => {
-        const a = x.ist - i, o = klemm(1 - Math.abs(a) * 3.4);
+        const a = x.ist - i, o = klemm(1 - Math.abs(a) * 4);
         t.style.opacity = o.toFixed(3);
-        t.style.transform = `translate3d(0,${(-a * 56).toFixed(1)}px,0)`;
+        t.style.transform = `translate3d(0,${(-a * 90).toFixed(1)}px,0)`;
         t.style.visibility = o > .02 ? "visible" : "hidden";
       });
       const j = Math.round(x.ist);
@@ -6160,28 +6294,32 @@ function startKacheln(el) {
   x.ende = () => k.ende();
   return x;
 }
-/* Ende einer Runde: Jede Aufgabe fällt als Block in eine neue Ebene, gelb = richtig, die liegt auf deinem Stapel */
+/* Ende einer Runde: Jede Aufgabe fällt als Block auf eine neue Platte, gelb = richtig, die liegt auf deinem Stapel */
 function ertragEbene(el) {
-  const bild = el.querySelector("canvas"), k = leinwand(el, bild), erg = mix.list.filter(it => it.k !== "lesen" && !it.retry).map(it => it.erg);
+  const bild = el.querySelector("canvas"), schild = el.querySelector(".schild"), k = leinwand(el, bild), erg = mix.list.filter(it => it.k !== "lesen" && !it.retry).map(it => it.erg);
   if (!k || !erg.length) { el.remove(); return null; }
-  const n = Math.max(3, Math.ceil(Math.sqrt(erg.length))), x = {zeit:0, w:0, tick:0}, d = ebenenStapel(el, 3, 9);
-  d.an = false;
+  const n = Math.max(3, Math.ceil(Math.sqrt(erg.length))), E = 4, x = {zeit:0, w:0, h:0, tick:0}, d = ebenenStapel(E, 9);
   x.takt = (r, dt) => {
     if (r.bottom < 0) return false;
-    if (x.w !== innerWidth) {
-      x.w = innerWidth; k.groesse();
-      d.s = Math.min(k.w * .8 / 1.4142, k.h * .86); d.luft = d.s * .19; d.x = k.w / 2; d.y = (k.h - d.s * .7071 - d.luft * 2) / 2 + d.s * .3536 + 8;
-      const p = d.s / (n + .35), l = [];
-      for (let e = 2; e >= 0; e--) l.push([d.x, d.y + d.luft * e, d.s + 2.5, 6, -1, 1, e], [d.x, d.y + d.luft * e, d.s, 0, -1, 1, e]);
-      // Von der vorderen Ecke nach hinten, Reihenfolge wie in der Runde
+    if (x.w !== innerWidth || x.h !== el.clientHeight) {
+      x.w = innerWidth; x.h = el.clientHeight; k.groesse();
+      const breit = BREIT.matches;
+      d.s = breit ? Math.min(k.w * .48, k.h * .86) : Math.min(k.w * .954, k.h / .84); d.luft = d.s * .15;
+      d.x = breit ? k.w * .735 : 10 + d.s * .7071; d.y = breit ? k.h * .5 - d.s * .12 : 10 + d.s * .3536;
+      const {p, o} = Kacheln.platte(d.s, n), l = [], ort = (e, i, j) => { const a = o + i * p, b = o + j * p; return [d.x + (a - b) * .7071, d.y + d.luft * e + (a + b) * .3536, p * .86]; };
+      // Von der vorderen Ecke nach hinten, Reihenfolge wie in der Runde. Die leeren Plätze liegen schon da
       const orte = Array.from({length:n * n}, (_, i) => [Math.floor(i / n), i % n]).sort((a, b) => b[0] + b[1] - a[0] - a[1] || a[0] - b[0]);
-      erg.map((ok, i) => [ok, i]).sort((a, b) => b[1] - a[1]).forEach(([ok, i]) => { const a = orte[i][0] - (n - 1) / 2, b = orte[i][1] - (n - 1) / 2; l.push([d.x + (a - b) * p * .7071, d.y + (a + b) * p * .3536, p * .86, ok ? 1 : 2, 3 + i / erg.length, 1, 0]); });
+      for (let e = E - 1; e >= 0; e--) { l.push([d.x, d.y + d.luft * e, d.s, 0, -1, 1, e]); orte.forEach(([i, j]) => l.push([...ort(e, i, j), 2, -1, 1, e])); }
+      erg.map((ok, i) => [ok, i]).sort((a, b) => b[1] - a[1]).forEach(([ok, i]) => { l.push([...ort(0, ...orte[i]), ok ? 1 : 3, 3 + i / erg.length, 1, 0]); });
       k.bilder([Object.assign(l, {fest:true})]);
+      schildMass(el, [schild], d.s, n);
     }
     x.zeit += dt / 1000;
-    const fall = klemm((x.zeit - .9) / (.7 + erg.length * .11)), da = Math.floor(fall * 1.12 * erg.length);
+    const fall = klemm((x.zeit - 1) / (.7 + erg.length * .11)), da = Math.floor(fall * 1.12 * erg.length), ebenen = d.schritt(dt);
     if (da > x.tick) { x.tick = da; haptic("select"); }
-    k.zeichne({zeit:x.zeit, fall, ebenen:d.schritt(dt)});
+    k.zeichne({zeit:x.zeit, fall, ebenen});
+    schildLage(schild, d.x, d.mitte(0), d.s, d.s, 0);
+    schild.style.opacity = d.sicht[0];
     return true;
   };
   x.ende = () => k.ende();
@@ -6208,9 +6346,10 @@ function vStart() {
     return `<span class="w-bar ${k}" aria-label="${DAY_LONG[i]}: ${i > ti ? "noch offen" : `${v} Aufgaben`}"><span class="w-saeule"><i style="height:${i > ti ? 0 : Math.max(v ? 8 : 0, Math.round(v / maxV * 100))}%"></i></span><small>${n}</small></span>`; }).join("");
   if (neuerLook()) {
     setNav({title:"Heute"});
-    const plan = rundenPlan(), alle = EB_N * EB_N;
-    bkDaten = {thema:MODS.indexOf(plan.m), woche:{werte:vals, heute:ti, ziel:DAY_GOAL},
-      ebenen:MODS.map(m => { const v = modProgress(m.id), voll = v ? Math.max(1, Math.floor(v / 100 * alle)) : 0; return {voll, heute:m === plan.m ? Math.min(2, alle - voll) : 0, betont:m === plan.m}; })};
+    // Das Thema von heute liegt obenauf
+    const plan = rundenPlan(), alle = EB_N * EB_N, themen = [plan.m, ...MODS.filter(m => m !== plan.m)];
+    bkDaten = {themen, woche:{werte:vals, heute:ti, ziel:DAY_GOAL},
+      ebenen:themen.map(m => { const v = modProgress(m.id), voll = v ? Math.max(1, Math.floor(v / 100 * alle)) : 0; return {voll, heute:m === plan.m ? Math.min(2, alle - voll) : 0}; })};
     startNeu({vals, ti, heute, streak, summe, due, dateTxt});
     return;
   }
@@ -6290,7 +6429,7 @@ function playIntro() {
 function vThemen() {
   const seiten = MODS.reduce((n, m) => n + unitsOf(m)[1], 0);
   paint(`
-  ${kopfZahlen("Fachrichtung Systemintegration", "Themen", [[`${overallProgress()} %`, "gelernt"], [MODS.length, "Themen"], [seiten, "Lernseiten"]])}
+  ${kopfZahlen("Fachrichtung Systemintegration", "Themen", [[`${overallProgress()} %`, "gelernt"], [MODS.length, "Themen"], [seiten, "Lernseiten"]], kopfFigur("themen", "Alle Themen", `${overallProgress()} %`))}
   <div class="inseln">${MODS.map(m => { const [x, y] = unitsOf(m); return kategorieInsel({go:`modul-${m.id}`, c:m.color, cover:icon(m.icon, 26), eye:m.ap, title:m.title, sub:m.sub, v:modProgress(m.id), links:`${x} von ${y} gelesen`, rechts:`${m.cards.length} Karten`}); }).join("")}</div>
   <p class="group-f kat-f">Die Inhalte orientieren sich an den Prüfungsbereichen der Ausbildungsverordnung.</p>`);
 }
@@ -6299,7 +6438,7 @@ function vModul(id) {
   actHandler = act => { if (act === "drill") { mix.mod = id; haptic("light"); go("heute"); } };
   const known = m.cards.filter(c => S.known.includes(c.id)).length, st = S.mq[id];
   paint(`
-  ${pageHero(m.color, {fig:m.id, ic:icon(m.icon, 42), title:m.title, en:m.ap, extra:`${heroBar(modProgress(id))}<p class="exam-note">${m.exam.replace(/ %/g, "\u00a0%")}</p><button class="btn btn-fill btn-lg cta" data-act="drill">${icon("mix", 20)} Thema üben</button>`})}
+  ${pageHero(m.color, {fig:m.id, schild:[`${unitsOf(m)[0]} von ${unitsOf(m)[1]} gelesen`, `${modProgress(id)} %`], ic:icon(m.icon, 42), title:m.title, en:m.ap, extra:`${heroBar(modProgress(id))}<p class="exam-note">${m.exam.replace(/ %/g, "\u00a0%")}</p>${hauptKnopf(`data-act="drill"`, ["mix", 20], "Thema üben")}`})}
   ${easyIntro(m)}
   <div class="mod-tiles">
     ${modTile(`modul-${id}-karten`, "karten", "#0a84ff", "Lernkarten", `${known} von ${m.cards.length} gewusst`)}
@@ -6396,7 +6535,7 @@ function vCode() {
   const lek = CODE.reduce((n, l) => n + l.lessons.length, 0), auf = CODE.reduce((n, l) => n + l.tasks.length, 0);
   const schritt = (c, ic, t, x) => `<span class="w-schritt"><span class="w-mi" style="--mc:${c}" aria-hidden="true">${ic}</span><span><b>${t}</b><small>${x}</small></span></span>`;
   paint(`
-  ${kopfZahlen("Ohne Vorkenntnisse", "Programmieren", [[`${codeAll()} %`, "gelernt"], [lek, "Lektionen"], [auf, "Aufgaben"]])}
+  ${kopfZahlen("Ohne Vorkenntnisse", "Programmieren", [[`${codeAll()} %`, "gelernt"], [lek, "Lektionen"], [auf, "Aufgaben"]], kopfFigur("code", "Alle Sprachen", `${codeAll()} %`))}
   <div class="inseln">
     ${last ? `<button class="w w-weiter" data-go="code-${ll.id}-l-${last.id}" style="${onColor(ll.color)}"><span class="w-zeile"><span class="w-cover w-badge" aria-hidden="true">${ll.badge}</span><span class="w-text"><small class="w-eye">Weiterlernen · ${ll.title}</small><b>${last.title}</b><span>Lektion ${ll.lessons.indexOf(last) + 1} von ${ll.lessons.length}</span></span><span class="w-play" aria-hidden="true">${icon("play", 18)}</span></span></button>` : ""}
     ${CODE.map(l => { const c = codeCounts(l); return kategorieInsel({go:`code-${l.id}`, c:l.color, cover:`<span class="w-badge-t">${l.badge}</span>`, title:l.title, sub:l.sub, v:codeProgress(l), links:`${c.read}/${l.lessons.length} Lektionen`, rechts:`${c.done}/${l.tasks.length} Aufgaben`}); }).join("")}
@@ -6412,7 +6551,7 @@ function vCode() {
 function vCodeLang(id) {
   const l = CL[id], c = codeCounts(l), nx = nextLesson(l);
   paint(`
-  ${pageHero(l.color, {ic:`<span class="lang-hero">${l.badge}</span>`, title:l.title, en:l.version, extra:`${heroBar(codeProgress(l))}<p class="exam-note">${l.why}</p><button class="btn btn-fill btn-lg cta" data-go="code-${id}-l-${nx.id}">${icon("play", 18)} ${c.read ? "Weiterlernen" : "Loslegen"}</button>`})}
+  ${pageHero(l.color, {ic:`<span class="lang-hero">${l.badge}</span>`, title:l.title, en:l.version, extra:`${heroBar(codeProgress(l))}<p class="exam-note">${l.why}</p>${hauptKnopf(`data-go="code-${id}-l-${nx.id}"`, ["play", 18], c.read ? "Weiterlernen" : "Loslegen")}`})}
   ${easyTop(`<section class="lb ez-pic"><span class="ez-tag">Worum geht es hier?</span><p>${l.easy}</p></section>`, l.color)}
   <div class="mod-tiles">
     ${modTile(`code-${id}-terminal`, "terminal", "#636366", "Terminal", "Code frei ausprobieren")}
@@ -6765,7 +6904,7 @@ function drawPz() {
   if (pz.phase === "intro") {
     setNav();
     paint(`
-    ${pageHero(pz.ap === "AP1" ? APPLE.orange : APPLE.pink, {fig:"pruefung", kicker:"Unter Prüfungsbedingungen", title:`Probeprüfung ${pz.ap}`, lede:`${PZ_COUNT} zufällige Fragen, ${PZ_MINUTES} Minuten, ohne Hinweise. Die Auswertung kommt erst am Ende.`, extra:`<p class="exam-note">Die echte Prüfung nutzt überwiegend offene Aufgaben. Diese Probe trainiert dein Wissen und dein Tempo, ersetzt alte Prüfungen aber nicht.</p><button class="btn btn-fill btn-lg cta" data-act="pz-start">Prüfung starten</button>`})}
+    ${pageHero(pz.ap === "AP1" ? APPLE.orange : APPLE.pink, {fig:"pruefung", schild:[`${PZ_COUNT} Fragen`, `${PZ_MINUTES} min`], kicker:"Unter Prüfungsbedingungen", title:`Probeprüfung ${pz.ap}`, lede:`${PZ_COUNT} zufällige Fragen, ${PZ_MINUTES} Minuten, ohne Hinweise. Die Auswertung kommt erst am Ende.`, extra:`<p class="exam-note">Die echte Prüfung nutzt überwiegend offene Aufgaben. Diese Probe trainiert dein Wissen und dein Tempo, ersetzt alte Prüfungen aber nicht.</p>${hauptKnopf(`data-act="pz-start"`, null, "Prüfung starten")}`})}
     <button class="cell with-badge" data-go="modul-wiso-unit-pruefung" style="border-radius:22px;background:var(--surface);border:1px solid var(--glass-edge)">${modIc(MOD.wiso)}<span class="cell-main"><span class="cell-sub">Gut zu wissen</span><span class="cell-title">Deine Abschlussprüfung</span></span>${icon("right", 16, "chev")}</button>`, {anim:false});
     return;
   }
@@ -6819,7 +6958,7 @@ function vOsi() {
     }
   };
   paint(`
-  ${pageHero(MOD.osi.color, {ic:neuerLook() ? "" : icon(MOD.osi.icon, 42), title:"OSI-Modell", en:MOD.osi.ap, extra:`${heroBar(modProgress("osi"))}<p class="exam-note">${MOD.osi.exam.replace(/ %/g, "\u00a0%")}</p><button class="btn btn-fill btn-lg cta" data-act="drill">${icon("mix", 20)} Thema üben</button>`})}
+  ${pageHero(MOD.osi.color, {fig:"osi", schild:[`${unitsOf(MOD.osi)[0]} von 7 gelesen`, `${modProgress("osi")} %`], ic:icon(MOD.osi.icon, 42), title:"OSI-Modell", en:MOD.osi.ap, extra:`${heroBar(modProgress("osi"))}<p class="exam-note">${MOD.osi.exam.replace(/ %/g, "\u00a0%")}</p>${hauptKnopf(`data-act="drill"`, ["mix", 20], "Thema üben")}`})}
   ${easyIntro(MOD.osi)}
   ${streckeHTML()}
   <div class="stat-grid" style="margin:0">
@@ -7218,7 +7357,7 @@ function vTrainieren() {
     if (act === "wrongmix") { mix.onlyWrong = true; haptic("light"); go("heute"); }
   };
   paint(`
-  ${kopfZahlen("Üben und prüfen", "Trainieren", [[due, "fällig"], [wrongN, "Fehler"], [ITEMS.length, "Übungen"]])}
+  ${kopfZahlen("Üben und prüfen", "Trainieren", [[due, "fällig"], [wrongN, "Fehler"], [ITEMS.length, "Übungen"]], kopfFigur("ziel", "Heute fällig", due))}
   <div class="inseln">
     <button class="w w-weiter" data-go="heute" data-zoom style="${onColor(KACHEL.heute)}"><span class="w-zeile"><span class="w-cover" aria-hidden="true">${icon("mix", 26)}</span><span class="w-text"><small class="w-eye">Tagesmix</small><b>${due ? `${due} fällig, dazu Neues` : "Karten und Fragen"}</b><span>Passend für dich ausgewählt</span></span><span class="w-play" aria-hidden="true">${icon("play", 18)}</span></span></button>
     <div class="w-reihe">
@@ -7596,15 +7735,16 @@ function mixErgebnis() {
   setNav({left:"", title:""});
   paint(`
   <section class="erg">
-    <div class="erg-bild" data-lauf="ertrag" aria-hidden="true"><canvas></canvas></div>
     <div class="erg-text">
       <small>${runde ? `Runde geschafft: ${mix.titel}` : "Tagesmix geschafft"}</small>
       <h1 class="large">${alle ? "Alles richtig" : `${mix.firstRight} von ${mix.firsts} richtig`}</h1>
       <p>${alle ? "Jede Aufgabe beim ersten Versuch. Stark." : "Was gefehlt hat, kommt bald noch mal dran, bis es sitzt."}</p>
       <div class="kz"><span><b>${doneToday()}/${DAY_GOAL}</b><small>heute</small></span><span><b>${streakNow()}</b><small>${streakNow() === 1 ? "Tag Serie" : "Tage Serie"}</small></span><span><b>${m ? modProgress(m.id) : overallProgress()} %</b><small>${m ? KURZ[m.id] || m.title : "gelernt"}</small></span></div>
-      <button class="btn btn-fill btn-lg" data-act="again-round">${runde ? "Nächste Runde" : "Noch eine Runde"}</button>
-      <button class="btn btn-tint btn-lg" data-go="start">Fertig für jetzt</button>
-      ${runde ? `<p class="erg-n">Als Nächstes: ${p.titel}</p>` : ""}
+    </div>
+    <div class="erg-bild" data-lauf="ertrag" aria-hidden="true"><canvas></canvas><div class="schild"><b>${m ? KURZ[m.id] || m.title : "Tagesmix"}</b><span>${pct(mix.firstRight, mix.firsts)} %</span></div></div>
+    <div class="erg-kn">
+      <button class="btn btn-ink" data-act="again-round"><span>${runde ? "Nächste Runde" : "Noch eine Runde"}${runde ? `<small>${p.titel}</small>` : ""}</span>${icon("pfeil", 22)}</button>
+      <button class="btn btn-leer" data-go="start">Fertig für jetzt</button>
     </div>
   </section>`);
 }
