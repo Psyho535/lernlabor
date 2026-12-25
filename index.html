@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<script>/* Design (Minimal oder Klassisch) schon vor dem ersten Zeichnen setzen */try{if((JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}").look||"minimal")!=="klassisch")document.documentElement.setAttribute("data-look","minimal")}catch(e){document.documentElement.setAttribute("data-look","minimal")}</script>
+<script>/* Design (Neu oder Klassisch) schon vor dem ersten Zeichnen setzen */try{if(JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}").look!=="klassisch")document.documentElement.setAttribute("data-look","pro")}catch(e){document.documentElement.setAttribute("data-look","pro")}</script>
 <script>/* Statusleiste beim Start in der Farbe des gewählten App-Designs */try{var tO=JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}"),tS=tO.minimal1?(tO.theme||"light"):"light";if(tS!=="auto"){var tC=tS==="dark"?"#000000":"#f2f2f7";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",tC)})}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -21,7 +21,7 @@
 <title>IT-Lernlabor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Plus+Jakarta+Sans:wght@400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Plus+Jakarta+Sans:wght@500..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap">
 <style>
 body{margin:0}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -3027,196 +3027,231 @@ img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;poi
   transform:perspective(560px) translateY(calc(var(--sy,0) * 30px)) rotateX(calc(var(--ty,0) * -22deg)) rotateY(calc(var(--tx,0) * 28deg)) scale(calc(1 - var(--sy,0) * .16));
   transition:transform .6s var(--ease-spring);animation:o3dIn 1s var(--ease-spring) .05s backwards,o3dFloat 5.5s ease-in-out 1s infinite}
 /* =====================================================================================================
-   DESIGN „MINIMAL“ (Einstellungen → Design → Minimal, Standard)
-   Weiß, flach und ruhig: keine Schatten, kein Glas, feine 1-px-Linien, eine Schrift (Plus Jakarta Sans).
-   Blau für Aktionen und Fortschritt, Gelb als Akzent (Play, Markierung, Serie). Wichtige Flächen
-   sind volle Farbblöcke: „Als Nächstes“ und die Themenköpfe blau, AP1 gelb, AP2 blau.
-   Alles hängt an :root[data-look="minimal"]; ohne das Attribut bleibt das klassische Design.
+   DESIGN „NEU“ (Einstellungen → Design → Neu, Standard)
+   Ruhig und hochwertig: Weiß mit viel Luft, feine Linien statt Schatten, kleine Radien, Geist als Schrift.
+   Ein sattes Blau für Aktionen und Fortschritt, Gelb nur als feiner Akzent (Markierung, Serie, heute).
+   Symbole einfarbig, 3D-Objekte in Porzellan-Weiß mit Blau. Alles hängt an :root[data-look="pro"].
    ===================================================================================================== */
-html:root[data-look="minimal"]{
-  --mn-blue:#1f5eff;--mn-blue-ink:#1747c9;--mn-blue-2:#ebf1ff;--mn-blue-3:#a9c1ff;
-  --mn-yellow:#ffd60a;--mn-yellow-ink:#7a5c00;--mn-ink:#0f172a;--mn-line:#e4e8f0;--mn-on-y:#141414;
-  --f-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --f-display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --f-rund:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --bg:#ffffff;--side:#ffffff;--surface:#ffffff;--fill:#f1f4f9;--fill-2:#f6f8fb;--fill-3:#e3e8f1;
-  --label:#0f172a;--label-2:#5f6b80;--label-3:#a1abbd;--sep:#e9ecf3;
-  --accent:var(--mn-blue);--accent-tint:var(--mn-blue-2);--on-accent:#fff;
-  --w-bg:#ffffff;--w-2:#5f6b80;--glass-edge:var(--mn-line);
-  --lg-bg:#ffffff;--lg-sel:var(--mn-blue-2);--lg-sh:none;--lg-fx:none;
-  --material:#ffffff;--material-strong:#ffffff;--thumb:var(--mn-blue);
-  --card-shadow:none;--sh:none;--pop-shadow:0 10px 30px rgba(15,23,42,.10);
-  --green:#16a34a;--green-ink:#15803d;--red:#e5484d;--red-ink:#c4161c;
+html:root[data-look="pro"]{
+  --pr-blue:#1e4fd8;--pr-blue-press:#1a43b8;--pr-blue-tint:#eef2fd;--pr-blue-line:#c9d6f8;
+  --pr-yellow:#f5c542;--pr-yellow-tint:#fdf3d3;--pr-yellow-ink:#7a5a00;
+  --pr-ink:#0b0b0d;--pr-ink-2:#5c6068;--pr-ink-3:#9a9da5;--pr-line:#ebebee;--pr-line-2:#dedee3;--pr-fill:#f4f4f6;
+  --f-ui:"Geist",-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,sans-serif;
+  --f-display:var(--f-ui);--f-rund:var(--f-ui);--f-mono:"Geist Mono",ui-monospace,Menlo,monospace;
+  --bg:#ffffff;--side:#ffffff;--surface:#ffffff;--fill:var(--pr-fill);--fill-2:#f8f8fa;--fill-3:#e8e8ec;
+  --label:var(--pr-ink);--label-2:var(--pr-ink-2);--label-3:var(--pr-ink-3);--sep:#efeff2;
+  --accent:var(--pr-blue);--accent-tint:var(--pr-blue-tint);--on-accent:#fff;
+  --w-bg:#fff;--w-2:var(--pr-ink-2);--glass-edge:var(--pr-line);
+  --lg-bg:#fff;--lg-sel:var(--pr-fill);--lg-sh:none;--lg-fx:none;
+  --material:#fff;--material-strong:#fff;--thumb:#fff;
+  --card-shadow:none;--sh:none;--pop-shadow:0 12px 32px rgba(11,11,13,.12);
+  --green:#169a4a;--green-ink:#12803d;--red:#e5484d;--red-ink:#c4161c;
   --orb-show:none;
   color-scheme:light;
 }
-/* Dunkel: dieselbe Idee bei Nacht, flaches Tintenblau */
-html:root[data-look="minimal"][data-theme="dark"]{
-  --mn-blue:#4d82ff;--mn-blue-ink:#7aa2ff;--mn-blue-2:rgba(77,130,255,.15);--mn-blue-3:#2c4a8f;--mn-line:#1f2a44;--mn-ink:#eef3ff;
-  --bg:#0b1020;--side:#0b1020;--surface:#111a2e;--fill:#18223a;--fill-2:#141d33;--fill-3:#24314f;
-  --label:#eef3ff;--label-2:#94a2be;--label-3:#5d6b88;--sep:#1c2741;
-  --w-bg:#111a2e;--w-2:#94a2be;--lg-bg:#111a2e;--material:#111a2e;--material-strong:#111a2e;
+html:root[data-look="pro"][data-theme="dark"]{
+  --pr-blue:#5b84ff;--pr-blue-press:#7598ff;--pr-blue-tint:rgba(91,132,255,.14);--pr-blue-line:#2b3c6e;
+  --pr-yellow-tint:rgba(245,197,66,.14);--pr-yellow-ink:#f5c542;
+  --pr-ink:#f4f4f5;--pr-ink-2:#a0a3ab;--pr-ink-3:#6b6e76;--pr-line:#232328;--pr-line-2:#2e2e34;--pr-fill:#1c1c20;
+  --bg:#0c0c0e;--side:#0c0c0e;--surface:#141417;--fill-2:#18181b;--fill-3:#2a2a30;--sep:#1f1f24;
+  --w-bg:#141417;--lg-bg:#141417;--material:#141417;--material-strong:#141417;--thumb:#2a2a30;
   --green:#22c55e;--green-ink:#4ade80;--red:#f05252;--red-ink:#ff7a7a;
   color-scheme:dark;
 }
-@media (prefers-color-scheme:dark){html:root[data-look="minimal"]:not([data-theme]){
-  --mn-blue:#4d82ff;--mn-blue-ink:#7aa2ff;--mn-blue-2:rgba(77,130,255,.15);--mn-blue-3:#2c4a8f;--mn-line:#1f2a44;--mn-ink:#eef3ff;
-  --bg:#0b1020;--side:#0b1020;--surface:#111a2e;--fill:#18223a;--fill-2:#141d33;--fill-3:#24314f;
-  --label:#eef3ff;--label-2:#94a2be;--label-3:#5d6b88;--sep:#1c2741;
-  --w-bg:#111a2e;--w-2:#94a2be;--lg-bg:#111a2e;--material:#111a2e;--material-strong:#111a2e;
+@media (prefers-color-scheme:dark){html:root[data-look="pro"]:not([data-theme]){
+  --pr-blue:#5b84ff;--pr-blue-press:#7598ff;--pr-blue-tint:rgba(91,132,255,.14);--pr-blue-line:#2b3c6e;
+  --pr-yellow-tint:rgba(245,197,66,.14);--pr-yellow-ink:#f5c542;
+  --pr-ink:#f4f4f5;--pr-ink-2:#a0a3ab;--pr-ink-3:#6b6e76;--pr-line:#232328;--pr-line-2:#2e2e34;--pr-fill:#1c1c20;
+  --bg:#0c0c0e;--side:#0c0c0e;--surface:#141417;--fill-2:#18181b;--fill-3:#2a2a30;--sep:#1f1f24;
+  --w-bg:#141417;--lg-bg:#141417;--material:#141417;--material-strong:#141417;--thumb:#2a2a30;
   --green:#22c55e;--green-ink:#4ade80;--red:#f05252;--red-ink:#ff7a7a;
   color-scheme:dark;
 }}
 
-/* ---------- Grund: einfarbig, keine Lichter ---------- */
-html:root[data-look="minimal"] body{background:var(--bg);font-family:var(--f-ui)}
-html:root[data-look="minimal"] #aurora{background:var(--bg)!important}
-html:root[data-look="minimal"] #aurora i,html:root[data-look="minimal"] #aurora b{display:none!important}
+/* ---------- Grund und Schrift ---------- */
+html:root[data-look="pro"] body{background:var(--bg);font-family:var(--f-ui);letter-spacing:-.006em;font-feature-settings:"ss01" on}
+html:root[data-look="pro"] #aurora{background:var(--bg)!important}
+html:root[data-look="pro"] #aurora i,html:root[data-look="pro"] #aurora b{display:none!important}
+html:root[data-look="pro"] :is(button,input,textarea,select){font-family:inherit}
+html:root[data-look="pro"] .large{font-family:var(--f-display)!important;font-weight:650!important;font-size:30px!important;line-height:1.1!important;letter-spacing:-.032em!important}
+html:root[data-look="pro"] :is(.section-t){font-size:18px!important;font-weight:620!important;letter-spacing:-.018em!important}
+html:root[data-look="pro"] :is(.card-t,.w-text b,.w-kopfzeile b,.t3-ih b,.done-card h2,.qtext,.face-q,.enc-main h2,.tile b,.hub b,.mode b){font-family:var(--f-display)!important;font-weight:600!important;letter-spacing:-.018em!important}
+html:root[data-look="pro"] :is(.w-rz,.w-pruef b,.w-pille b,.w-proz,.kz b,.mini b,.stat b,.mode .big,.timer,.ring-label b,.lk-zahl b,.tnum){font-family:var(--f-ui)!important;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+html:root[data-look="pro"] :is(.kicker,.dh-d,.ph-k){color:var(--pr-ink-3)!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;font-size:13.5px!important}
 
-/* ---------- Schrift: eine Familie, kräftige Titel ---------- */
-html:root[data-look="minimal"] :is(button,input,textarea,select){font-family:inherit}
-html:root[data-look="minimal"] .large{font-family:var(--f-display)!important;font-weight:800!important;letter-spacing:-.025em!important}
-html:root[data-look="minimal"] :is(.section-t,.card-t,.w-text b,.w-kopfzeile b,.t3-ih b,.done-card h2,.qtext,.face-q,.enc-main h2,.tile b,.hub b,.mode b){font-family:var(--f-display)!important;font-weight:750!important;letter-spacing:-.015em}
-html:root[data-look="minimal"] :is(.w-rz,.w-pruef b,.w-pille b,.w-proz,.kz b,.mini b,.stat b,.mode .big,.timer,.ring-label b,.lk-zahl b){font-family:var(--f-rund)!important;font-weight:800!important;letter-spacing:-.02em}
-html:root[data-look="minimal"] :is(.kicker,.dh-d){color:var(--mn-blue)!important;font-weight:700!important;letter-spacing:.02em!important;text-transform:none!important;font-size:13.5px!important}
+/* ---------- Keine Schatten, kein Glas, keine Verläufe ---------- */
+html:root[data-look="pro"] :is(.w,.card,.group,.tile,.mod-tile,.hub,.mode,.ios-card,.t3-card,.ph-bg,.title-block,.btn,.ios-btn,.face,.seg-thumb,.nb-round,.back,.acc,.tabbar,.opt,.chip,.mini,.stat,.si,.cell-ic,.badge,.w-play,.w-btn,.t3-num,.w-cover){box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-image:none}
+html:root[data-look="pro"] .tabbar::before,html:root[data-look="pro"] .tabbar .tab-ind,html:root[data-look="pro"] .lz-rand{display:none!important}
 
-/* ---------- Keine Schatten, kein Glas ---------- */
-html:root[data-look="minimal"] :is(.w,.card,.group,.tile,.mod-tile,.hub,.mode,.ios-card,.t3-card,.ph-bg,.title-block,.btn,.ios-btn,.face,.seg-thumb,.nb-round,.back,.acc,.tabbar,.opt,.chip,.mini,.stat,.si,.cell-ic,.badge,.sheet-group,.w-play,.w-btn,.t3-num){box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-image:none}
-html:root[data-look="minimal"] .tabbar::before,html:root[data-look="minimal"] .tabbar .tab-ind{display:none!important}
+/* ---------- Flächen: weiß, 1 px Linie, kleine Radien ---------- */
+html:root[data-look="pro"] :is(.w,.card,.group,.tile,.mod-tile,.hub,.mode,.ios-card,.t3-card){background:var(--surface)!important;border:1px solid var(--pr-line)!important;border-radius:14px!important}
+html:root[data-look="pro"] .inseln{gap:10px}
+html:root[data-look="pro"] .w{--hell:var(--pr-blue)!important;color:var(--pr-ink)!important;padding:16px!important;gap:14px}
+html:root[data-look="pro"] .w small,html:root[data-look="pro"] .w .w-text > span,html:root[data-look="pro"] .w-fort{color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] :is(.w-rz,.lk-zahl b){color:var(--pr-ink)!important}
+html:root[data-look="pro"] button.w,html:root[data-look="pro"] :is(.tile,.mod-tile,.hub,.mode,.cell){transition:background-color .15s,border-color .15s,transform .2s cubic-bezier(.2,.8,.2,1)}
+html:root[data-look="pro"] button.w:active,html:root[data-look="pro"] :is(.tile,.mod-tile,.hub,.mode):active{transform:scale(.985);background:var(--fill-2)!important;transition-duration:.08s}
+html:root[data-look="pro"] .w-kopfzeile b{font-size:15px!important}
+html:root[data-look="pro"] .w-kopfzeile > span{font-size:13px!important;color:var(--pr-ink-3)!important;font-weight:500!important}
+html:root[data-look="pro"] .w-ki{color:var(--pr-ink-3)!important}
+html:root[data-look="pro"] .w-fort{font-size:12.5px!important;font-weight:500!important}
+html:root[data-look="pro"] .w-fort i{background:var(--pr-fill)!important;height:4px!important;border-radius:2px!important}
+html:root[data-look="pro"] .w-fort i b{background:var(--pr-blue)!important}
+html:root[data-look="pro"] .w-proz,html:root[data-look="pro"] .w-proz small{color:var(--pr-ink)!important;font-weight:600!important}
+html:root[data-look="pro"] .w-proz{font-size:20px!important}
+html:root[data-look="pro"] .w-tap + .w-tap{box-shadow:0 -1px 0 var(--sep)!important}
+html:root[data-look="pro"] .w-chev{color:var(--pr-ink-3)!important}
+html:root[data-look="pro"] .w-pi:not(.o3d-pi){background:var(--pr-fill)!important;color:var(--pr-ink-2)!important;border-radius:10px!important}
+/* 3D-Objekte auf hellgrauer Kachel, wie ein Produktfoto */
+html:root[data-look="pro"] .w-cover:has(> .o3d){background:var(--pr-fill)!important;border-radius:12px!important;width:60px!important;height:60px!important}
+html:root[data-look="pro"] .w-cover > .o3d{width:52px!important;height:52px!important;margin:0!important;animation:none!important}
+html:root[data-look="pro"] .si.o3d-si{background:var(--pr-fill)!important;width:36px!important;height:36px!important;border-radius:9px!important}
+html:root[data-look="pro"] .si.o3d-si .o3d{width:31px!important;height:31px!important}
+html:root[data-look="pro"] .si.o3d-tile{width:48px!important;height:48px!important;margin:0!important;border-radius:11px!important}
+html:root[data-look="pro"] .si.o3d-tile .o3d{width:42px!important;height:42px!important}
+html:root[data-look="pro"] .w-mi.o3d-mi{background:var(--pr-fill)!important;width:32px!important;height:32px!important;border-radius:8px!important}
+html:root[data-look="pro"] .w-mi.o3d-mi .o3d{width:27px!important;height:27px!important}
 
-/* ---------- Karten: weiß mit feiner Linie ---------- */
-html:root[data-look="minimal"] :is(.w,.card,.group,.tile,.mod-tile,.hub,.mode,.ios-card,.t3-card){background:var(--surface)!important;border:1px solid var(--mn-line)!important;border-radius:18px!important}
-html:root[data-look="minimal"] .w{--hell:var(--mn-blue)!important;color:var(--label)!important}
-html:root[data-look="minimal"] .w small,html:root[data-look="minimal"] .w .w-text > span,html:root[data-look="minimal"] .w-fort{color:var(--label-2)!important}
-html:root[data-look="minimal"] :is(.w-rz,.lk-zahl b,.w-bar.jetzt small){color:var(--label)!important}
-html:root[data-look="minimal"] .w.w-pille{border-radius:999px!important}
-html:root[data-look="minimal"] button.w:active,html:root[data-look="minimal"] :is(.tile,.mod-tile,.hub,.mode):active{transform:scale(.98)}
-html:root[data-look="minimal"] .inseln{gap:12px}
-html:root[data-look="minimal"] .w-fort i{background:var(--fill-3)!important;height:6px!important;border-radius:3px!important}
-html:root[data-look="minimal"] .w-fort i b{background:var(--mn-blue)!important}
-html:root[data-look="minimal"] .w-proz,html:root[data-look="minimal"] .w-proz small{color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .w-ki{color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .w-tap + .w-tap{box-shadow:0 -1px 0 var(--sep)!important}
-html:root[data-look="minimal"] .w-chev{color:var(--label-3)!important}
-html:root[data-look="minimal"] .w-pi:not(.o3d-pi){background:var(--mn-blue-2)!important;color:var(--mn-blue)!important}
+/* Weiterlernen: gelbe Marke, blauer Play-Knopf */
+html:root[data-look="pro"] .w-text .w-eye{display:inline-flex;align-self:flex-start;margin-bottom:5px;padding:2px 7px;border-radius:6px;background:var(--pr-yellow-tint);color:var(--pr-yellow-ink)!important;font-size:11.5px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+html:root[data-look="pro"] .w:not(.w-weiter) .w-text .w-eye{background:var(--pr-fill);color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] .w-text b{font-size:17px!important;line-height:1.25!important}
+html:root[data-look="pro"] :is(.w-play){width:40px!important;height:40px!important;background:var(--pr-blue)!important;color:#fff!important}
+html:root[data-look="pro"] .w-btn{background:var(--pr-blue)!important;color:#fff!important;border-radius:8px!important;padding:7px 14px!important;font-size:13.5px!important;font-weight:600!important}
 
-/* Play und „Los“: gelb mit dunklem Zeichen */
-html:root[data-look="minimal"] :is(.w-play,.w-btn){background:var(--mn-yellow)!important;color:var(--mn-on-y)!important}
+/* Heute: drei Kennzahlen mit Trennlinien statt Ringen */
+html:root[data-look="pro"] .w-ringe .w-kopf{justify-content:flex-start!important;color:var(--pr-ink-2)!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important}
+html:root[data-look="pro"] .w-ringe .w-kopf .ic{color:var(--pr-yellow)}
+html:root[data-look="pro"] .w-ringreihe{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important}
+html:root[data-look="pro"] .w-ring{align-items:flex-start!important;gap:4px!important;padding:2px 14px!important}
+html:root[data-look="pro"] .w-ring:first-child{padding-left:0!important}
+html:root[data-look="pro"] .w-ring + .w-ring{border-left:1px solid var(--pr-line)}
+html:root[data-look="pro"] .w-ring svg{display:none!important}
+html:root[data-look="pro"] .w-ring .w-rz{position:static!important;display:block!important;height:auto!important;font-size:26px!important;font-weight:600!important;line-height:1.1!important}
+html:root[data-look="pro"] .w-ring small{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:500!important;color:var(--pr-ink-2)!important;white-space:normal!important}
+html:root[data-look="pro"] .w-unten{padding-top:12px;border-top:1px solid var(--pr-line);font-size:14.5px!important;font-weight:550!important}
 
-/* „Als Nächstes“ und „Tagesmix“: voller blauer Block */
-html:root[data-look="minimal"] .w.w-weiter{background:var(--mn-blue)!important;border-color:var(--mn-blue)!important;color:#fff!important}
-html:root[data-look="minimal"] .w.w-weiter :is(.w-text b,.w-text > span,.w-fort,.w-fort span,small){color:#fff!important}
-html:root[data-look="minimal"] .w.w-weiter .w-text > span,html:root[data-look="minimal"] .w.w-weiter .w-fort{opacity:.82}
-html:root[data-look="minimal"] .w.w-weiter .w-eye{color:var(--mn-yellow)!important;opacity:1}
-html:root[data-look="minimal"] .w.w-weiter .w-fort i{background:rgba(255,255,255,.26)!important}
-html:root[data-look="minimal"] .w.w-weiter .w-fort i b{background:var(--mn-yellow)!important}
-html:root[data-look="minimal"] .w-weiter .w-cover:has(> .o3d){width:78px!important;height:60px!important}
-html:root[data-look="minimal"] .w-weiter .w-cover > .o3d{width:90px;height:90px;margin:-15px -6px -15px -6px}
+/* Diese Woche: schmale Säulen, Blau geschafft, Gelb heute */
+html:root[data-look="pro"] .w-bars{height:96px!important;gap:6px!important}
+html:root[data-look="pro"] .w-saeule{max-width:12px!important;border-radius:4px!important;background:var(--pr-fill)!important}
+html:root[data-look="pro"] .w-saeule i{border-radius:4px!important}
+html:root[data-look="pro"] .w-bar.voll i{background:var(--pr-blue)!important}
+html:root[data-look="pro"] .w-bar.teil i{background:var(--pr-blue-line)!important}
+html:root[data-look="pro"] .w-bar.jetzt i{background:var(--pr-yellow)!important}
+html:root[data-look="pro"] .w-bar small{color:var(--pr-ink-3)!important;font-weight:500!important}
+html:root[data-look="pro"] .w-bar.jetzt small{color:var(--pr-ink)!important;font-weight:650!important}
 
-/* Ringe: Blau, Gelb, Hellblau; Serie in Blau */
-html:root[data-look="minimal"] .w-ringreihe .w-ring:nth-child(1){--rc:var(--mn-blue)!important}
-html:root[data-look="minimal"] .w-ringreihe .w-ring:nth-child(2){--rc:var(--mn-yellow)!important}
-html:root[data-look="minimal"] .w-ringreihe .w-ring:nth-child(3){--rc:var(--mn-blue-3)!important}
-html:root[data-look="minimal"] .w-ring .bg{stroke:var(--fill-3)!important}
-html:root[data-look="minimal"] .w-ring .on{filter:none}
-html:root[data-look="minimal"] .w .w-kopf{color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .w-ring small{color:var(--label-2)!important}
+/* Prüfungen */
+html:root[data-look="pro"] .w-pruef b{font-size:28px!important;font-weight:650!important;color:var(--pr-ink)!important;margin-top:8px!important}
+html:root[data-look="pro"] .w-pi.o3d-pi{width:44px!important;height:44px!important;margin:0!important;background:var(--pr-fill)!important;border-radius:10px!important}
+html:root[data-look="pro"] .w-pi.o3d-pi .o3d{width:38px!important;height:38px!important}
 
-/* Wochenbalken: Blau geschafft, Gelb heute */
-html:root[data-look="minimal"] .w-saeule{background:var(--fill)!important}
-html:root[data-look="minimal"] .w-bar.voll i{background:var(--mn-blue)!important}
-html:root[data-look="minimal"] .w-bar.teil i{background:var(--mn-blue-3)!important}
-html:root[data-look="minimal"] .w-bar.jetzt i{background:var(--mn-yellow)!important}
-html:root[data-look="minimal"] .w-bar small{color:var(--label-2)!important}
-
-/* Prüfungen: AP1 als gelber, AP2 als blauer Block */
-html:root[data-look="minimal"] .w-reihe > .w-pruef:nth-child(1){background:var(--mn-yellow)!important;border-color:var(--mn-yellow)!important}
-html:root[data-look="minimal"] .w-reihe > .w-pruef:nth-child(1) :is(b,small){color:var(--mn-on-y)!important}
-html:root[data-look="minimal"] .w-reihe > .w-pruef:nth-child(2){background:var(--mn-blue)!important;border-color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .w-reihe > .w-pruef:nth-child(2) :is(b,small){color:#fff!important}
-html:root[data-look="minimal"] .w-pruef b{font-size:38px!important}
+/* Programmieren, Themen, Fehler */
+html:root[data-look="pro"] .w-chip{background:var(--pr-fill)!important;color:var(--pr-ink)!important;font:600 12.5px/1 var(--f-mono)!important;border-radius:8px!important;height:30px!important;min-width:40px!important}
+html:root[data-look="pro"] .w-ak{color:var(--pr-ink-3)!important}
+html:root[data-look="pro"] .w-zeile2{font-size:14.5px!important}
+html:root[data-look="pro"] .w-pz{color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] .w.w-pille{border-radius:14px!important;padding:12px 16px 12px 12px!important}
+html:root[data-look="pro"] .w-pille b{color:var(--pr-ink)!important;font-size:16px!important}
 
 /* Lernkurve */
-html:root[data-look="minimal"] .lk-basis{stroke:var(--fill-3)!important}
-html:root[data-look="minimal"] :is(.lk-spark,.lk-plot) .ln{stroke:var(--mn-blue)!important}
+html:root[data-look="pro"] .lk-basis{stroke:var(--pr-line-2)!important}
+html:root[data-look="pro"] :is(.lk-spark,.lk-plot) .ln{stroke:var(--pr-blue)!important;stroke-width:2!important}
 
-/* ---------- Seitenköpfe ---------- */
-/* Übersichten (Themen, Trainieren, Code): kein Kasten, nur Titel und Zahlen */
-html:root[data-look="minimal"] .title-block.farbkopf{background:transparent!important;color:var(--label)!important;border-bottom:1px solid var(--mn-line);border-radius:0!important}
-html:root[data-look="minimal"] .title-block.farbkopf .large{color:var(--label)!important}
-html:root[data-look="minimal"] .title-block.farbkopf :is(.lede,small){color:var(--label-2)!important}
-html:root[data-look="minimal"] .kz b{color:var(--label)!important}
-html:root[data-look="minimal"] .kz > span:first-child b{color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .kz small{color:var(--label-2)!important;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:600!important}
-/* Themen, Schichten, Quiz usw.: voller blauer Kopf, gelber Knopf */
-html:root[data-look="minimal"] .page-hero .ph-bg{background:var(--mn-blue)!important}
-html:root[data-look="minimal"] .col > .page-hero:first-child .ph-bg,html:root[data-look="minimal"] .col > .read-bar:first-child + .page-hero .ph-bg{border-radius:0 0 26px 26px!important}
-html:root[data-look="minimal"] .page-hero :is(.large,.ph-en){color:#fff!important}
-html:root[data-look="minimal"] .page-hero .ph-k{color:var(--mn-yellow)!important;font-weight:700}
-html:root[data-look="minimal"] .page-hero :is(.ph-l,.exam-note){color:rgba(255,255,255,.84)!important}
-html:root[data-look="minimal"] .page-hero .ph-bar .track{background:rgba(255,255,255,.26)!important;height:6px}
-html:root[data-look="minimal"] .page-hero .ph-bar i{background:var(--mn-yellow)!important}
-html:root[data-look="minimal"] .page-hero .ph-bar span{color:#fff!important}
-html:root[data-look="minimal"] .page-hero .btn.btn-fill{background:var(--mn-yellow)!important;color:var(--mn-on-y)!important}
-html:root[data-look="minimal"] .page-hero .btn.btn-fill .ic{color:var(--mn-on-y)}
-html:root[data-look="minimal"] .page-hero :is(.btn-tint,.btn.done){background:rgba(255,255,255,.16)!important;color:#fff!important}
-html:root[data-look="minimal"] .page-hero .ph-ic{color:var(--mn-yellow)!important}
-html:root[data-look="minimal"] .ph-ic:has(> .o3d-hero){width:140px;height:140px;margin:-22px -8px -14px auto}
-html:root[data-look="minimal"] .o3d-hero{width:140px;height:140px}
+/* ---------- Seitenköpfe: weiß, große ruhige Titel ---------- */
+html:root[data-look="pro"] .title-block.farbkopf{background:transparent!important;color:var(--pr-ink)!important;border-radius:0!important}
+html:root[data-look="pro"] .title-block.farbkopf .large{color:var(--pr-ink)!important}
+html:root[data-look="pro"] .title-block.farbkopf :is(.lede,small){color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] .kz{gap:0!important;margin-top:16px!important}
+html:root[data-look="pro"] .kz > span{padding:0 14px}
+html:root[data-look="pro"] .kz > span:first-child{padding-left:0}
+html:root[data-look="pro"] .kz > span + span{border-left:1px solid var(--pr-line)}
+html:root[data-look="pro"] .kz b{color:var(--pr-ink)!important;font-size:24px!important;font-weight:600!important}
+html:root[data-look="pro"] .kz small{color:var(--pr-ink-2)!important;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:500!important}
+html:root[data-look="pro"] .page-hero .ph-bg{background:transparent!important;border-radius:0!important}
+html:root[data-look="pro"] .page-hero{border-bottom:1px solid var(--pr-line)}
+html:root[data-look="pro"] .page-hero :is(.large){color:var(--pr-ink)!important;font-size:32px!important}
+html:root[data-look="pro"] .page-hero .ph-en{color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] .page-hero :is(.ph-l,.exam-note){color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] .page-hero .ph-bar .track{background:var(--pr-fill)!important;height:4px}
+html:root[data-look="pro"] .page-hero .ph-bar i{background:var(--pr-blue)!important}
+html:root[data-look="pro"] .page-hero .ph-bar span{color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] .page-hero .ph-ic{color:var(--pr-blue)!important}
+html:root[data-look="pro"] .page-hero .btn.btn-fill{background:var(--pr-blue)!important;color:#fff!important}
+html:root[data-look="pro"] .page-hero :is(.btn-tint,.btn.done){background:var(--surface)!important;color:var(--pr-ink)!important;border:1px solid var(--pr-line-2)!important}
+html:root[data-look="pro"] .page-hero .lang-hero{background:var(--pr-fill)!important;color:var(--pr-ink)!important}
+html:root[data-look="pro"] .ph-ic:has(> .o3d-hero){width:132px;height:132px;margin:-18px 0 -10px auto;display:grid!important;place-items:center;background:var(--pr-fill);border-radius:26px}
+html:root[data-look="pro"] .o3d-hero{width:112px;height:112px}
 
-/* ---------- Knöpfe: Blau gefüllt, Hellblau als Zweitknopf ---------- */
-html:root[data-look="minimal"] :is(.btn,.ios-btn){border-radius:14px!important}
-html:root[data-look="minimal"] :is(.btn-fill,.hw-ok,.ios-btn.fill){background:var(--mn-blue)!important;color:#fff!important}
-html:root[data-look="minimal"] :is(.btn-tint){background:var(--mn-blue-2)!important;color:var(--mn-blue-ink)!important}
-html:root[data-look="minimal"] .btn-plain{color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .btn-gray{background:var(--fill)!important;color:var(--label)!important}
+/* ---------- Knöpfe ---------- */
+html:root[data-look="pro"] :is(.btn,.ios-btn){border-radius:10px!important;font-weight:600!important;letter-spacing:-.01em}
+html:root[data-look="pro"] :is(.btn-fill,.hw-ok,.ios-btn.fill){background:var(--pr-blue)!important;color:#fff!important}
+html:root[data-look="pro"] :is(.btn-fill,.hw-ok,.ios-btn.fill):active{background:var(--pr-blue-press)!important}
+html:root[data-look="pro"] .btn-tint{background:var(--surface)!important;color:var(--pr-ink)!important;border:1px solid var(--pr-line-2)!important}
+html:root[data-look="pro"] .btn-plain{color:var(--pr-blue)!important}
+html:root[data-look="pro"] .btn-gray{background:var(--pr-fill)!important;color:var(--pr-ink)!important}
 
-/* ---------- Listen und Symbole ---------- */
-html:root[data-look="minimal"] .cell + .cell::before,html:root[data-look="minimal"] .opt + .opt::before{border-top-color:var(--sep)!important}
-html:root[data-look="minimal"] :is(.si:not(.o3d-si):not(.num-b),.cell-ic){background:var(--mn-blue-2)!important;color:var(--mn-blue)!important}
-html:root[data-look="minimal"] :is(.tile-ic,.fact-ic){background:var(--mn-blue-2)!important;color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .card-t .ic{color:var(--mn-blue)!important}
-html:root[data-look="minimal"] :is(.bar i,.qprog i,.mc-bar i,.gbar i,.shelf-bar i){background:var(--mn-blue)!important}
-html:root[data-look="minimal"] :is(.bar,.qprog){background:var(--fill-3)!important}
-html:root[data-look="minimal"] .switch[aria-checked="true"]{background:var(--mn-blue)!important}
-html:root[data-look="minimal"] .seg{background:var(--fill)!important;border-radius:12px!important}
-html:root[data-look="minimal"] .seg-thumb{background:var(--mn-blue)!important;border-radius:10px!important}
-html:root[data-look="minimal"] .seg button[aria-pressed="true"]{color:#fff!important}
-html:root[data-look="minimal"] .chip.accent{background:var(--mn-blue-2)!important;color:var(--mn-blue-ink)!important}
-html:root[data-look="minimal"] .face{background:var(--surface)!important;border:1px solid var(--mn-line);box-shadow:none!important}
-html:root[data-look="minimal"] .deck::before,html:root[data-look="minimal"] .deck::after{box-shadow:none!important;background:var(--surface)!important;border:1px solid var(--mn-line)!important}
-html:root[data-look="minimal"] .opt .key{background:var(--fill)!important}
+/* ---------- Listen, Symbole, Bedienelemente ---------- */
+html:root[data-look="pro"] .cell + .cell::before,html:root[data-look="pro"] .opt + .opt::before{border-top-color:var(--sep)!important}
+html:root[data-look="pro"] :is(.si:not(.o3d-si),.cell-ic,.tile-ic,.fact-ic){background:var(--pr-fill)!important;color:var(--pr-ink-2)!important;border-radius:8px!important}
+html:root[data-look="pro"] .card-t .ic{color:var(--pr-ink-3)!important}
+html:root[data-look="pro"] .cell-title{font-weight:500!important}
+html:root[data-look="pro"] :is(.bar i,.qprog i,.mc-bar i,.gbar i,.shelf-bar i){background:var(--pr-blue)!important}
+html:root[data-look="pro"] :is(.bar,.qprog){background:var(--pr-fill)!important}
+html:root[data-look="pro"] .switch[aria-checked="true"]{background:var(--pr-blue)!important}
+html:root[data-look="pro"] .seg{background:var(--pr-fill)!important;border-radius:10px!important}
+html:root[data-look="pro"] .seg-thumb{background:var(--surface)!important;border:1px solid var(--pr-line-2);border-radius:8px!important}
+html:root[data-look="pro"] .seg button{color:var(--pr-ink-2)!important}
+html:root[data-look="pro"] .seg button[aria-pressed="true"]{color:var(--pr-ink)!important;font-weight:600!important}
+html:root[data-look="pro"] .chip.accent{background:var(--pr-blue-tint)!important;color:var(--pr-blue)!important}
+html:root[data-look="pro"] .mode .big{color:var(--pr-blue)!important;font-size:30px!important;font-weight:600!important}
+html:root[data-look="pro"] .face{background:var(--surface)!important;border:1px solid var(--pr-line);box-shadow:none!important}
+html:root[data-look="pro"] .deck::before,html:root[data-look="pro"] .deck::after{box-shadow:none!important;background:var(--surface)!important;border:1px solid var(--pr-line)!important}
+html:root[data-look="pro"] .opt .key{background:var(--pr-fill)!important}
+html:root[data-look="pro"] :is(.mini,.stat){background:var(--fill-2)!important;border:1px solid var(--pr-line);border-radius:12px!important}
+html:root[data-look="pro"] :is(.w-badge,.w-kat .w-cover:has(.w-badge-t)){background:var(--pr-fill)!important;color:var(--pr-ink)!important}
 
-html:root[data-look="minimal"] .mode .big{color:var(--mn-blue)!important}
-/* Sprachen und Abzeichen: Blau statt vieler Farben */
-html:root[data-look="minimal"] :is(.w-badge,.w-kat .w-cover:has(.w-badge-t),.w-chip){background:var(--mn-blue-2)!important;color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .page-hero .lang-hero{background:#fff!important;color:var(--mn-blue)!important}
-/* ---------- Tab-Leiste: volle Breite, weiß, Linie oben, gewählter Tab blau mit gelber Marke ---------- */
-html:root[data-look="minimal"] .tabbar{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;margin:0!important;scale:none!important;border-radius:0!important;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!important;background:var(--surface)!important;border:0!important;border-top:1px solid var(--mn-line)!important}
-html:root[data-look="minimal"] .tabbar .tab{color:var(--label-3)!important;height:54px!important}
-html:root[data-look="minimal"] .tabbar .tab .ic{color:inherit!important}
-html:root[data-look="minimal"] .tabbar .tab[aria-current="page"]{color:var(--mn-blue)!important}
-html:root[data-look="minimal"] .tabbar .tab[aria-current="page"] span{font-weight:750!important}
-html:root[data-look="minimal"] .tabbar .tab[aria-current="page"]::after{content:"";position:absolute;top:-5px;left:32%;right:32%;height:3px;border-radius:0 0 3px 3px;background:var(--mn-yellow)}
-html:root[data-look="minimal"] .lz-rand{display:none!important}
-html:root[data-look="minimal"] main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
-html:root[data-look="minimal"] .acc{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;background:var(--surface)!important;border:1px solid var(--mn-line)!important}
+/* ---------- Tab-Leiste: volle Breite, Linie oben, gewählter Tab blau mit gelber Marke ---------- */
+html:root[data-look="pro"] .tabbar{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;margin:0!important;scale:none!important;border-radius:0!important;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!important;background:var(--surface)!important;border:0!important;border-top:1px solid var(--pr-line)!important}
+html:root[data-look="pro"] .tabbar .tab{color:var(--pr-ink-3)!important;height:52px!important}
+html:root[data-look="pro"] .tabbar .tab .ic{color:inherit!important;width:21px!important;height:21px!important}
+html:root[data-look="pro"] .tabbar .tab span{font-weight:500!important;font-size:10.5px!important}
+html:root[data-look="pro"] .tabbar .tab[aria-current="page"]{color:var(--pr-ink)!important}
+html:root[data-look="pro"] .tabbar .tab[aria-current="page"] .ic{color:var(--pr-blue)!important}
+html:root[data-look="pro"] .tabbar .tab[aria-current="page"] span{font-weight:600!important}
+html:root[data-look="pro"] .tabbar .tab[aria-current="page"]::after{content:"";position:absolute;top:-5px;left:50%;width:18px;margin-left:-9px;height:2px;border-radius:0 0 2px 2px;background:var(--pr-yellow)}
+html:root[data-look="pro"] main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}
+html:root[data-look="pro"] .acc{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important;background:var(--surface)!important;border:1px solid var(--pr-line)!important;border-radius:12px!important}
 
-/* ---------- Kopfleiste und runde Knöpfe: flach ---------- */
-html:root[data-look="minimal"] :is(.back,.nb-round){background:var(--surface)!important;border:1px solid var(--mn-line)!important;color:var(--label)!important}
-html:root[data-look="minimal"] .navbar::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:var(--bg)!important;bottom:0!important;border-bottom:1px solid var(--mn-line)}
-html:root[data-look="minimal"] .sidebar{background:var(--surface)!important;border-right:1px solid var(--mn-line)!important}
-html:root[data-look="minimal"] .side-item[aria-current="page"]{background:var(--mn-blue)!important;color:#fff!important}
+/* ---------- Kopfleiste: flache Knöpfe ---------- */
+html:root[data-look="pro"] :is(.back,.nb-round){background:var(--surface)!important;border:1px solid var(--pr-line)!important;color:var(--pr-ink)!important;border-radius:10px!important}
+html:root[data-look="pro"] .navbar::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:var(--bg)!important;bottom:0!important;border-bottom:1px solid var(--pr-line)}
+html:root[data-look="pro"] .sidebar{background:var(--surface)!important;border-right:1px solid var(--pr-line)!important}
+html:root[data-look="pro"] .side-item[aria-current="page"]{background:var(--pr-fill)!important;color:var(--pr-ink)!important}
+html:root[data-look="pro"] .side-item[aria-current="page"] .ic{color:var(--pr-blue)!important}
 
-/* ---------- 3D-Objekte: ohne Schatten, ohne Schweben ---------- */
-html:root[data-look="minimal"] img.o3d{filter:none!important}
-html:root[data-look="minimal"] .ph-ic:has(> .o3d-hero)::after{display:none!important}
-html:root[data-look="minimal"] :is(.o3d-hero,.o3d-float){animation:o3dIn .8s var(--ease-spring) .05s backwards!important}
+/* ---------- 3D-Objekte: ruhig, ohne Schatten ---------- */
+html:root[data-look="pro"] img.o3d{filter:none!important}
+html:root[data-look="pro"] .ph-ic:has(> .o3d-hero)::after{display:none!important}
+html:root[data-look="pro"] :is(.o3d-hero,.o3d-float){animation:o3dIn .7s var(--ease-spring) .05s backwards!important}
 
-/* ---------- 3D-Turm ---------- */
-html:root[data-look="minimal"] .t3-floor{background:radial-gradient(closest-side,rgba(15,23,42,.12),transparent)!important;filter:blur(6px)}
-html:root[data-look="minimal"] .t3-info{background:var(--fill-2)!important;border:1px solid var(--mn-line)}
-html:root[data-look="minimal"] .t3-kv div{border:1px solid var(--mn-line)}
+/* ---------- 3D-Turm in Blautönen ---------- */
+html:root[data-look="pro"] .t3-l[data-n="1"]{--lc:#d6e0fb!important}
+html:root[data-look="pro"] .t3-l[data-n="2"]{--lc:#b6c8f7!important}
+html:root[data-look="pro"] .t3-l[data-n="3"]{--lc:#91acf3!important}
+html:root[data-look="pro"] .t3-l[data-n="4"]{--lc:#6a8ded!important}
+html:root[data-look="pro"] .t3-l[data-n="5"]{--lc:#4a73e6!important}
+html:root[data-look="pro"] .t3-l[data-n="6"]{--lc:#335fdf!important}
+html:root[data-look="pro"] .t3-l[data-n="7"]{--lc:#1e4fd8!important}
+html:root[data-look="pro"] .t3-l:is([data-n="1"],[data-n="2"],[data-n="3"]) .f{color:#13224d}
+html:root[data-look="pro"] .t3-l:is([data-n="1"],[data-n="2"],[data-n="3"]) .f b{background:rgba(19,34,77,.12)}
+html:root[data-look="pro"] .t3-halo{--hc:#1e4fd8!important;opacity:0}
+html:root[data-look="pro"] .t3-halo.on{opacity:.55}
+html:root[data-look="pro"] .t3-ih{--lc:var(--pr-blue)!important}
+html:root[data-look="pro"] .t3-floor{background:radial-gradient(closest-side,rgba(11,11,13,.1),transparent)!important;filter:blur(6px)}
+html:root[data-look="pro"] .t3-info{background:var(--fill-2)!important;border:1px solid var(--pr-line)}
+html:root[data-look="pro"] .t3-kv div{border:1px solid var(--pr-line)}
+html:root[data-look="pro"] .t3-cap{font-weight:550!important}
 </style>
 
 <div id="statusSchleier" aria-hidden="true"></div>
@@ -3265,16 +3300,16 @@ const view = $("#view");
 
 /* ---------------- Einstellungen (pro Gerät) ---------------- */
 const SET_KEY = "itlernlabor.settings";
-const SET_DEFAULT = () => ({easy:false, look:"minimal", theme:"light", accent:"silber", colors:true, shimmer:true, size:2, glass:true, motion:true, confetti:true, signal:true, goal:10, round:10, content:"mix", auto:false, sound:false, javaLang:"de"});
+const SET_DEFAULT = () => ({easy:false, look:"pro", theme:"light", accent:"silber", colors:true, shimmer:true, size:2, glass:true, motion:true, confetti:true, signal:true, goal:10, round:10, content:"mix", auto:false, sound:false, javaLang:"de"});
 let CFG = SET_DEFAULT();
 try { const raw = localStorage.getItem(SET_KEY); if (raw) CFG = Object.assign(SET_DEFAULT(), JSON.parse(raw)); } catch (e) {}
-/* Design „Minimal“ ist weiß: einmal auf Hell und Minimal stellen, danach gilt wieder die eigene Wahl. */
-if (!CFG.minimal1) { CFG.theme = "light"; CFG.look = "minimal"; CFG.minimal1 = true; CFG.dark3 = true; try { localStorage.setItem(SET_KEY, JSON.stringify(CFG)); } catch (e) {} }
-if (CFG.look !== "klassisch") CFG.look = "minimal";
+/* Das neue Design ist weiß: einmal auf Hell und „Neu“ stellen, danach gilt wieder die eigene Wahl. */
+if (!CFG.minimal1) { CFG.theme = "light"; CFG.look = "pro"; CFG.minimal1 = true; CFG.dark3 = true; try { localStorage.setItem(SET_KEY, JSON.stringify(CFG)); } catch (e) {} }
+if (CFG.look !== "klassisch") CFG.look = "pro";
 const ACCENTS = {silber:["Neutral", "#8e8e93"], blau:["Blau", "#0a84ff"], indigo:["Indigo", "#6a67e8"], gruen:["Grün", "#2fa84f"], orange:["Orange", "#ee7409"], rosa:["Rosa", "#ec3f74"]};
 const SIZES = [.88, .94, 1, 1.08, 1.16];
 const SET_PAGES = {
-  "set-look":{title:"Design", key:"look", foot:"Minimal ist weiß und flach, mit Blau und Gelb als Farben. Klassisch ist das bisherige Design im Stil von iOS.", opts:[["minimal", "Minimal"], ["klassisch", "Klassisch"]]},
+  "set-look":{title:"Design", key:"look", foot:"Neu ist ruhig und weiß, mit feinen Linien, Blau für Aktionen und Gelb als Akzent. Klassisch ist das bisherige Design im Stil von iOS.", opts:[["pro", "Neu"], ["klassisch", "Klassisch"]]},
   "set-theme":{title:"Erscheinungsbild", key:"theme", foot:"Automatisch folgt der Einstellung deines Geräts.", opts:[["auto", "Automatisch"], ["light", "Hell"], ["dark", "Dunkel"]]},
   "set-accent":{title:"Akzentfarbe", key:"accent", foot:"Färbt Knöpfe, Links und Fortschrittsbalken. Neutral ist im Dunkelmodus Weiß und im Hellmodus Schwarz.", opts:Object.entries(ACCENTS).map(([k, [name, c]]) => [k, name, c])},
   "set-goal":{title:"Tagesziel", key:"goal", foot:"So viele Aufgaben möchtest du pro Tag schaffen. Der Stand erscheint auf der Übersicht.", opts:[5, 10, 15, 20, 30].map(n => [n, `${n} Aufgaben`])},
@@ -3286,7 +3321,7 @@ const reduced = () => !CFG.motion || !!(window.matchMedia && matchMedia("(prefer
 function applySettings() {
   const root = document.documentElement, st = root.style;
   if (CFG.theme === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", CFG.theme);
-  if (CFG.look === "klassisch") root.removeAttribute("data-look"); else root.setAttribute("data-look", "minimal");
+  if (CFG.look === "klassisch") root.removeAttribute("data-look"); else root.setAttribute("data-look", "pro");
   document.querySelectorAll('meta[name="theme-color"]').forEach((m, i) => { m.content = CFG.theme === "dark" ? "#000000" : CFG.theme === "light" ? "#f2f2f7" : i ? "#000000" : "#f2f2f7"; });
   [["data-mono", !CFG.colors], ["data-noshimmer", !CFG.shimmer], ["data-noglass", !CFG.glass], ["data-calm", !CFG.motion], ["data-nosignal", !CFG.signal]].forEach(([a, on]) => root.toggleAttribute(a, on));
   st.setProperty("--zoom", SIZES[CFG.size] || 1);
@@ -6423,7 +6458,7 @@ function vSettings() {
   ${titleBlock("", "Einstellungen", "")}
   <div class="group"><div class="me"><span class="app-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><b>IT-Lernlabor</b><small>${overallProgress()} % gelernt, ${S.xp} XP, ${streak} ${streak === 1 ? "Tag" : "Tage"} in Folge</small></div></div></div>
   ${setSec("Darstellung",
-    setRow("spark", "#1f5eff", "Design", "set-look", choiceLabel("set-look")) +
+    setRow("spark", "#1e4fd8", "Design", "set-look", choiceLabel("set-look")) +
     setRow("moon", "#5856d6", "Erscheinungsbild", "set-theme", choiceLabel("set-theme")) +
     setRow("palette", "#ff9500", "Akzentfarbe", "set-accent", choiceLabel("set-accent")) +
     setRow("text", "#0a84ff", "Textgröße", "set-size", ["Sehr klein", "Klein", "Normal", "Groß", "Sehr groß"][CFG.size]) +
