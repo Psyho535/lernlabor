@@ -3024,7 +3024,7 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
 .sg-achse{position:absolute;top:50%;left:calc(var(--s) * .0264 + 1px);width:0;border-left:1px dashed color-mix(in srgb,var(--sg-l) 70%,transparent);pointer-events:none}
 .sg-achse + .sg-achse{left:calc(var(--s) * 1.3878)}
 /* Das Paket: gelb sind deine Daten, jeder Header legt sich als weißer Rahmen darum */
-.sg-paket{width:calc(var(--s) * .13);height:calc(var(--s) * .13);margin:calc(var(--s) * -.065) 0 0 calc(var(--s) * -.065);border-radius:18%;background:var(--sg-g);pointer-events:none;--r:calc(var(--s) * .021);transition:box-shadow .4s cubic-bezier(.2,.8,.2,1);
+.sg-paket{width:calc(var(--s) * .13);height:calc(var(--s) * .13);margin:calc(var(--s) * -.065) 0 0 calc(var(--s) * -.065);border-radius:18%;background:var(--sg-g);pointer-events:none;--r:calc(var(--s) * .018);transition:box-shadow .4s cubic-bezier(.2,.8,.2,1);
   box-shadow:0 0 0 0 var(--sg-a),0 0 0 0 #fff,0 0 0 0 var(--sg-a),0 0 0 0 #fff,0 0 0 0 var(--sg-a),0 0 0 0 #fff}
 .sg-paket.r1{box-shadow:0 0 0 var(--r) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff,0 0 0 calc(var(--r) * 1.7) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff,0 0 0 calc(var(--r) * 1.7) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff}
 .sg-paket.r2{box-shadow:0 0 0 var(--r) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff,0 0 0 calc(var(--r) * 2.7) var(--sg-a),0 0 0 calc(var(--r) * 3.4) #fff,0 0 0 calc(var(--r) * 3.4) var(--sg-a),0 0 0 calc(var(--r) * 3.4) #fff}
@@ -4413,7 +4413,7 @@ function strecke(el) {
     achsen.forEach(z => { z.style.transform = `translateY(${ys[7].toFixed(1)}px)`; z.style.height = (ys[1] - ys[7]).toFixed(1) + "px"; });
     namen.forEach((li, i) => { const n = 7 - i; li.style.transform = `translate3d(0,${ys[n].toFixed(2)}px,0)`; li.style.opacity = klemm(x.offen * 2 - .5).toFixed(2); li.classList.toggle("an", n === x.n); });
     const u = Math.floor(a), o = Math.min(7, u + 1), py = ys[u] + (ys[o] - ys[u]) * (a - u);
-    paket.style.transform = `translate3d(0,${(py + s * .2).toFixed(2)}px,0) rotateX(60deg) rotateZ(45deg)`;
+    paket.style.transform = `translate3d(0,${(py + s * .175).toFixed(2)}px,0) rotateX(60deg) rotateZ(45deg)`;
     paket.style.zIndex = Math.round(a) * 2 + 1;
     paket.style.opacity = x.offen.toFixed(2);
   };
