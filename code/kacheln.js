@@ -74,7 +74,7 @@ const bild = {
   /* Deine Woche: eine Kachel je gelöster Aufgabe, blasse Plätze bis zum Tagesziel. rand = Abstand der Spalten wie im Text darunter */
   woche(w, h, {werte, heute, ziel, rand = 20}) {
     const l = [], sp = (w - rand * 2) / 7, breit = 2, hoechst = Math.max(ziel, ...werte), je = Math.max(1, Math.ceil(hoechst / breit / Math.floor((h - 30) / 11)));
-    const zeilen = Math.ceil(hoechst / je / breit), p = Math.min(sp / (breit + .5), (h - 26) / zeilen, 17);
+    const zeilen = Math.ceil(hoechst / je / breit), p = Math.min(sp / (breit + .5), (h - 26) / zeilen, w > 430 ? 24 : 17);
     for (let t = 0; t < 7; t++) {
       const x0 = rand + sp * (t + .5) - (breit - 1) * p / 2, voll = Math.ceil(werte[t] / je), plaetze = Math.ceil(ziel / je);
       for (let k = 0; k < Math.max(voll, plaetze); k++) l.push([x0 + (k % breit) * p, h - 14 - Math.floor(k / breit) * p, p * .76, k < voll ? t === heute ? GELB : BLAU : BLASS, -1, 0]);
@@ -83,7 +83,7 @@ const bild = {
   },
   /* Der ganze Fragenvorrat, daraus gezogen: die Fragen der Prüfung */
   vorrat(w, h, {alle, gezogen, rand = 20}) {
-    const b = w - rand * 2, p = Math.min(Math.sqrt(b * (h - 20) / alle) * .985, 14), sp = Math.floor(b / p), ze = Math.ceil(alle / sp), r = zufallAus(23), l = [], wahl = new Set();
+    const b = w - rand * 2, p = Math.min(Math.sqrt(b * (h - 20) / alle) * .985, w > 430 ? 18 : 14), sp = Math.floor(b / p), ze = Math.ceil(alle / sp), r = zufallAus(23), l = [], wahl = new Set();
     while (wahl.size < gezogen) wahl.add(Math.floor(r() * alle));
     const x0 = rand + (b - (sp - 1) * p) / 2, y0 = (h - (ze - 1) * p) / 2;
     for (let i = 0; i < alle; i++) l.push([x0 + (i % sp) * p, y0 + Math.floor(i / sp) * p, p * (wahl.has(i) ? .82 : .62), wahl.has(i) ? BLAU : BLASS, wahl.has(i) ? r() : -1, 0]);
@@ -94,7 +94,7 @@ const bild = {
   /* Quelltext aus der Ferne: Wörter als Kachelreihen, der Lichtlauf liest mit */
   code(w, h) {
     const zeilen = ["3b 5m 2h", "", "1 3b 7h 2m", "2 4m 1h 6g", "2 3b 3m 1h 4m", "3 6h 2m", "3 2b 5h 1m 3g", "2 4b", "", "1 3b 6m 3h", "2 5h 1m 7g", "2 6m 2h 3m", "3 2b 8h", "1 4b 2m"];
-    const pz = Math.min((h - 24) / zeilen.length, 21), p = Math.min(w / 34, pz * .62, 11), l = [], x0 = (w - 25 * p) / 2, y0 = (h - (zeilen.length - 1) * pz) / 2;
+    const pz = Math.min((h - 24) / zeilen.length, w > 430 ? 28 : 21), p = Math.min(w / 34, pz * .62, 15), l = [], x0 = (w - 25 * p) / 2, y0 = (h - (zeilen.length - 1) * pz) / 2;
     let nr = 0; const gesamt = 190;
     zeilen.forEach((z, y) => {
       let x = 0;

@@ -2998,29 +2998,46 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
   .bk{margin-inline:0}
   .bk-fest{overflow:visible}
   .bk-bild{left:50%;width:calc(100vw - var(--bk-s,0px));transform:translateX(-50%)}
-  .bk-texte{left:56%;height:300px;bottom:auto;top:calc(50% - 150px)}
+  .bk-texte{left:58%;height:300px;bottom:auto;top:calc(50% - 150px)}
+  .bk-t{padding-inline:0}
+  .bk-punkte{right:-30px;top:calc(50% - 25px)}
+  .bk-t h2{font-size:36px}
+  .bk-t p{font-size:17px}
+  .bk-t > .btn{align-self:flex-start;width:fit-content;min-width:220px}
+  .bk-kn{grid-template-columns:repeat(2,max-content)}
+  .bk-kn .btn{min-width:150px}
+  /* Die Wochentage stehen auch am PC unter ihren Kacheln */
+  .bk-tage{position:absolute;left:calc(-58% / .42);width:var(--bk-b);top:calc(150px + var(--bk-u) + 4px);margin:0}
 }
 @media (min-width:900px){.bk{--bk-s:260px;--bk-h:calc(100svh - var(--bk-o) - 20px)}}
 
 /* ===== Die sieben Ebenen: flache, dünne Flächen, die sich beim Scrollen auseinanderziehen ===== */
-.sg{--sg-l:color-mix(in srgb,var(--pr-blue,var(--accent)) 38%,var(--surface));--sg-a:var(--pr-blue,var(--accent));--sg-o:calc(var(--nbh,52px));position:relative;height:calc(100svh + 190svh);margin-inline:-16px}
-.sg-fest{position:sticky;top:var(--sg-o);display:flex;flex-direction:column;height:calc(100svh - var(--sg-o) - 62px - env(safe-area-inset-bottom,0px));padding:10px 20px 12px;box-sizing:border-box}
+.sg{--sg-l:color-mix(in srgb,var(--pr-blue,var(--accent)) 42%,var(--surface));--sg-a:var(--pr-blue,var(--accent));--sg-g:var(--pr-yellow,#f5c542);--sg-o:var(--nbh,52px);position:relative;height:calc(100svh + 190svh);margin-inline:-16px}
+.sg-fest{position:sticky;top:var(--sg-o);display:flex;flex-direction:column;height:calc(100svh - var(--sg-o) - 62px - env(safe-area-inset-bottom,0px));padding:10px var(--rand,20px) 14px;box-sizing:border-box}
 .sg-kopf{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
-.sg-kopf .btn{height:36px;font-size:14px;flex:none}
+.sg-kopf .btn{height:36px;padding-inline:0;font-size:14px;flex:none}
 .sg-buehne{position:relative;flex:1 1 0;min-height:170px;--s:150px}
-.sg-e,.sg-paket{position:absolute;top:50%;left:calc(var(--s) * .7071 + 2px);width:var(--s);height:var(--s);margin:calc(var(--s) * -.5) 0 0 calc(var(--s) * -.5);border-radius:11%;will-change:transform}
-.sg-e{--an:0;background:color-mix(in srgb,var(--sg-a) calc(var(--an) * 100%),color-mix(in srgb,var(--surface) 93%,transparent));box-shadow:inset 0 0 0 1.25px color-mix(in srgb,var(--sg-a) calc(var(--an) * 100%),var(--sg-l));cursor:pointer}
-.sg-e svg{position:absolute;inset:14%;width:72%;height:72%;fill:none;stroke:color-mix(in srgb,#fff calc(var(--an) * 100%),var(--sg-l));stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.sg-paket{width:calc(var(--s) * .2);height:calc(var(--s) * .2);margin:calc(var(--s) * -.1) 0 0 calc(var(--s) * -.1);border-radius:22%;background:var(--pr-yellow,#f5c542);pointer-events:none}
-.sg-namen{list-style:none;position:absolute;left:calc(var(--s) * 1.4142 + 8px);right:0;top:50%;margin:0;padding:0}
-.sg-namen li{position:absolute;left:0;right:0;top:-15px;height:30px;will-change:transform}
-.sg-namen li::before{content:"";position:absolute;left:0;top:50%;width:12px;height:1px;background:var(--sg-l);transition:width .3s,background .3s}
-.sg-namen button{display:flex;align-items:center;gap:8px;width:100%;height:100%;padding:0 0 0 20px;border:0;background:none;color:var(--label-3);font:500 14px/1 var(--f-ui);letter-spacing:-.01em;white-space:nowrap;text-align:left;cursor:pointer;transition:color .25s,padding .3s}
-.sg-namen b{font-weight:500;font-variant-numeric:tabular-nums;width:9px}
-.sg-namen .an::before{width:18px;background:var(--sg-a)}
-.sg-namen .an button{color:var(--label);font-weight:600;padding-left:26px}
-.sg-namen .an b{color:var(--sg-a);font-weight:600}
-.sg-text{flex:none;min-height:238px;padding-top:14px}
+.sg-e,.sg-paket{position:absolute;top:50%;left:calc(var(--s) * .7071 + 1px);width:var(--s);height:var(--s);margin:calc(var(--s) * -.5) 0 0 calc(var(--s) * -.5);border-radius:9%;will-change:transform}
+.sg-e{--an:0;--bild:1;--li:var(--sg-l);background:color-mix(in srgb,var(--sg-a) calc(var(--an) * 100%),color-mix(in srgb,var(--surface) 96%,transparent));box-shadow:inset 0 0 0 1.25px color-mix(in srgb,var(--sg-a) calc(var(--an) * 100%),var(--li));cursor:pointer}
+.sg-e svg{position:absolute;inset:16%;width:68%;height:68%;fill:none;stroke:color-mix(in srgb,#fff calc(var(--an) * 100%),var(--sg-l));stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:var(--bild);transform:translate(-4%,-4%)}
+/* Hilfslinien an den Ecken, wie in einer Explosionszeichnung */
+.sg-achse{position:absolute;top:50%;left:calc(var(--s) * .0264 + 1px);width:0;border-left:1px dashed color-mix(in srgb,var(--sg-l) 70%,transparent);pointer-events:none}
+.sg-achse + .sg-achse{left:calc(var(--s) * 1.3878)}
+/* Das Paket: gelb sind deine Daten, jeder Header legt sich als weißer Rahmen darum */
+.sg-paket{width:calc(var(--s) * .13);height:calc(var(--s) * .13);margin:calc(var(--s) * -.065) 0 0 calc(var(--s) * -.065);border-radius:18%;background:var(--sg-g);pointer-events:none;--r:calc(var(--s) * .021);transition:box-shadow .4s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 0 0 var(--sg-a),0 0 0 0 #fff,0 0 0 0 var(--sg-a),0 0 0 0 #fff,0 0 0 0 var(--sg-a),0 0 0 0 #fff}
+.sg-paket.r1{box-shadow:0 0 0 var(--r) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff,0 0 0 calc(var(--r) * 1.7) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff,0 0 0 calc(var(--r) * 1.7) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff}
+.sg-paket.r2{box-shadow:0 0 0 var(--r) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff,0 0 0 calc(var(--r) * 2.7) var(--sg-a),0 0 0 calc(var(--r) * 3.4) #fff,0 0 0 calc(var(--r) * 3.4) var(--sg-a),0 0 0 calc(var(--r) * 3.4) #fff}
+.sg-paket.r3{box-shadow:0 0 0 var(--r) var(--sg-a),0 0 0 calc(var(--r) * 1.7) #fff,0 0 0 calc(var(--r) * 2.7) var(--sg-a),0 0 0 calc(var(--r) * 3.4) #fff,0 0 0 calc(var(--r) * 4.4) var(--sg-a),0 0 0 calc(var(--r) * 5.1) #fff}
+.sg-namen{list-style:none;position:absolute;left:calc(var(--s) * 1.4142 + 10px);right:0;top:50%;margin:0;padding:0}
+.sg-namen li{position:absolute;left:0;right:0;top:-16px;height:32px;will-change:transform}
+.sg-namen li::before{content:"";position:absolute;left:0;top:50%;width:14px;height:1px;background:var(--sg-l);transition:width .3s,background .3s}
+.sg-namen button{display:flex;align-items:center;gap:9px;width:100%;height:100%;padding:0 0 0 23px;border:0;background:none;color:var(--label-2);font:500 14px/1 var(--f-ui);letter-spacing:-.01em;white-space:nowrap;text-align:left;cursor:pointer;transition:color .2s,padding .3s}
+.sg-namen b{font-weight:500;font-variant-numeric:tabular-nums;width:9px;color:var(--label-3);transition:color .2s}
+.sg-namen .an::before{width:22px;height:1.5px;background:var(--sg-a)}
+.sg-namen .an button{color:var(--label);font-weight:650;padding-left:31px}
+.sg-namen .an b{color:var(--sg-a);font-weight:650}
+.sg-text{flex:none;min-height:232px;padding-top:14px}
 .sg-text small{display:block;font-size:13.5px;color:var(--label-2)}
 .sg-text h3{margin:2px 0 6px;font:650 24px/1.15 var(--f-display);letter-spacing:-.028em;color:var(--label)}
 .sg-text p{font-size:15px;line-height:1.45;color:var(--label-2);text-wrap:pretty}
@@ -3028,27 +3045,43 @@ html.ide-fokus :is(.tabbar,#navbar,.acc,.sidebar,#statusSchleier){visibility:hid
 .sg-text dt{font-size:12.5px;color:var(--label-3)}
 .sg-text dd{margin:1px 0 0;font-size:14.5px;font-weight:550;color:var(--label)}
 .sg-text .btn{display:none}
-.sg-band{flex:none;padding-top:10px;border-top:1px solid var(--sep)}
+/* Der Rahmen wächst: Daten behalten ihre Breite, jeder Header setzt sich davor */
+.sg-band{flex:none}
 .sg-bt{display:block;font-size:13px;color:var(--label-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sg-bl{position:relative;display:flex;gap:4px;height:30px;margin-top:7px;overflow:hidden}
-.sg-b{display:grid;place-items:center;flex:0 0 0;min-width:0;overflow:hidden;border-radius:7px;background:var(--pr-blue-tint,var(--fill));color:var(--sg-a);font:550 12.5px/1 var(--f-mono);white-space:nowrap;opacity:0;margin-right:-4px;transition:flex .45s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .45s}
-.sg-b.an{flex:0 0 46px;opacity:1;margin-right:0}
-.sg-b[data-b="data"]{background:var(--pr-yellow-tint,var(--fill));color:var(--pr-yellow-ink,var(--label))}
-.sg-b[data-b="data"].an{flex:1 1 0}
-.sg-bits{position:absolute;inset:0;display:flex;align-items:center;font:500 13px/1 var(--f-mono);color:var(--sg-a);white-space:nowrap;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.3,.7,.2,1),opacity .2s}
+.sg-bl{position:relative;display:flex;height:36px;margin-top:8px}
+.sg-b{display:grid;place-items:center;flex:0 0 0;min-width:0;overflow:hidden;box-sizing:border-box;font:550 12.5px/1 var(--f-mono);white-space:nowrap;opacity:0;color:var(--sg-a);background:var(--surface);border:0 solid var(--sg-l);border-width:1.25px 0;transition:flex-basis .5s cubic-bezier(.2,.8,.2,1),opacity .25s,background-color .3s,color .3s,margin .5s}
+.sg-b.an{flex-basis:15%;opacity:1;margin-right:3px;border-width:1.25px;border-radius:6px}
+.sg-b.neu{background:var(--sg-a);border-color:var(--sg-a);color:#fff}
+.sg-b[data-b="data"]{background:var(--sg-g);border-color:var(--sg-g);color:#2b2100}
+.sg-b[data-b="data"].an{flex-basis:calc(40% - 12px)}
+.sg-bits{position:absolute;inset:0;display:grid;grid-template-columns:repeat(24,1fr);gap:4px 3px;align-content:center;max-width:360px;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .8s cubic-bezier(.3,.7,.2,1),opacity .2s}
+.sg-bits i{height:9px;border-radius:2px;background:color-mix(in srgb,var(--sg-a) 20%,var(--surface))}
+.sg-bits i.e{background:var(--sg-a)}
 .sg-bl.bits .sg-bits{opacity:1;clip-path:inset(0)}
 :root[data-calm] .sg{height:auto}
 :root[data-calm] .sg-fest{position:static;height:640px}
 @media (prefers-reduced-motion:reduce){.sg{height:auto}.sg-fest{position:static;height:640px}}
-@media (max-height:700px){.sg-text dl{display:none}.sg-text{min-height:182px}.sg-text h3{font-size:21px}}
+@media (max-height:700px){.sg-text dl{display:none}.sg-text{min-height:178px}.sg-text h3{font-size:21px}}
 @media (min-width:760px){
-  .sg{margin-inline:0}
-  .sg-fest{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:28px;padding-inline:4px;max-height:620px}
-  .sg-kopf,.sg-band{grid-column:1/-1}
-  .sg-text{align-self:center;min-height:0;padding:0}
-  .sg-text .btn{display:inline-flex;margin-top:18px}
+  .sg-fest{display:grid;grid-template:"kopf kopf" auto "bild ." minmax(0,1fr) "bild text" auto "bild band" auto "bild ." minmax(0,1.1fr)/minmax(0,1.22fr) minmax(0,1fr);column-gap:36px}
+  .sg-kopf{grid-area:kopf}.sg-buehne{grid-area:bild}
+  .sg-text{grid-area:text;min-height:0;padding:0 0 30px}
+  .sg-band{grid-area:band;align-self:start;border-top:1px solid var(--sep);padding-top:20px}
+  .sg-text small{font-size:14.5px}
+  .sg-text h3{font-size:32px;margin:4px 0 10px}
+  .sg-text p{font-size:16.5px;line-height:1.5;min-height:4.5em}
+  .sg-text dl{gap:34px;margin-top:18px}
+  .sg-text dt{font-size:13.5px}.sg-text dd{font-size:16px}
+  .sg-text .btn{display:inline-flex;margin-top:22px}
+  .sg-bt{font-size:14.5px}
+  .sg-bl{height:48px;margin-top:12px}
+  .sg-b{font-size:14px}
+  .sg-bits i{height:12px}
+  .sg-namen button{font-size:16px;gap:11px}
 }
-@media (min-width:900px){.sg-fest{height:calc(100svh - var(--sg-o) - 24px)}}
+@media (min-width:760px) and (max-width:1120px){.sg-text h3{font-size:25px}.sg-text p{font-size:15.5px}.sg-text{padding-bottom:20px}.sg-namen button{font-size:14.5px}.sg-fest{column-gap:22px}}
+@media (hover:hover){.sg-e:hover{--li:var(--sg-a)}.sg-namen button:hover{color:var(--sg-a)}}
+@media (min-width:900px) and (min-height:560px){.sg-fest{height:min(calc(100svh - var(--sg-o) - 16px),860px);padding-inline:0}}
 
 /* =====================================================================================================
    DESIGN „NEU“ (Einstellungen → Design → Neu, Standard)
@@ -3277,6 +3310,7 @@ html:root[data-look="pro"] .face{background:var(--surface)!important;border:1px 
 /* Lernseiten: Text direkt auf der Seite, nur das Sprachbild bekommt eine Fläche */
 html:root[data-look="pro"] .lb{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:18px 0!important}
 html:root[data-look="pro"] .lb + .lb:not(.ez-pic){border-top:1px solid var(--sep)!important}
+html:root[data-look="pro"] .ez-tag{color:var(--pr-blue)!important}
 html:root[data-look="pro"] .lb.ez-pic{background:var(--pr-band)!important;border-radius:18px!important;padding:16px 18px!important}
 html:root[data-look="pro"] .deck::before,html:root[data-look="pro"] .deck::after{box-shadow:none!important;background:var(--surface)!important;border:1px solid var(--pr-line)!important}
 html:root[data-look="pro"] .opt .key{background:var(--pr-fill)!important}
@@ -3304,6 +3338,47 @@ html:root[data-look="pro"] .side-item[aria-current="page"]{background:var(--pr-f
 html:root[data-look="pro"] .side-item[aria-current="page"] .ic{color:var(--pr-blue)!important}
 
 /* ---------- 3D-Objekte: ruhig, ohne Schatten ---------- */
+
+/* ---------- Ein Rand für alles: Titel, Listen, Zeichnungen und Knöpfe beginnen auf derselben Linie ---------- */
+html:root[data-look="pro"]{--rand:20px}
+html:root[data-look="pro"] main{padding-inline:var(--rand)}
+html:root[data-look="pro"] .navbar{margin-inline:calc(var(--rand) * -1);padding-inline:12px}
+html:root[data-look="pro"] #view > :is(.page-hero:first-child,.title-block.farbkopf:first-child),html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero{margin-inline:calc(var(--rand) * -1)!important}
+html:root[data-look="pro"] #view > :is(.page-hero,.page-hero:first-child) > .ph-c,html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero > .ph-c{padding-inline:var(--rand)!important}
+html:root[data-look="pro"] #view > .title-block.farbkopf:first-child{padding-inline:var(--rand)!important}
+html:root[data-look="pro"] #view > .page-hero:not(:first-child){margin-inline:calc(var(--rand) * -1)}
+html:root[data-look="pro"] #layerBody > .page-hero > .ph-c{padding-inline:0!important}
+html:root[data-look="pro"] :is(.dh,.section-t,.w-kopfzeile){padding-inline:0!important}
+html:root[data-look="pro"] :is(.bk,.sg){margin-inline:calc(var(--rand) * -1)}
+html:root[data-look="pro"] .island{box-shadow:none!important}
+/* PC: breitere Bühne, Knöpfe so breit wie nötig, Zeichnung neben dem Titel */
+@media (min-width:900px) and (min-height:560px){
+  html:root[data-look="pro"]{--rand:48px}
+  html:root[data-look="pro"] main{padding-bottom:72px!important}
+  html:root[data-look="pro"] .navbar{padding-inline:16px}
+  html:root[data-look="pro"] .col{max-width:min(1040px,100%)}
+  /* Ab hier hat die Spalte eigene Ränder, Köpfe müssen nicht mehr ausbrechen */
+  html:root[data-look="pro"] #view > :is(.page-hero,.title-block.farbkopf):first-child,html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero,html:root[data-look="pro"] #view > .page-hero:not(:first-child),html:root[data-look="pro"] :is(.bk,.sg){margin-inline:0!important}
+  html:root[data-look="pro"] #view > :is(.page-hero,.page-hero:first-child) > .ph-c,html:root[data-look="pro"] #view > .read-bar:first-child + .page-hero > .ph-c,html:root[data-look="pro"] #view > .title-block.farbkopf:first-child{padding-inline:0!important}
+  html:root[data-look="pro"] .large{font-size:38px!important}
+  html:root[data-look="pro"] .page-hero .large{font-size:42px!important}
+  html:root[data-look="pro"] #view .page-hero .cta,html:root[data-look="pro"] .page-hero .btn-lg{width:fit-content!important;min-width:210px;padding-inline:26px}
+  html:root[data-look="pro"] .page-hero :is(.ph-bar,.exam-note,.ph-l){max-width:560px}
+  html:root[data-look="pro"] #view > .page-hero.mit-figur{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:40px;min-height:360px;padding-top:calc(var(--nbh,52px) + 12px)}
+  html:root[data-look="pro"] .page-hero.mit-figur > .ph-fig{grid-area:1/2;height:330px;padding-top:0}
+  html:root[data-look="pro"] #view > .page-hero.mit-figur > .ph-c{grid-area:1/1;padding-block:0!important}
+  html:root[data-look="pro"] .easy-sw{width:320px}
+  html:root[data-look="pro"] .mod-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  html:root[data-look="pro"] .mod-tile:last-child:nth-child(odd){grid-column:auto}
+  html:root[data-look="pro"] :is(.lb,.lesson > *,.layer-body > *){max-width:760px}
+  html:root[data-look="pro"] .title-block .kz{max-width:620px}
+  html:root[data-look="pro"] :is(.set-sec,.stage){max-width:760px}
+  html:root[data-look="pro"] :is(.w-tap,.cell,.bk-z,.mod-tile,.tile,.side-item){transition:background-color .15s}
+  html:root[data-look="pro"] :is(.mod-tile,.tile,.hub,.mode,.w-weiter,.w-reihe > .w):hover{background:var(--pr-fill)!important}
+  html:root[data-look="pro"] :is(.w-tap,.bk-z,button.cell,.w-kat):hover :is(b,.cell-title){color:var(--pr-blue)!important}
+  html:root[data-look="pro"] :is(.btn-fill):hover{background:var(--pr-blue-press)!important}
+  html:root[data-look="pro"] .btn-tint:hover{border-color:var(--pr-ink-3)!important}
+}
 
 </style>
 
@@ -4278,9 +4353,9 @@ const EBENE_BILD = {
   6:'<rect x="30" y="46" width="40" height="32" rx="6"/><path d="M38 46v-8a12 12 0 0 1 24 0v8M50 58v8"/>',
   5:'<path d="M18 38h54l-12-12M82 62H28l12 12"/>',
   4:'<rect x="14" y="38" width="18" height="24" rx="4"/><rect x="41" y="38" width="18" height="24" rx="4"/><rect x="68" y="38" width="18" height="24" rx="4"/><path d="M32 50h9M59 50h9"/>',
-  3:'<circle cx="22" cy="30" r="7"/><circle cx="78" cy="26" r="7"/><circle cx="50" cy="54" r="9"/><circle cx="26" cy="78" r="7"/><circle cx="80" cy="74" r="7"/><path d="m28 34 14 14M72 31 57 48M43 61 31 73M58 59l16 11"/>',
+  3:'<circle cx="20" cy="26" r="7"/><circle cx="76" cy="20" r="7"/><circle cx="46" cy="46" r="9"/><circle cx="18" cy="74" r="7"/><path d="m26 30 13 10M71 26 53 40M40 53 23 69"/>',
   2:'<rect x="12" y="38" width="76" height="24" rx="5"/><path d="M28 38v24M44 38v24M74 38v24"/>',
-  1:'<path d="M10 62h12V38h14v24h14V38h14v24h14V38h12"/>'
+  1:'<path d="M10 52h12V28h14v24h14V28h14v24h14V28h12"/>'
 };
 function streckeHTML() {
   const reihe = [7, 6, 5, 4, 3, 2, 1];
@@ -4288,23 +4363,24 @@ function streckeHTML() {
     <div class="sg-fest">
       <div class="sg-kopf"><h2 class="section-t">Die sieben Schichten</h2><button class="btn btn-plain" data-act="sgweg">Überspringen</button></div>
       <div class="sg-buehne">
+        <i class="sg-achse" aria-hidden="true"></i><i class="sg-achse" aria-hidden="true"></i>
         ${[1, 2, 3, 4, 5, 6, 7].map(n => `<i class="sg-e" data-act="sg" data-n="${n}" style="z-index:${n * 2}"><svg viewBox="0 0 100 100" aria-hidden="true">${EBENE_BILD[n]}</svg></i>`).join("")}
         <i class="sg-paket" aria-hidden="true"></i>
         <ol class="sg-namen">${reihe.map(n => `<li><button data-act="sg" data-n="${n}" aria-label="Schicht ${n}, ${L(n).de}"><b>${n}</b>${shortName(n)}</button></li>`).join("")}</ol>
       </div>
       <div class="sg-text" aria-live="polite"></div>
-      <div class="sg-band" aria-hidden="true"><span class="sg-bt"></span><span class="sg-bl">${[["eth", "ETH"], ["ip", "IP"], ["tcp", "TCP"], ["data", ""], ["fcs", "FCS"]].map(([k, t]) => `<span class="sg-b" data-b="${k}">${t}</span>`).join("")}<span class="sg-bits">${BITS.slice(0, 71)}</span></span></div>
+      <div class="sg-band" aria-hidden="true"><span class="sg-bt"></span><span class="sg-bl">${[["eth", "ETH"], ["ip", "IP"], ["tcp", "TCP"], ["data", ""], ["fcs", "FCS"]].map(([k, t]) => `<span class="sg-b" data-b="${k}">${t}</span>`).join("")}<span class="sg-bits">${[...BITS.replace(/ /g, "").slice(0, 48)].map(b => b === "1" ? '<i class="e"></i>' : "<i></i>").join("")}</span></span></div>
     </div>
   </section>`;
 }
 let sg = null;
 const SG_AN = .07, SG_AUS = .95;
 function strecke(el) {
-  const fest = el.firstElementChild, buehne = fest.querySelector(".sg-buehne"), text = fest.querySelector(".sg-text"), paket = fest.querySelector(".sg-paket"), bt = fest.querySelector(".sg-bt");
+  const fest = el.firstElementChild, buehne = fest.querySelector(".sg-buehne"), text = fest.querySelector(".sg-text"), paket = fest.querySelector(".sg-paket"), bt = fest.querySelector(".sg-bt"), achsen = [...fest.querySelectorAll(".sg-achse")];
   const ebenen = [...buehne.querySelectorAll(".sg-e")], namen = [...buehne.querySelectorAll("li")], bloecke = [...fest.querySelectorAll(".sg-b")], bl = fest.querySelector(".sg-bl");
   const x = {a:7, offen:0, wahl:7, n:0, mass:null};
   const messen = () => {
-    const w = buehne.clientWidth, h = buehne.clientHeight, s = Math.min(w * .405, h * .52, 210);
+    const w = buehne.clientWidth, h = buehne.clientHeight, breit = innerWidth >= 760, s = Math.min(breit ? (w - 168) / 1.4142 : w * .405, h * .52, 330);
     x.mass = {h, s, hoch:s * .7071, breit:s * 1.4142};
     buehne.style.setProperty("--s", s.toFixed(1) + "px");
   };
@@ -4315,14 +4391,15 @@ function strecke(el) {
       <button class="btn btn-tint" data-go="schicht${n}">Schicht ${n} öffnen${icon("right", 16)}</button>`;
     bt.textContent = k.title;
     bl.classList.toggle("bits", n === 1);
-    bloecke.forEach(b => { const d = b.dataset.b; b.classList.toggle("an", d === "data" ? n > 1 : k.blocks.includes(d)); if (d === "data") b.textContent = n === 7 ? "GET /index.html" : "7f 3a c9 1e 88"; });
+    bloecke.forEach(b => { const d = b.dataset.b; b.classList.toggle("an", d === "data" ? n > 1 : k.blocks.includes(d)); b.classList.toggle("neu", {4:"tcp", 3:"ip"}[n] === d || (n === 2 && (d === "eth" || d === "fcs"))); if (d === "data") b.textContent = n === 7 ? "GET /index" : "7f 3a c9 1e"; });
+    paket.className = "sg-paket r" + (n > 4 ? 0 : n === 4 ? 1 : n === 3 ? 2 : 3);
     if (richtung && !reduced()) text.animate([{opacity:0, transform:`translateY(${richtung * 14}px)`}, {opacity:1, transform:"none"}], {duration:260, easing:"cubic-bezier(.2,.8,.2,1)"});
   };
   // Jede Schicht hat eine Ruhestrecke, dazwischen gleitet das Paket weiter
   const schichtBei = p => { const u = klemm((p - SG_AN) / (SG_AUS - SG_AN)) * 7, i = Math.min(6, Math.floor(u)); return 7 - (i >= 6 ? 6 : i + weich((u - i - .62) / .38)); };
   const setze = () => {
-    const {h, s, hoch} = x.mass, a = x.a, platz = h - hoch - 12;
-    const g = [1, 2, 3, 4, 5, 6].map(j => 1 + 1.5 * klemm(1.5 - Math.abs(a - j - .5)));
+    const {h, s, hoch} = x.mass, a = x.a, platz = Math.min(h - hoch - 12, hoch * 3.9);
+    const g = [1, 2, 3, 4, 5, 6].map(j => 1 + 1.35 * klemm(1.5 - Math.abs(a - j - .5)));
     const summe = g.reduce((p, q) => p + q, 0), auf = .3 + .7 * x.offen, ys = {};
     let yy = -platz * auf / 2;
     for (let n = 7; n >= 1; n--) { ys[n] = yy; if (n > 1) yy += g[n - 2] / summe * platz * auf; }
@@ -4330,8 +4407,11 @@ function strecke(el) {
       const n = +e.dataset.n;
       e.style.transform = `translate3d(0,${ys[n].toFixed(2)}px,0) rotateX(60deg) rotateZ(45deg)`;
       e.style.setProperty("--an", (x.offen * klemm(1 - Math.abs(a - n) * 1.25)).toFixed(3));
+      // Ein Zeichen erscheint erst, wenn die Ebene darüber es weit genug freigibt
+      e.style.setProperty("--bild", (n === 7 ? 1 : klemm(((ys[n] - ys[n + 1]) / hoch - .46) / .16)).toFixed(2));
     });
-    namen.forEach((li, i) => { const n = 7 - i; li.style.transform = `translate3d(0,${ys[n].toFixed(2)}px,0)`; li.style.opacity = klemm(x.offen * 1.6 - .6).toFixed(2); li.classList.toggle("an", n === x.n); });
+    achsen.forEach(z => { z.style.transform = `translateY(${ys[7].toFixed(1)}px)`; z.style.height = (ys[1] - ys[7]).toFixed(1) + "px"; });
+    namen.forEach((li, i) => { const n = 7 - i; li.style.transform = `translate3d(0,${ys[n].toFixed(2)}px,0)`; li.style.opacity = klemm(x.offen * 2 - .5).toFixed(2); li.classList.toggle("an", n === x.n); });
     const u = Math.floor(a), o = Math.min(7, u + 1), py = ys[u] + (ys[o] - ys[u]) * (a - u);
     paket.style.transform = `translate3d(0,${(py + s * .2).toFixed(2)}px,0) rotateX(60deg) rotateZ(45deg)`;
     paket.style.zIndex = Math.round(a) * 2 + 1;
@@ -4342,8 +4422,8 @@ function strecke(el) {
     if (!ruhig && (r.bottom < -50 || r.top > innerHeight + 50) && x.n) return false;
     const oben = parseFloat(getComputedStyle(fest).top) || 0, p = klemm((oben - r.top) / Math.max(1, r.height - fest.offsetHeight));
     // Kommt die Strecke ins Bild, gehen die Ebenen schon ein Stück auf
-    const herein = klemm((innerHeight * .8 - r.top) / (innerHeight * .8 - oben));
-    const zielA = ruhig ? x.wahl : schichtBei(p), zielO = ruhig ? 1 : weich(Math.max(herein * .75, herein * .75 + p / SG_AN * .25));
+    const herein = klemm((innerHeight * .92 - r.top) / (innerHeight * .42));
+    const zielA = ruhig ? x.wahl : schichtBei(p), zielO = ruhig ? 1 : weich(herein);
     const f = ruhig ? 1 : 1 - Math.pow(.8, dt / 16.7);
     x.a += (zielA - x.a) * f; x.offen += (zielO - x.offen) * f;
     const fertig = Math.abs(zielA - x.a) < .002 && Math.abs(zielO - x.offen) < .002;
@@ -5849,9 +5929,16 @@ function startKacheln(el) {
   const bauen = () => {
     k.groesse();
     // Auf breiten Schirmen steht das Bild links neben dem Text, sonst darüber
-    const breit = innerWidth >= 760, w = fest.clientWidth, links = breit ? (k.w - w) / 2 : 0, bw = breit ? Math.min(w * .52, 420) : k.w, bh = breit ? Math.min(380, k.h - 40) : k.h - texte[0].parentElement.offsetHeight - 10, oben = breit ? (k.h - bh) / 2 : 0;
+    const breit = innerWidth >= 760, w = fest.clientWidth, links = breit ? (k.w - w) / 2 : 0, bw = breit ? Math.min(w * .5, 520) : k.w, bh = breit ? Math.min(480, k.h - 90) : k.h - texte[0].parentElement.offsetHeight - 10, oben = breit ? (k.h - bh) / 2 : 0;
+    fest.style.setProperty("--bk-b", bw + "px"); fest.style.setProperty("--bk-u", bh / 2 + "px");
     const daten = {woche:{...bkDaten.woche, rand:breit ? 0 : 20}, vorrat:{alle:new Set([...pzPool("AP1"), ...pzPool("AP2")]).size, gezogen:PZ_COUNT, rand:breit ? 0 : 20}};
-    k.bilder(namen.map(b => Kacheln.bild[b](bw, b === "woche" ? bh : bh - 8, daten[b]).map(p => [p[0] + links, p[1] + oben, p[2], p[3], p[4], p[5]])));
+    k.bilder(namen.map(b => {
+      const l = Kacheln.bild[b](bw, b === "woche" ? bh : bh - 8, daten[b]);
+      // Am PC steht die Woche in der Mitte statt am unteren Rand, die Wochentage rücken mit
+      const hoch = breit && b === "woche" ? Math.min(...l.map(p => p[1])) / 2 : 0;
+      if (hoch) fest.style.setProperty("--bk-u", bh / 2 - hoch + "px");
+      return l.map(p => [p[0] + links, p[1] + oben - hoch, p[2], p[3], p[4], p[5]]);
+    }));
   };
   // Jedes Bild ruht kurz, dazwischen fließen die Kacheln
   const stand = p => { const u = klemm(p) * (n - 1), i = Math.min(n - 2, Math.floor(u)); return i + klemm((u - i - .14) / .72); };
