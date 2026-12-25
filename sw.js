@@ -1,6 +1,6 @@
 /*! IT-Lernlabor · © 2026 Alexander S. · Alle Rechte vorbehalten. Nutzung nur nach LICENSE. */
 // Offline-Cache. Die Version ändert sich bei jedem Build, damit Handys die neue Fassung holen.
-const CACHE = "lernlabor-20261226-000000";
+const CACHE = "lernlabor-20261226-120000";
 // Python (Pyodide) und SQLite (sql.js) kommen einmalig vom CDN. Sie liegen in einem eigenen Cache,
 // der App-Updates übersteht, weil die Versionsnummer in ihrer Adresse steht.
 const RUNTIME = "lernlabor-laufzeiten-1";
@@ -8,7 +8,9 @@ const RUNTIME_HOSTS = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com"];
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./content/netz.js", "./content/sicherheit.js", "./content/admin.js", "./content/arbeitsplatz.js", "./content/wirtschaft.js", "./content/ergaenzung.js", "./content/vertiefung.js", "./content/pruefung.js", "./content/pruefung2.js", "./content/einfach.js",
   "./content/code-python.js", "./content/code-java.js", "./content/code-web.js", "./content/code-js.js", "./content/code-sql.js",
   "./code/term.js",
-  ...["osi", "netz", "sicher", "admin", "platz", "wiso", "karten", "quiz", "rechnen", "timer", "mix"].map(n => `./img/3d/${n}.webp`), "./code/java-syntax.js", "./code/java-rt.js", "./code/java-lib.js", "./code/java-core.js", "./code/java-de.js", "./code/java-worker.js", "./code/py-worker.js", "./code/sql-worker.js"];
+  ...["netz", "sicher", "admin", "platz", "wiso", "karten", "quiz", "rechnen", "timer", "mix"].map(n => `./img/3d/${n}.webp`),
+  // Bewegte Objekte: die kleinen gleich mit, die großen merkt sich der Cache beim ersten Öffnen der Themenseite
+  ...["netz", "sicher", "admin", "platz", "wiso", "timer"].map(n => `./img/3d/lauf/mini/${n}.webp`), "./code/bloecke.js", "./code/java-syntax.js", "./code/java-rt.js", "./code/java-lib.js", "./code/java-core.js", "./code/java-de.js", "./code/java-worker.js", "./code/py-worker.js", "./code/sql-worker.js"];
 
 self.addEventListener("install", e => {
   // cache: "reload" holt jede Datei frisch vom Server, nicht aus dem HTTP-Cache des Browsers

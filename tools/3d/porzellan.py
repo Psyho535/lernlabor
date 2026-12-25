@@ -25,17 +25,17 @@ def porz(name, col=WEISS, rough=0.4, coat=0.25):
 
 
 def szene():
+    """Gleiches Licht wie bei den bewegten Objekten (bewegung.py)"""
     h.MATS.clear()
     sc, cam = h.reset()
-    try:
-        sc.view_settings.view_transform = "Khronos PBR Neutral"
-        sc.view_settings.look = "None"
-    except Exception:
-        pass
-    sc.view_settings.exposure = float(os.environ.get("EXPO", "0.15"))
-    w = sc.world.node_tree.nodes["Background"]
-    w.inputs[0].default_value = (0.9, 0.92, 0.95, 1)
-    w.inputs[1].default_value = 0.6
+    sc.view_settings.view_transform = "Khronos PBR Neutral"
+    sc.view_settings.look = "None"
+    sc.view_settings.exposure = float(os.environ.get("EXPO", "0.0"))
+    bg = sc.world.node_tree.nodes["Background"]
+    bg.inputs[0].default_value = (0.86, 0.9, 1.0, 1)
+    bg.inputs[1].default_value = 0.42
+    for n, e in (("Key", 620), ("Rim", 420), ("Fill", 90)):
+        bpy.data.lights[n].energy = e
     return sc, cam
 
 
