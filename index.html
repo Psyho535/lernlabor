@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<script>/* Design (Neo oder Klassisch) schon vor dem ersten Zeichnen setzen */try{if((JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}").look||"neo")!=="klassisch")document.documentElement.setAttribute("data-look","neo")}catch(e){document.documentElement.setAttribute("data-look","neo")}</script>
-<script>/* Statusleiste beim Start in der Farbe des gewählten App-Designs */try{var tS=JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}").theme||"dark";if(tS!=="auto"){var tC=tS==="dark"?"#000000":"#f2f2f7";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",tC)})}}catch(e){}</script>
+<script>/* Design (Minimal oder Klassisch) schon vor dem ersten Zeichnen setzen */try{if((JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}").look||"minimal")!=="klassisch")document.documentElement.setAttribute("data-look","minimal")}catch(e){document.documentElement.setAttribute("data-look","minimal")}</script>
+<script>/* Statusleiste beim Start in der Farbe des gewählten App-Designs */try{var tO=JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}"),tS=tO.minimal1?(tO.theme||"light"):"light";if(tS!=="auto"){var tC=tS==="dark"?"#000000":"#f2f2f7";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",tC)})}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lernlabor">
@@ -21,7 +21,7 @@
 <title>IT-Lernlabor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Plus+Jakarta+Sans:wght@500..800&family=Space+Grotesk:wght@500..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Geist+Mono:wght@400..600&family=Plus+Jakarta+Sans:wght@400..800&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&display=swap">
 <style>
 body{margin:0}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
@@ -3027,158 +3027,196 @@ img.o3d{display:block;max-width:none;-webkit-user-drag:none;user-select:none;poi
   transform:perspective(560px) translateY(calc(var(--sy,0) * 30px)) rotateX(calc(var(--ty,0) * -22deg)) rotateY(calc(var(--tx,0) * 28deg)) scale(calc(1 - var(--sy,0) * .16));
   transition:transform .6s var(--ease-spring);animation:o3dIn 1s var(--ease-spring) .05s backwards,o3dFloat 5.5s ease-in-out 1s infinite}
 /* =====================================================================================================
-   NEO-DESIGN (Einstellungen → Design → Neo)
-   Nachtblau mit Labor-Raster und wandernden Lichtern, Glaskarten mit Lichtkante,
-   Gelb für alles, was man antippt (Knöpfe, Tab, Fortschritt), Blau für Licht und Tiefe,
-   Space Grotesk für Titel und Zahlen. Alles hängt an :root[data-look="neo"]: ohne das Attribut
-   bleibt das klassische Design unverändert.
+   DESIGN „MINIMAL“ (Einstellungen → Design → Minimal, Standard)
+   Weiß, flach und ruhig: keine Schatten, kein Glas, feine 1-px-Linien, eine Schrift (Plus Jakarta Sans).
+   Blau für Aktionen und Fortschritt, Gelb als Akzent (Play, Markierung, Serie). Wichtige Flächen
+   sind volle Farbblöcke: „Als Nächstes“ und die Themenköpfe blau, AP1 gelb, AP2 blau.
+   Alles hängt an :root[data-look="minimal"]; ohne das Attribut bleibt das klassische Design.
    ===================================================================================================== */
-html:root[data-look="neo"]{
-  --neo-y:#ffd60a;--neo-y2:#ffb300;--neo-b:#3b82f6;--neo-b2:#60a5fa;--neo-sky:#7dd3fc;--neo-dunkel:#14110a;
-  --neo-grad-y:linear-gradient(135deg,#ffe766 0%,#ffd60a 42%,#ffb300 100%);
-  --neo-grad-b:linear-gradient(135deg,#60a5fa 0%,#2563eb 100%);
-  --neo-r:26px;
-  --neo-karte:linear-gradient(180deg,#121b33 0%,#0c1325 100%);
-  --neo-kante:linear-gradient(155deg,rgba(255,255,255,.28),rgba(160,185,255,.08) 30%,rgba(160,185,255,.04) 62%,color-mix(in srgb,var(--c,#3b82f6) 62%,transparent) 100%);
-  --neo-grid:rgba(140,170,255,.06);
-  --neo-text-b:var(--neo-b2);
-  --f-display:"Space Grotesk",-apple-system,BlinkMacSystemFont,"SF Pro Display","Geist",system-ui,sans-serif;
-  --f-rund:"Space Grotesk",ui-rounded,-apple-system,"SF Pro Rounded",system-ui,sans-serif;
-  /* Nacht: Grundwerte */
-  --bg:#070b16;--side:#0a0f1e;--surface:#0f1628;--fill:rgba(120,150,235,.15);--fill-2:rgba(120,150,235,.085);--fill-3:rgba(120,150,235,.24);
-  --label:#f2f5ff;--label-2:rgba(210,222,255,.64);--label-3:rgba(210,222,255,.34);--sep:rgba(150,175,255,.13);
-  --accent:var(--neo-y);--accent-tint:rgba(255,214,10,.14);--on-accent:var(--neo-dunkel);
-  --w-bg:#0f1628;--w-2:rgba(210,222,255,.64);--glass-edge:rgba(150,175,255,.13);
-  --lg-bg:rgba(12,18,38,.86);--lg-sel:rgba(255,214,10,.16);
-  --lg-sh:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(150,175,255,.13),0 18px 38px -16px rgba(0,0,0,.9);
-  --material:rgba(9,14,30,.8);--material-strong:rgba(15,22,42,.95);--thumb:#2a3a66;
-  --o1:rgba(37,99,235,.5);--o2:rgba(255,196,0,.17);--orb:1;--orb-show:block;
+html:root[data-look="minimal"]{
+  --mn-blue:#1f5eff;--mn-blue-ink:#1747c9;--mn-blue-2:#ebf1ff;--mn-blue-3:#a9c1ff;
+  --mn-yellow:#ffd60a;--mn-yellow-ink:#7a5c00;--mn-ink:#0f172a;--mn-line:#e4e8f0;--mn-on-y:#141414;
+  --f-ui:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-display:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-rund:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bg:#ffffff;--side:#ffffff;--surface:#ffffff;--fill:#f1f4f9;--fill-2:#f6f8fb;--fill-3:#e3e8f1;
+  --label:#0f172a;--label-2:#5f6b80;--label-3:#a1abbd;--sep:#e9ecf3;
+  --accent:var(--mn-blue);--accent-tint:var(--mn-blue-2);--on-accent:#fff;
+  --w-bg:#ffffff;--w-2:#5f6b80;--glass-edge:var(--mn-line);
+  --lg-bg:#ffffff;--lg-sel:var(--mn-blue-2);--lg-sh:none;--lg-fx:none;
+  --material:#ffffff;--material-strong:#ffffff;--thumb:var(--mn-blue);
+  --card-shadow:none;--sh:none;--pop-shadow:0 10px 30px rgba(15,23,42,.10);
+  --green:#16a34a;--green-ink:#15803d;--red:#e5484d;--red-ink:#c4161c;
+  --orb-show:none;
+  color-scheme:light;
+}
+/* Dunkel: dieselbe Idee bei Nacht, flaches Tintenblau */
+html:root[data-look="minimal"][data-theme="dark"]{
+  --mn-blue:#4d82ff;--mn-blue-ink:#7aa2ff;--mn-blue-2:rgba(77,130,255,.15);--mn-blue-3:#2c4a8f;--mn-line:#1f2a44;--mn-ink:#eef3ff;
+  --bg:#0b1020;--side:#0b1020;--surface:#111a2e;--fill:#18223a;--fill-2:#141d33;--fill-3:#24314f;
+  --label:#eef3ff;--label-2:#94a2be;--label-3:#5d6b88;--sep:#1c2741;
+  --w-bg:#111a2e;--w-2:#94a2be;--lg-bg:#111a2e;--material:#111a2e;--material-strong:#111a2e;
+  --green:#22c55e;--green-ink:#4ade80;--red:#f05252;--red-ink:#ff7a7a;
   color-scheme:dark;
 }
-/* Tag: heller Grund, die Karten oben bleiben nachtblau wie die Inseln, Listen werden weiß */
-html:root[data-look="neo"][data-theme="light"]{
-  --bg:#edf1fa;--side:#f5f7fd;--surface:#ffffff;--fill:rgba(40,70,160,.09);--fill-2:rgba(40,70,160,.055);--fill-3:rgba(40,70,160,.16);
-  --label:#0b1020;--label-2:rgba(22,32,64,.62);--label-3:rgba(22,32,64,.34);--sep:rgba(20,40,100,.12);
-  --accent:#1d4ed8;--accent-tint:rgba(29,78,216,.1);--on-accent:#fff;--glass-edge:rgba(20,40,100,.1);
-  --lg-bg:rgba(255,255,255,.78);--lg-sel:rgba(255,214,10,.28);
-  --lg-sh:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(20,40,100,.08),0 16px 34px -18px rgba(20,40,100,.4);
-  --material:rgba(245,247,253,.82);--material-strong:rgba(255,255,255,.95);--thumb:#fff;
-  --o1:rgba(59,130,246,.28);--o2:rgba(255,200,0,.26);--neo-grid:rgba(30,60,140,.065);--neo-text-b:#1d4ed8;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:light){html:root[data-look="neo"]:not([data-theme="dark"]){
-  --bg:#edf1fa;--side:#f5f7fd;--surface:#ffffff;--fill:rgba(40,70,160,.09);--fill-2:rgba(40,70,160,.055);--fill-3:rgba(40,70,160,.16);
-  --label:#0b1020;--label-2:rgba(22,32,64,.62);--label-3:rgba(22,32,64,.34);--sep:rgba(20,40,100,.12);
-  --accent:#1d4ed8;--accent-tint:rgba(29,78,216,.1);--on-accent:#fff;--glass-edge:rgba(20,40,100,.1);
-  --lg-bg:rgba(255,255,255,.78);--lg-sel:rgba(255,214,10,.28);
-  --lg-sh:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(20,40,100,.08),0 16px 34px -18px rgba(20,40,100,.4);
-  --material:rgba(245,247,253,.82);--material-strong:rgba(255,255,255,.95);--thumb:#fff;
-  --o1:rgba(59,130,246,.28);--o2:rgba(255,200,0,.26);--neo-grid:rgba(30,60,140,.065);--neo-text-b:#1d4ed8;
-  color-scheme:light;
+@media (prefers-color-scheme:dark){html:root[data-look="minimal"]:not([data-theme]){
+  --mn-blue:#4d82ff;--mn-blue-ink:#7aa2ff;--mn-blue-2:rgba(77,130,255,.15);--mn-blue-3:#2c4a8f;--mn-line:#1f2a44;--mn-ink:#eef3ff;
+  --bg:#0b1020;--side:#0b1020;--surface:#111a2e;--fill:#18223a;--fill-2:#141d33;--fill-3:#24314f;
+  --label:#eef3ff;--label-2:#94a2be;--label-3:#5d6b88;--sep:#1c2741;
+  --w-bg:#111a2e;--w-2:#94a2be;--lg-bg:#111a2e;--material:#111a2e;--material-strong:#111a2e;
+  --green:#22c55e;--green-ink:#4ade80;--red:#f05252;--red-ink:#ff7a7a;
+  color-scheme:dark;
 }}
 
-/* ---------- Grund: Nachtblau, wandernde Lichter (blau und ein Hauch Gelb), feines Raster nach oben ---------- */
-html:root[data-look="neo"] body{background:var(--bg)}
-html:root[data-look="neo"] #aurora{background:var(--bg)!important}
-html:root[data-look="neo"] #aurora i{display:block!important}
-html:root[data-look="neo"] #aurora::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--neo-grid) 1px,transparent 1px),linear-gradient(90deg,var(--neo-grid) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;-webkit-mask-image:radial-gradient(140% 70% at 50% 0%,#000 20%,transparent 78%);mask-image:radial-gradient(140% 70% at 50% 0%,#000 20%,transparent 78%)}
-html:root[data-look="neo"][data-calm] #aurora i{animation:none!important}
+/* ---------- Grund: einfarbig, keine Lichter ---------- */
+html:root[data-look="minimal"] body{background:var(--bg);font-family:var(--f-ui)}
+html:root[data-look="minimal"] #aurora{background:var(--bg)!important}
+html:root[data-look="minimal"] #aurora i,html:root[data-look="minimal"] #aurora b{display:none!important}
 
-/* ---------- Schrift: Titel und Zahlen in Space Grotesk ---------- */
-html:root[data-look="neo"] :is(.large,.section-t,.card-t,.ph-c .large,.w-text b,.w-kopfzeile b,.t3-ih b,.done-card h2,.qtext,.face-q,.enc-main h2,.prog-label,.tile b,.hub b,.mode b){font-family:var(--f-display)!important}
-html:root[data-look="neo"] .large{font-weight:700!important;letter-spacing:-.035em!important}
-html:root[data-look="neo"] :is(.w-rz,.w-pruef b,.w-pille b,.w-proz,.kz b,.mini b,.stat b,.mode .big,.timer,.ring-label b,.badge){font-family:var(--f-rund)!important;letter-spacing:-.02em}
-html:root[data-look="neo"] :is(.kicker,.dh-d){color:var(--neo-y)!important;font-weight:650;letter-spacing:.06em;text-transform:uppercase;font-size:12.5px!important}
-html:root[data-look="neo"][data-theme="light"] .dh-d{color:#9a6b00!important}
-@media (prefers-color-scheme:light){html:root[data-look="neo"]:not([data-theme="dark"]) .dh-d{color:#9a6b00!important}}
+/* ---------- Schrift: eine Familie, kräftige Titel ---------- */
+html:root[data-look="minimal"] :is(button,input,textarea,select){font-family:inherit}
+html:root[data-look="minimal"] .large{font-family:var(--f-display)!important;font-weight:800!important;letter-spacing:-.025em!important}
+html:root[data-look="minimal"] :is(.section-t,.card-t,.w-text b,.w-kopfzeile b,.t3-ih b,.done-card h2,.qtext,.face-q,.enc-main h2,.tile b,.hub b,.mode b){font-family:var(--f-display)!important;font-weight:750!important;letter-spacing:-.015em}
+html:root[data-look="minimal"] :is(.w-rz,.w-pruef b,.w-pille b,.w-proz,.kz b,.mini b,.stat b,.mode .big,.timer,.ring-label b,.lk-zahl b){font-family:var(--f-rund)!important;font-weight:800!important;letter-spacing:-.02em}
+html:root[data-look="minimal"] :is(.kicker,.dh-d){color:var(--mn-blue)!important;font-weight:700!important;letter-spacing:.02em!important;text-transform:none!important;font-size:13.5px!important}
 
-/* ---------- Inseln (Karten der Übersicht und der Tabs): Glas mit Lichtkante und Themen-Schimmer ---------- */
-html:root[data-look="neo"] .w{border:1px solid transparent!important;border-radius:var(--neo-r)!important;color:#fff!important;
-  background:radial-gradient(130% 110% at 100% 0%,color-mix(in srgb,var(--c,#3b82f6) 24%,transparent),transparent 58%) padding-box,var(--neo-karte) padding-box,var(--neo-kante) border-box!important;
-  box-shadow:0 26px 50px -30px rgba(0,0,0,.95)!important}
-html:root[data-look="neo"] .w.w-pille{border-radius:999px!important}
-html:root[data-look="neo"] .w small,html:root[data-look="neo"] .w .w-text > span{color:var(--w-2)}
-html:root[data-look="neo"] .w-play,html:root[data-look="neo"] .w-btn{background:var(--neo-grad-y)!important;color:var(--neo-dunkel)!important;box-shadow:0 10px 26px -8px rgba(255,214,10,.6),inset 0 1px 0 rgba(255,255,255,.6)!important}
-html:root[data-look="neo"] .w-fort i{background:rgba(160,185,255,.14)!important;height:5px!important;border-radius:3px!important}
-html:root[data-look="neo"] .w-fort i b{background:linear-gradient(90deg,color-mix(in srgb,var(--c,#3b82f6) 60%,#fff),var(--c,#3b82f6))!important;box-shadow:0 0 12px color-mix(in srgb,var(--c,#3b82f6) 70%,transparent)}
-/* Ringe: Gelb (heute), Blau (Tage), Himmelblau (gelernt), mit Leuchten */
-html:root[data-look="neo"] .w-ringreihe .w-ring:nth-child(1){--rc:var(--neo-y)!important}
-html:root[data-look="neo"] .w-ringreihe .w-ring:nth-child(2){--rc:var(--neo-b)!important}
-html:root[data-look="neo"] .w-ringreihe .w-ring:nth-child(3){--rc:var(--neo-sky)!important}
-html:root[data-look="neo"] .w-ring .bg{stroke:rgba(160,185,255,.13)!important}
-html:root[data-look="neo"] .w-ring .on{filter:drop-shadow(0 0 5px var(--rc))}
-html:root[data-look="neo"] .w-ringe{--c:var(--neo-y)!important}
-html:root[data-look="neo"] .w .w-kopf{color:var(--neo-y)!important}
-/* Wochenbalken: Gelb geschafft, Blau heute */
-html:root[data-look="neo"] .w-saeule{background:rgba(160,185,255,.09)!important}
-html:root[data-look="neo"] .w-bar.voll i{background:var(--neo-grad-y)!important;box-shadow:0 0 14px rgba(255,214,10,.45)}
-html:root[data-look="neo"] .w-bar.teil i{background:color-mix(in srgb,var(--neo-y) 55%,#0c1325)!important}
-html:root[data-look="neo"] .w-bar.jetzt i{background:var(--neo-grad-b)!important;box-shadow:0 0 14px rgba(59,130,246,.5)}
-html:root[data-look="neo"] .w-woche{--c:var(--neo-b)!important}
-/* Prüfungen: AP1 gelb, AP2 blau */
-html:root[data-look="neo"] .w-reihe > .w-pruef:nth-child(1){--c:var(--neo-y)!important}
-html:root[data-look="neo"] .w-reihe > .w-pruef:nth-child(2){--c:var(--neo-b2)!important}
-html:root[data-look="neo"] .w-pruef b{font-size:40px!important}
-/* Weiterlernen: großes 3D-Objekt ragt aus der Karte */
-html:root[data-look="neo"] .w-weiter .w-cover:has(> .o3d){width:82px!important;height:62px!important}
-html:root[data-look="neo"] .w-weiter .w-cover > .o3d{width:98px;height:98px;margin:-18px -8px -18px -8px}
-html:root[data-look="neo"] .w-weiter .w-text b{font-size:21px}
-html:root[data-look="neo"] .w-pi:not(.o3d-pi){background:rgba(160,185,255,.12)!important}
-html:root[data-look="neo"] .w-tap + .w-tap{box-shadow:0 -1px 0 rgba(160,185,255,.1)!important}
+/* ---------- Keine Schatten, kein Glas ---------- */
+html:root[data-look="minimal"] :is(.w,.card,.group,.tile,.mod-tile,.hub,.mode,.ios-card,.t3-card,.ph-bg,.title-block,.btn,.ios-btn,.face,.seg-thumb,.nb-round,.back,.acc,.tabbar,.opt,.chip,.mini,.stat,.si,.cell-ic,.badge,.sheet-group,.w-play,.w-btn,.t3-num){box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background-image:none}
+html:root[data-look="minimal"] .tabbar::before,html:root[data-look="minimal"] .tabbar .tab-ind{display:none!important}
 
-/* ---------- Seitenköpfe: Nachtblau mit großem Themen-Licht und Raster ---------- */
-html:root[data-look="neo"] .title-block.farbkopf{--c:var(--neo-b)!important}
-html:root[data-look="neo"] :is(.title-block.farbkopf,.page-hero .ph-bg){
-  background:radial-gradient(90% 90% at 92% 0%,color-mix(in srgb,var(--c,#3b82f6) 40%,transparent),transparent 62%),radial-gradient(60% 60% at 0% 100%,rgba(37,99,235,.18),transparent 70%),linear-gradient(180deg,#101a35 0%,#0a1122 100%)!important;
-  box-shadow:inset 0 -1px 0 rgba(160,185,255,.14),0 30px 60px -36px rgba(0,0,0,.95)!important}
-html:root[data-look="neo"] .page-hero .ph-bg::after,html:root[data-look="neo"] .title-block.farbkopf::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background-image:linear-gradient(rgba(160,190,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(160,190,255,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(200deg,#000 0%,transparent 65%);mask-image:linear-gradient(200deg,#000 0%,transparent 65%)}
-html:root[data-look="neo"] .title-block.farbkopf{position:relative;overflow:hidden}
-html:root[data-look="neo"] .title-block.farbkopf > *{position:relative;z-index:1}
-html:root[data-look="neo"] .kz > span:first-child b{color:var(--neo-y)!important}
-html:root[data-look="neo"] .page-hero .large{font-size:clamp(34px,9vw,42px)!important;line-height:1.04!important}
-html:root[data-look="neo"] .page-hero .ph-k{color:var(--neo-y)!important;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;font-weight:650}
-html:root[data-look="neo"] .page-hero .ph-bar .track{background:rgba(160,185,255,.16)!important;height:6px}
-html:root[data-look="neo"] .page-hero .ph-bar i{background:var(--neo-grad-y)!important;box-shadow:0 0 12px rgba(255,214,10,.5)}
-/* 3D-Objekt im Kopf: rechts oben, größer */
-html:root[data-look="neo"] .ph-ic:has(> .o3d-hero){width:156px;height:156px;margin:-26px -10px -18px auto}
-html:root[data-look="neo"] .o3d-hero{width:156px;height:156px}
+/* ---------- Karten: weiß mit feiner Linie ---------- */
+html:root[data-look="minimal"] :is(.w,.card,.group,.tile,.mod-tile,.hub,.mode,.ios-card,.t3-card){background:var(--surface)!important;border:1px solid var(--mn-line)!important;border-radius:18px!important}
+html:root[data-look="minimal"] .w{--hell:var(--mn-blue)!important;color:var(--label)!important}
+html:root[data-look="minimal"] .w small,html:root[data-look="minimal"] .w .w-text > span,html:root[data-look="minimal"] .w-fort{color:var(--label-2)!important}
+html:root[data-look="minimal"] :is(.w-rz,.lk-zahl b,.w-bar.jetzt small){color:var(--label)!important}
+html:root[data-look="minimal"] .w.w-pille{border-radius:999px!important}
+html:root[data-look="minimal"] button.w:active,html:root[data-look="minimal"] :is(.tile,.mod-tile,.hub,.mode):active{transform:scale(.98)}
+html:root[data-look="minimal"] .inseln{gap:12px}
+html:root[data-look="minimal"] .w-fort i{background:var(--fill-3)!important;height:6px!important;border-radius:3px!important}
+html:root[data-look="minimal"] .w-fort i b{background:var(--mn-blue)!important}
+html:root[data-look="minimal"] .w-proz,html:root[data-look="minimal"] .w-proz small{color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .w-ki{color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .w-tap + .w-tap{box-shadow:0 -1px 0 var(--sep)!important}
+html:root[data-look="minimal"] .w-chev{color:var(--label-3)!important}
+html:root[data-look="minimal"] .w-pi:not(.o3d-pi){background:var(--mn-blue-2)!important;color:var(--mn-blue)!important}
 
-/* ---------- Knöpfe: Gelb zum Handeln, Blau als Zweitknopf ---------- */
-html:root[data-look="neo"] :is(.btn-fill,.hw-ok,.page-hero .btn-fill,.ios-btn.fill){background:var(--neo-grad-y)!important;color:var(--neo-dunkel)!important;box-shadow:0 14px 30px -14px rgba(255,214,10,.75),inset 0 1px 0 rgba(255,255,255,.55)!important}
-html:root[data-look="neo"] :is(.btn-fill,.hw-ok,.ios-btn.fill) .ic{color:var(--neo-dunkel)}
-html:root[data-look="neo"] :is(.btn-tint,.page-hero .btn-tint){background:rgba(59,130,246,.16)!important;color:var(--neo-text-b)!important;box-shadow:inset 0 0 0 1px rgba(96,165,250,.28)!important}
-html:root[data-look="neo"] .btn-plain{color:var(--neo-text-b)!important}
-html:root[data-look="neo"] .btn-gray{background:var(--fill)!important;color:var(--label)!important}
+/* Play und „Los“: gelb mit dunklem Zeichen */
+html:root[data-look="minimal"] :is(.w-play,.w-btn){background:var(--mn-yellow)!important;color:var(--mn-on-y)!important}
 
-/* ---------- Listen, Karten, Kacheln: dunkles Glas mit feiner Kante ---------- */
-html:root[data-look="neo"] :is(.group,.card,.tile,.mod-tile,.hub,.mode,.ios-card,.t3-card){background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 45%),var(--surface)!important;border-color:transparent!important;box-shadow:inset 0 0 0 1px var(--glass-edge),0 18px 40px -28px rgba(0,0,0,.85)!important}
-html:root[data-look="neo"] :is(.group,.card,.ios-card,.t3-card){border-radius:22px!important}
-html:root[data-look="neo"] :is(.tile,.mod-tile,.hub,.mode){border-radius:22px!important}
-html:root[data-look="neo"] .cell + .cell::before,html:root[data-look="neo"] .opt + .opt::before{border-top-color:var(--sep)!important}
-html:root[data-look="neo"] :is(.bar i,.qprog i,.mc-bar i,.gbar i,.shelf-bar i,.mbar .track i){background:var(--neo-grad-y)!important}
-html:root[data-look="neo"] .seg{background:var(--fill)!important}
-html:root[data-look="neo"] .seg-thumb{background:var(--thumb)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 10px rgba(0,0,0,.25)!important}
-html:root[data-look="neo"] .face{box-shadow:inset 0 0 0 1px var(--glass-edge),0 30px 60px -30px rgba(0,0,0,.9)!important;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0) 50%),var(--surface)!important}
+/* „Als Nächstes“ und „Tagesmix“: voller blauer Block */
+html:root[data-look="minimal"] .w.w-weiter{background:var(--mn-blue)!important;border-color:var(--mn-blue)!important;color:#fff!important}
+html:root[data-look="minimal"] .w.w-weiter :is(.w-text b,.w-text > span,.w-fort,.w-fort span,small){color:#fff!important}
+html:root[data-look="minimal"] .w.w-weiter .w-text > span,html:root[data-look="minimal"] .w.w-weiter .w-fort{opacity:.82}
+html:root[data-look="minimal"] .w.w-weiter .w-eye{color:var(--mn-yellow)!important;opacity:1}
+html:root[data-look="minimal"] .w.w-weiter .w-fort i{background:rgba(255,255,255,.26)!important}
+html:root[data-look="minimal"] .w.w-weiter .w-fort i b{background:var(--mn-yellow)!important}
+html:root[data-look="minimal"] .w-weiter .w-cover:has(> .o3d){width:78px!important;height:60px!important}
+html:root[data-look="minimal"] .w-weiter .w-cover > .o3d{width:90px;height:90px;margin:-15px -6px -15px -6px}
 
-/* ---------- Tab-Leiste: dunkles Glas, gewählter Tab als gelbe Kapsel ---------- */
-html:root[data-look="neo"] .tabbar::before{background:var(--lg-bg)!important;-webkit-backdrop-filter:blur(22px) saturate(170%)!important;backdrop-filter:blur(22px) saturate(170%)!important;box-shadow:var(--lg-sh)!important}
-html:root[data-look="neo"] .tabbar .tab{color:var(--label-2)!important}
-html:root[data-look="neo"] .tabbar .tab-ind::before{background:var(--neo-grad-y)!important;box-shadow:0 8px 22px -8px rgba(255,214,10,.75),inset 0 1px 0 rgba(255,255,255,.6)!important}
-html:root[data-look="neo"] .tabbar .tab[aria-current="page"],html:root[data-look="neo"] .tabbar .tab[aria-current="page"] .ic{color:var(--neo-dunkel)!important}
-html:root[data-look="neo"] .tabbar .tab[aria-current="page"] span{font-weight:700!important}
-html:root[data-look="neo"] .tabbar.dragging .tab[aria-current="page"]:not(.hov),html:root[data-look="neo"] .tabbar.dragging .tab[aria-current="page"]:not(.hov) .ic{color:var(--label)!important}
-html:root[data-look="neo"] .lz-rand{background:conic-gradient(from 200deg,rgba(255,214,10,.95),rgba(96,165,250,.95),rgba(255,214,10,.95))!important}
+/* Ringe: Blau, Gelb, Hellblau; Serie in Blau */
+html:root[data-look="minimal"] .w-ringreihe .w-ring:nth-child(1){--rc:var(--mn-blue)!important}
+html:root[data-look="minimal"] .w-ringreihe .w-ring:nth-child(2){--rc:var(--mn-yellow)!important}
+html:root[data-look="minimal"] .w-ringreihe .w-ring:nth-child(3){--rc:var(--mn-blue-3)!important}
+html:root[data-look="minimal"] .w-ring .bg{stroke:var(--fill-3)!important}
+html:root[data-look="minimal"] .w-ring .on{filter:none}
+html:root[data-look="minimal"] .w .w-kopf{color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .w-ring small{color:var(--label-2)!important}
 
-/* ---------- Lichtkante: ein gelb-blauer Schein läuft langsam um die wichtigste Karte ---------- */
-@property --neo-ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes neoAng{to{--neo-ang:360deg}}
-html:root[data-look="neo"] .w.w-weiter::before{content:"";position:absolute;inset:-1px;z-index:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:conic-gradient(from var(--neo-ang),transparent 0deg,rgba(255,214,10,.95) 45deg,transparent 115deg,transparent 180deg,rgba(96,165,250,.9) 225deg,transparent 295deg);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-  animation:neoAng 6s linear infinite}
-html:root[data-look="neo"][data-calm] .w.w-weiter::before{animation:none}
-/* ---------- 3D-Turm im Neo-Look ---------- */
-html:root[data-look="neo"] .t3-stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--neo-grid) 1px,transparent 1px),linear-gradient(90deg,var(--neo-grid) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(60% 60% at 50% 55%,#000,transparent);mask-image:radial-gradient(60% 60% at 50% 55%,#000,transparent);pointer-events:none}
+/* Wochenbalken: Blau geschafft, Gelb heute */
+html:root[data-look="minimal"] .w-saeule{background:var(--fill)!important}
+html:root[data-look="minimal"] .w-bar.voll i{background:var(--mn-blue)!important}
+html:root[data-look="minimal"] .w-bar.teil i{background:var(--mn-blue-3)!important}
+html:root[data-look="minimal"] .w-bar.jetzt i{background:var(--mn-yellow)!important}
+html:root[data-look="minimal"] .w-bar small{color:var(--label-2)!important}
+
+/* Prüfungen: AP1 als gelber, AP2 als blauer Block */
+html:root[data-look="minimal"] .w-reihe > .w-pruef:nth-child(1){background:var(--mn-yellow)!important;border-color:var(--mn-yellow)!important}
+html:root[data-look="minimal"] .w-reihe > .w-pruef:nth-child(1) :is(b,small){color:var(--mn-on-y)!important}
+html:root[data-look="minimal"] .w-reihe > .w-pruef:nth-child(2){background:var(--mn-blue)!important;border-color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .w-reihe > .w-pruef:nth-child(2) :is(b,small){color:#fff!important}
+html:root[data-look="minimal"] .w-pruef b{font-size:38px!important}
+
+/* Lernkurve */
+html:root[data-look="minimal"] .lk-basis{stroke:var(--fill-3)!important}
+html:root[data-look="minimal"] :is(.lk-spark,.lk-plot) .ln{stroke:var(--mn-blue)!important}
+
+/* ---------- Seitenköpfe ---------- */
+/* Übersichten (Themen, Trainieren, Code): kein Kasten, nur Titel und Zahlen */
+html:root[data-look="minimal"] .title-block.farbkopf{background:transparent!important;color:var(--label)!important;border-bottom:1px solid var(--mn-line);border-radius:0!important}
+html:root[data-look="minimal"] .title-block.farbkopf .large{color:var(--label)!important}
+html:root[data-look="minimal"] .title-block.farbkopf :is(.lede,small){color:var(--label-2)!important}
+html:root[data-look="minimal"] .kz b{color:var(--label)!important}
+html:root[data-look="minimal"] .kz > span:first-child b{color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .kz small{color:var(--label-2)!important;text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;font-weight:600!important}
+/* Themen, Schichten, Quiz usw.: voller blauer Kopf, gelber Knopf */
+html:root[data-look="minimal"] .page-hero .ph-bg{background:var(--mn-blue)!important}
+html:root[data-look="minimal"] .col > .page-hero:first-child .ph-bg,html:root[data-look="minimal"] .col > .read-bar:first-child + .page-hero .ph-bg{border-radius:0 0 26px 26px!important}
+html:root[data-look="minimal"] .page-hero :is(.large,.ph-en){color:#fff!important}
+html:root[data-look="minimal"] .page-hero .ph-k{color:var(--mn-yellow)!important;font-weight:700}
+html:root[data-look="minimal"] .page-hero :is(.ph-l,.exam-note){color:rgba(255,255,255,.84)!important}
+html:root[data-look="minimal"] .page-hero .ph-bar .track{background:rgba(255,255,255,.26)!important;height:6px}
+html:root[data-look="minimal"] .page-hero .ph-bar i{background:var(--mn-yellow)!important}
+html:root[data-look="minimal"] .page-hero .ph-bar span{color:#fff!important}
+html:root[data-look="minimal"] .page-hero .btn.btn-fill{background:var(--mn-yellow)!important;color:var(--mn-on-y)!important}
+html:root[data-look="minimal"] .page-hero .btn.btn-fill .ic{color:var(--mn-on-y)}
+html:root[data-look="minimal"] .page-hero :is(.btn-tint,.btn.done){background:rgba(255,255,255,.16)!important;color:#fff!important}
+html:root[data-look="minimal"] .page-hero .ph-ic{color:var(--mn-yellow)!important}
+html:root[data-look="minimal"] .ph-ic:has(> .o3d-hero){width:140px;height:140px;margin:-22px -8px -14px auto}
+html:root[data-look="minimal"] .o3d-hero{width:140px;height:140px}
+
+/* ---------- Knöpfe: Blau gefüllt, Hellblau als Zweitknopf ---------- */
+html:root[data-look="minimal"] :is(.btn,.ios-btn){border-radius:14px!important}
+html:root[data-look="minimal"] :is(.btn-fill,.hw-ok,.ios-btn.fill){background:var(--mn-blue)!important;color:#fff!important}
+html:root[data-look="minimal"] :is(.btn-tint){background:var(--mn-blue-2)!important;color:var(--mn-blue-ink)!important}
+html:root[data-look="minimal"] .btn-plain{color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .btn-gray{background:var(--fill)!important;color:var(--label)!important}
+
+/* ---------- Listen und Symbole ---------- */
+html:root[data-look="minimal"] .cell + .cell::before,html:root[data-look="minimal"] .opt + .opt::before{border-top-color:var(--sep)!important}
+html:root[data-look="minimal"] :is(.si:not(.o3d-si):not(.num-b),.cell-ic){background:var(--mn-blue-2)!important;color:var(--mn-blue)!important}
+html:root[data-look="minimal"] :is(.tile-ic,.fact-ic){background:var(--mn-blue-2)!important;color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .card-t .ic{color:var(--mn-blue)!important}
+html:root[data-look="minimal"] :is(.bar i,.qprog i,.mc-bar i,.gbar i,.shelf-bar i){background:var(--mn-blue)!important}
+html:root[data-look="minimal"] :is(.bar,.qprog){background:var(--fill-3)!important}
+html:root[data-look="minimal"] .switch[aria-checked="true"]{background:var(--mn-blue)!important}
+html:root[data-look="minimal"] .seg{background:var(--fill)!important;border-radius:12px!important}
+html:root[data-look="minimal"] .seg-thumb{background:var(--mn-blue)!important;border-radius:10px!important}
+html:root[data-look="minimal"] .seg button[aria-pressed="true"]{color:#fff!important}
+html:root[data-look="minimal"] .chip.accent{background:var(--mn-blue-2)!important;color:var(--mn-blue-ink)!important}
+html:root[data-look="minimal"] .face{background:var(--surface)!important;border:1px solid var(--mn-line);box-shadow:none!important}
+html:root[data-look="minimal"] .deck::before,html:root[data-look="minimal"] .deck::after{box-shadow:none!important;background:var(--surface)!important;border:1px solid var(--mn-line)!important}
+html:root[data-look="minimal"] .opt .key{background:var(--fill)!important}
+
+html:root[data-look="minimal"] .mode .big{color:var(--mn-blue)!important}
+/* Sprachen und Abzeichen: Blau statt vieler Farben */
+html:root[data-look="minimal"] :is(.w-badge,.w-kat .w-cover:has(.w-badge-t),.w-chip){background:var(--mn-blue-2)!important;color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .page-hero .lang-hero{background:#fff!important;color:var(--mn-blue)!important}
+/* ---------- Tab-Leiste: volle Breite, weiß, Linie oben, gewählter Tab blau mit gelber Marke ---------- */
+html:root[data-look="minimal"] .tabbar{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;margin:0!important;scale:none!important;border-radius:0!important;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))!important;background:var(--surface)!important;border:0!important;border-top:1px solid var(--mn-line)!important}
+html:root[data-look="minimal"] .tabbar .tab{color:var(--label-3)!important;height:54px!important}
+html:root[data-look="minimal"] .tabbar .tab .ic{color:inherit!important}
+html:root[data-look="minimal"] .tabbar .tab[aria-current="page"]{color:var(--mn-blue)!important}
+html:root[data-look="minimal"] .tabbar .tab[aria-current="page"] span{font-weight:750!important}
+html:root[data-look="minimal"] .tabbar .tab[aria-current="page"]::after{content:"";position:absolute;top:-5px;left:32%;right:32%;height:3px;border-radius:0 0 3px 3px;background:var(--mn-yellow)}
+html:root[data-look="minimal"] .lz-rand{display:none!important}
+html:root[data-look="minimal"] main{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}
+html:root[data-look="minimal"] .acc{bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;background:var(--surface)!important;border:1px solid var(--mn-line)!important}
+
+/* ---------- Kopfleiste und runde Knöpfe: flach ---------- */
+html:root[data-look="minimal"] :is(.back,.nb-round){background:var(--surface)!important;border:1px solid var(--mn-line)!important;color:var(--label)!important}
+html:root[data-look="minimal"] .navbar::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important;background:var(--bg)!important;bottom:0!important;border-bottom:1px solid var(--mn-line)}
+html:root[data-look="minimal"] .sidebar{background:var(--surface)!important;border-right:1px solid var(--mn-line)!important}
+html:root[data-look="minimal"] .side-item[aria-current="page"]{background:var(--mn-blue)!important;color:#fff!important}
+
+/* ---------- 3D-Objekte: ohne Schatten, ohne Schweben ---------- */
+html:root[data-look="minimal"] img.o3d{filter:none!important}
+html:root[data-look="minimal"] .ph-ic:has(> .o3d-hero)::after{display:none!important}
+html:root[data-look="minimal"] :is(.o3d-hero,.o3d-float){animation:o3dIn .8s var(--ease-spring) .05s backwards!important}
+
+/* ---------- 3D-Turm ---------- */
+html:root[data-look="minimal"] .t3-floor{background:radial-gradient(closest-side,rgba(15,23,42,.12),transparent)!important;filter:blur(6px)}
+html:root[data-look="minimal"] .t3-info{background:var(--fill-2)!important;border:1px solid var(--mn-line)}
+html:root[data-look="minimal"] .t3-kv div{border:1px solid var(--mn-line)}
 </style>
 
 <div id="statusSchleier" aria-hidden="true"></div>
@@ -3227,15 +3265,16 @@ const view = $("#view");
 
 /* ---------------- Einstellungen (pro Gerät) ---------------- */
 const SET_KEY = "itlernlabor.settings";
-const SET_DEFAULT = () => ({easy:false, look:"neo", theme:"dark", accent:"silber", colors:true, shimmer:true, size:2, glass:true, motion:true, confetti:true, signal:true, goal:10, round:10, content:"mix", auto:false, sound:false, javaLang:"de"});
+const SET_DEFAULT = () => ({easy:false, look:"minimal", theme:"light", accent:"silber", colors:true, shimmer:true, size:2, glass:true, motion:true, confetti:true, signal:true, goal:10, round:10, content:"mix", auto:false, sound:false, javaLang:"de"});
 let CFG = SET_DEFAULT();
 try { const raw = localStorage.getItem(SET_KEY); if (raw) CFG = Object.assign(SET_DEFAULT(), JSON.parse(raw)); } catch (e) {}
-/* Neues dunkles Design: einmal auf Dunkel stellen, danach gilt wieder die eigene Wahl. */
-if (!CFG.dark3) { CFG.theme = "dark"; CFG.dark3 = true; try { localStorage.setItem(SET_KEY, JSON.stringify(CFG)); } catch (e) {} }
+/* Design „Minimal“ ist weiß: einmal auf Hell und Minimal stellen, danach gilt wieder die eigene Wahl. */
+if (!CFG.minimal1) { CFG.theme = "light"; CFG.look = "minimal"; CFG.minimal1 = true; CFG.dark3 = true; try { localStorage.setItem(SET_KEY, JSON.stringify(CFG)); } catch (e) {} }
+if (CFG.look !== "klassisch") CFG.look = "minimal";
 const ACCENTS = {silber:["Neutral", "#8e8e93"], blau:["Blau", "#0a84ff"], indigo:["Indigo", "#6a67e8"], gruen:["Grün", "#2fa84f"], orange:["Orange", "#ee7409"], rosa:["Rosa", "#ec3f74"]};
 const SIZES = [.88, .94, 1, 1.08, 1.16];
 const SET_PAGES = {
-  "set-look":{title:"Design", key:"look", foot:"Neo ist das neue Design mit Glas, Leuchtfarben und Labor-Raster. Klassisch ist das bisherige, schlichte Design im Stil von iOS.", opts:[["neo", "Neo"], ["klassisch", "Klassisch"]]},
+  "set-look":{title:"Design", key:"look", foot:"Minimal ist weiß und flach, mit Blau und Gelb als Farben. Klassisch ist das bisherige Design im Stil von iOS.", opts:[["minimal", "Minimal"], ["klassisch", "Klassisch"]]},
   "set-theme":{title:"Erscheinungsbild", key:"theme", foot:"Automatisch folgt der Einstellung deines Geräts.", opts:[["auto", "Automatisch"], ["light", "Hell"], ["dark", "Dunkel"]]},
   "set-accent":{title:"Akzentfarbe", key:"accent", foot:"Färbt Knöpfe, Links und Fortschrittsbalken. Neutral ist im Dunkelmodus Weiß und im Hellmodus Schwarz.", opts:Object.entries(ACCENTS).map(([k, [name, c]]) => [k, name, c])},
   "set-goal":{title:"Tagesziel", key:"goal", foot:"So viele Aufgaben möchtest du pro Tag schaffen. Der Stand erscheint auf der Übersicht.", opts:[5, 10, 15, 20, 30].map(n => [n, `${n} Aufgaben`])},
@@ -3247,7 +3286,7 @@ const reduced = () => !CFG.motion || !!(window.matchMedia && matchMedia("(prefer
 function applySettings() {
   const root = document.documentElement, st = root.style;
   if (CFG.theme === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", CFG.theme);
-  if (CFG.look === "klassisch") root.removeAttribute("data-look"); else root.setAttribute("data-look", "neo");
+  if (CFG.look === "klassisch") root.removeAttribute("data-look"); else root.setAttribute("data-look", "minimal");
   document.querySelectorAll('meta[name="theme-color"]').forEach((m, i) => { m.content = CFG.theme === "dark" ? "#000000" : CFG.theme === "light" ? "#f2f2f7" : i ? "#000000" : "#f2f2f7"; });
   [["data-mono", !CFG.colors], ["data-noshimmer", !CFG.shimmer], ["data-noglass", !CFG.glass], ["data-calm", !CFG.motion], ["data-nosignal", !CFG.signal]].forEach(([a, on]) => root.toggleAttribute(a, on));
   st.setProperty("--zoom", SIZES[CFG.size] || 1);
@@ -6384,7 +6423,7 @@ function vSettings() {
   ${titleBlock("", "Einstellungen", "")}
   <div class="group"><div class="me"><span class="app-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><b>IT-Lernlabor</b><small>${overallProgress()} % gelernt, ${S.xp} XP, ${streak} ${streak === 1 ? "Tag" : "Tage"} in Folge</small></div></div></div>
   ${setSec("Darstellung",
-    setRow("spark", "#8b5cf6", "Design", "set-look", choiceLabel("set-look")) +
+    setRow("spark", "#1f5eff", "Design", "set-look", choiceLabel("set-look")) +
     setRow("moon", "#5856d6", "Erscheinungsbild", "set-theme", choiceLabel("set-theme")) +
     setRow("palette", "#ff9500", "Akzentfarbe", "set-accent", choiceLabel("set-accent")) +
     setRow("text", "#0a84ff", "Textgröße", "set-size", ["Sehr klein", "Klein", "Normal", "Groß", "Sehr groß"][CFG.size]) +
