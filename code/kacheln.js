@@ -126,7 +126,8 @@ Platz platz(vec4 p, vec3 q2, float tempo){
   // Ebenen: jede hat ihren eigenen Hub, Blöcke heben sich mit der Welle, was heute dran ist, schwebt
   vec2 e = ebenen[int(q2.z + .5)], ort = p.xy + vec2(0., e.x);
   float deckt = e.y;
-  ort.y -= p.z * .34 * welle(p.w, tempo);
+  // Nur die oberste Platte hat Platz nach oben. Darunter würden angehobene Blöcke bis auf dünne Striche verschwinden
+  ort.y -= p.z * (q2.z < .5 ? .34 : .05) * welle(p.w, tempo);
   if (p.w > 1.5 && p.w < 2.5) ort.y -= p.z * (.16 + .16 * sin(zeit * 2.6));
   if (p.w > 2.5 && p.w < 4.5) { float r = clamp((fall * 1.45 - (p.w - 3.)) / .45, 0., 1.), k = 1. - r; ort.y -= feld.y * .5 * k * k * k + p.z * .5 * sin(3.14159 * clamp((r - .72) / .28, 0., 1.)) ; deckt *= smoothstep(0., .25, r); }
   return Platz(ort, p.z, deckt, mat2(.7071, .3536, -.7071, .3536));
