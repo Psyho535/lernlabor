@@ -38,8 +38,8 @@ Stand: 20. November 2026. Diese Liste beschreibt, was für eine Veröffentlichun
 6. **Datenschutzangaben in App Store Connect**
    - Dort angeben, welche Daten die App erhebt. Ohne eingerichtete Konten (`DIENST` in `code/konto.js` ist leer) sind es keine. Mit Konten sind es E-Mail-Adresse und Lernstand, beides mit dem Konto verknüpft. Keine Analyse, kein Tracking.
    - Mit Konten verlangt Apple, dass man das Konto in der App löschen kann (Richtlinie 5.1.1). Das geht unter Einstellungen, Konto.
-   - Fremde Server: Google Fonts, jsDelivr (Python), cdnjs (SQL).
-   - Besser: Schriften und Laufzeiten direkt in die App packen. Dann entfallen diese Verbindungen, und die App läuft vollständig offline.
+   - Fremde Server: jsDelivr (Python), cdnjs (SQL). Die Schriften liegen in der App.
+   - Besser: die Laufzeiten direkt in die App packen. Dann entfallen diese Verbindungen, und die App läuft vollständig offline.
 7. **Screenshots, Beschreibung, Altersfreigabe, Support-Adresse**
 
 ## Risiken bei der Prüfung durch Apple

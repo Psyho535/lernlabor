@@ -5,8 +5,7 @@ const CACHE = "lernlabor-20261227-180000";
 // der App-Updates übersteht, weil die Versionsnummer in ihrer Adresse steht.
 const RUNTIME = "lernlabor-laufzeiten-1";
 const RUNTIME_HOSTS = ["cdn.jsdelivr.net", "cdnjs.cloudflare.com"];
-const FONT_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./content/netz.js", "./content/sicherheit.js", "./content/admin.js", "./content/arbeitsplatz.js", "./content/wirtschaft.js", "./content/ergaenzung.js", "./content/vertiefung.js", "./content/pruefung.js", "./content/pruefung2.js", "./content/einfach.js",
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./schrift/geist.woff2", "./schrift/geist-zeichen.woff2", "./schrift/geist-mono.woff2", "./schrift/geist-mono-zeichen.woff2", "./content/netz.js", "./content/sicherheit.js", "./content/admin.js", "./content/arbeitsplatz.js", "./content/wirtschaft.js", "./content/ergaenzung.js", "./content/vertiefung.js", "./content/pruefung.js", "./content/pruefung2.js", "./content/einfach.js",
   "./content/code-python.js", "./content/code-java.js", "./content/code-web.js", "./content/code-js.js", "./content/code-sql.js",
   "./code/term.js", "./code/kacheln.js", "./code/konto.js", "./code/java-syntax.js", "./code/java-rt.js", "./code/java-lib.js", "./code/java-core.js", "./code/java-de.js", "./code/java-worker.js", "./code/py-worker.js", "./code/sql-worker.js"];
 
@@ -33,7 +32,7 @@ self.addEventListener("fetch", e => {
   }
   const url = new URL(req.url);
   // Konto und Lernstand kommen von einem anderen Server und dürfen nie aus dem Cache kommen
-  if (url.origin !== location.origin && !RUNTIME_HOSTS.includes(url.hostname) && !FONT_HOSTS.includes(url.hostname)) return;
+  if (url.origin !== location.origin && !RUNTIME_HOSTS.includes(url.hostname)) return;
   const runtime = RUNTIME_HOSTS.includes(url.hostname) && /\/(pyodide\/v[\d.]+|ajax\/libs\/sql\.js\/[\d.]+)\//.test(url.pathname);
   // Alles andere (Icons, Schriften, Laufzeiten): erst Cache, sonst Netz und merken.
   e.respondWith(

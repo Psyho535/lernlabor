@@ -28,8 +28,8 @@ Lizenzen:
     Mozilla Public License 2.0.
   - sql.js (SQLite im Browser), zur Laufzeit von cdnjs.cloudflare.com geladen:
     MIT-Lizenz. SQLite selbst ist gemeinfrei (Public Domain).
-  - Schriften Geist und Geist Mono, über Google Fonts geladen:
-    SIL Open Font License 1.1.
+  - Schriften Geist und Geist Mono im Ordner schrift/:
+    SIL Open Font License 1.1, Text in schrift/OFL.txt.
   - Die Texte der Compilermeldungen in code/java-de.js und code/java-core.js
     entsprechen den Meldungen des Java-Compilers javac aus OpenJDK. OpenJDK
     steht unter der GNU General Public License, Version 2, mit Classpath
