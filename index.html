@@ -7246,7 +7246,7 @@ function mixHolen(art, thema) {
   delete geparkt[name];
   return true;
 }
-const rundeOffen = () => { const r = mix.phase === "run" && mix.art === "runde" ? mix : geparkt.runde; return !!r && r.tag === today() && r.i > 0; };
+const rundeOffen = () => { const r = mix.phase === "run" && mix.art === "runde" ? mix : geparkt.runde; return !!r && r.tag === today() && (r.i > 0 || r.list[0].fertig === true); };
 function startMix() {
   let list = buildMix(mix.layer, CFG.round, mix.mod);
   if (mix.onlyWrong) {
