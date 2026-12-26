@@ -27,6 +27,7 @@ const ZEICHEN = {
   themen:["...........", "bbb.bbb.bbb", "bbb.bbb.bbb", "bbb.bbb.bbb", "bbb.bbb.bbb", "...........", "bbb.bbb.bbb", "bbb.bbb.bbb", "bbb.bbb.bbb", "bbb.bbb.bbb", "..........."],
   code:["...........", "...........", ".bbbbb....g", ".bbbbb...gg", "....bb..gg.", "....bb.gg..", "....bb.....", "....bb.....", "...........", "...........", "..........."],
   ziel:["...........", ".bbbbbbbbb.", ".b.......b.", ".b.bbbbb.b.", ".b.b...b.b.", ".b.b.g.b.b.", ".b.b...b.b.", ".b.bbbbb.b.", ".b.......b.", ".bbbbbbbbb.", "..........."],
+  regler:["...........", "...bb......", "mmmbbmmmmmm", "...bb......", ".......gg..", "mmmmmmmggmm", ".......gg..", ".bb........", "mbbmmmmmmmm", ".bb........", "..........."],
   pruefung:["...........", ".......bb..", ".......bb..", ".......bb..", ".......bb..", ".......bb..", ".......bb..", ".bbbbbbbb..", ".bbbbbbbb..", "...........", "..........."]
 };
 /* Wann das Signal einen Block trifft: Pakete laufen von der Mitte zu den Geräten, eine Prüfzeile durchs Schloss, Lampen einzeln … */
@@ -40,6 +41,7 @@ const SIGNAL = {
   themen:(x, y, z) => z ? Math.floor(x / 4) * .16 + (y > 5 ? .48 : 0) : -1,
   code:(x, y, z) => z && z !== "g" ? (x < 5 && y < 4 ? x : y + 2) * .05 : -1,
   ziel:(x, y, z) => z ? .5 - Math.max(Math.abs(x - 5), Math.abs(y - 5)) * .1 : -1,
+  regler:(x, y, z) => z === "m" ? x * .05 + Math.floor(y / 3) * .16 : -1,
   pruefung:(x, y, z) => z ? (x < 7 ? x : 14 - y) * .04 : -1
 };
 /* Plätze einer Ebene, hinten zuerst, damit angehobene Blöcke vor ihren Nachbarn liegen. Gezählt wird ab der vorderen Ecke */

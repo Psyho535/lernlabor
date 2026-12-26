@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<script>/* Design (Neu oder Klassisch) schon vor dem ersten Zeichnen setzen */try{if(JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}").look!=="klassisch")document.documentElement.setAttribute("data-look","pro")}catch(e){document.documentElement.setAttribute("data-look","pro")}</script>
+<script>/* Design schon vor dem ersten Zeichnen setzen */document.documentElement.setAttribute("data-look","pro")</script>
 <script>/* Statusleiste beim Start in der Farbe des gewählten App-Designs */try{var tO=JSON.parse(localStorage.getItem("itlernlabor.settings")||"{}"),tS=tO.minimal1?(tO.theme||"light"):"light";if(tS!=="auto"){var tC=tS==="dark"?"#000000":"#f2f2f7";document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",tC)})}}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3021,6 +3021,99 @@ html:root[data-look="pro"] .btn-leer{justify-content:center;background:none!impo
   .bk-punkte{right:14px}
   html:root[data-look="pro"] :is(.btn-ink,.btn-gelb,.btn-leer){height:66px;padding:0 26px;font-size:19px}
 }
+/* Anmelden: dieselbe gelbe Bühne wie die Startseite, oben die Überschrift, dazwischen der Stapel, unten das Formular */
+.tor{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:100svh;padding:calc(14px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;overflow:clip;background:var(--pr-yellow,#ffc629);color:var(--pr-auf-gelb,#1b1605)}
+.tor-schilder{position:absolute;inset:0;pointer-events:none}
+.tor-oben,.tor-unten{position:relative;z-index:10}
+.tor-leiste{display:flex;align-items:center;height:44px}
+.tor-marke{display:flex;align-items:center;gap:10px;font-size:16px;letter-spacing:-.02em}
+.tor-marke b{font-weight:650}
+html:root[data-look="pro"] .tor-marke .app-mark{width:34px;height:34px;border-radius:9px;background:#15130a!important}
+html:root[data-look="pro"] .tor-marke .app-mark i{background:var(--pr-yellow,#ffc629)!important}
+.tor-weg{display:flex;align-items:center;gap:2px;height:44px;margin-left:-8px;padding:0 12px 0 0;border:0;background:none;color:inherit;font:550 16px/1 var(--f-ui);cursor:pointer}
+.tor-weg:not([hidden]) + .tor-marke{display:none}
+.tor h1{margin:10px 0 0 -.05em;font:700 64px/.92 var(--f-display);letter-spacing:-.055em;text-wrap:balance}
+.tor-text{margin-top:14px;max-width:24em;font-size:16.5px;line-height:1.4;font-weight:450;text-wrap:pretty}
+.tor-text:empty{display:none}
+.tor [hidden],.ein [hidden]{display:none!important}
+.tor-wahl,.tor-form,.ein form{display:grid;gap:10px}
+.feld{position:relative;display:block;height:62px;border-radius:14px;background:#fff;color:#15130a;cursor:text;transition:box-shadow .15s}
+.feld span{position:absolute;left:18px;top:11px;font-size:13px;line-height:1.2;font-weight:500;color:#5f5b4e;white-space:nowrap}
+.feld input{width:100%;height:100%;padding:22px 18px 0;border:0;border-radius:inherit;box-sizing:border-box;background:none;color:inherit;font:550 17.5px/1.2 var(--f-ui);letter-spacing:-.01em;outline:0;-webkit-appearance:none;appearance:none}
+.feld input[type=password]{letter-spacing:.08em}
+.feld input:-webkit-autofill{-webkit-text-fill-color:#15130a;-webkit-box-shadow:0 0 0 40px #fff inset;caret-color:#15130a}
+.feld:has(button) input{padding-right:110px}
+.feld button{position:absolute;right:6px;top:9px;height:44px;padding:0 12px;border:0;background:none;color:#5f5b4e;font:550 14.5px/1 var(--f-ui);cursor:pointer}
+@media (max-width:345px){.feld button{display:flex;align-items:flex-end;padding-bottom:7px}}
+.feld:focus-within{box-shadow:0 0 0 2.5px #15130a}
+.feld.falsch{box-shadow:0 0 0 2.5px #a3190f}
+.tor-fehler{margin:0;font-size:15px;line-height:1.35;font-weight:600;color:#86130b}
+.tor-fehler:empty{display:none}
+.tor-hinweis{margin:4px 0 0;min-height:2.9em;font-size:14.5px;line-height:1.5;text-wrap:pretty}
+.tor-hinweis:empty{display:none}
+.tor-hinweis button,.tor-recht button,.ein-recht :is(button,a){padding:4px 0;border:0;background:none;color:inherit;font:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;cursor:pointer}
+.tor-recht{display:flex;gap:22px;margin:4px 0 0;font-size:14.5px}
+.tor-recht button{font-weight:500;text-decoration:none}
+html:root[data-look="pro"] .btn-weiss{display:flex;align-items:center;justify-content:flex-start;height:62px;padding:0 20px;border:0!important;border-radius:14px!important;background:#fff!important;color:#15130a!important;font:600 18px/1.15 var(--f-ui);letter-spacing:-.015em}
+.tor .btn-ink:disabled{opacity:1}
+.tor.ab :is(.tor-oben,.tor-unten){opacity:0;translate:0 -14px;pointer-events:none;transition:opacity .28s,translate .4s cubic-bezier(.4,0,1,1)}
+.tor.ab .tor-unten{translate:0 14px}
+.tor.still .schild{display:none}
+.tor.still .tor-unten{margin-top:28px}
+html.tor-zu .tabbar{display:none!important}
+html.tor-zu.buehne[data-look="pro"] main{padding:0!important}
+@media (max-height:700px) and (max-aspect-ratio:6/5){
+  .feld{height:56px}.feld span{top:9px}.feld button{top:6px}
+  html:root[data-look="pro"] .tor :is(.btn-ink,.btn-weiss){height:56px}
+  .tor-hinweis{font-size:13.5px;line-height:1.45}
+  .tor[data-art="willkommen"] .tor-text{display:none}
+}
+@media (min-width:640px) and (min-aspect-ratio:6/5){
+  .tor{justify-content:center;gap:clamp(14px,3.6svh,34px);padding:12px 0 12px clamp(28px,3.9vw,56px)}
+  .tor :is(.tor-oben,.tor-unten){width:var(--tb,50%)}
+  .tor-wahl,.tor-form{max-width:clamp(400px,25vw,480px)}
+  .tor-text{font-size:clamp(15px,1.45vw,21px)}
+}
+@media (min-width:900px) and (min-height:560px){
+  html:root[data-look="pro"] .btn-weiss{height:66px;padding:0 26px;font-size:19px}
+  html.tor-zu .side-nav{visibility:hidden}
+  .tor{padding-top:var(--leiste,76px)}
+  .tor-leiste{height:auto}
+  .tor .tor-marke{display:none}
+  .tor h1{margin-top:12px}
+}
+/* Einstellungen: wenige Zeilen, die Auswahl steht gleich daneben */
+.ein{display:flex;flex-direction:column}
+.ez{display:grid;gap:12px;width:100%;padding:20px 0;border:0;border-bottom:1px solid var(--sep);background:none;color:var(--label);font-family:var(--f-ui);text-align:left}
+.ez-t b{display:block;font-size:17.5px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
+.ez-t small{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--label-2);overflow-wrap:anywhere}
+.ez-s,.ez-w{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.ez-w{min-height:64px;cursor:pointer}
+.ez-w .chev{color:var(--label-3);transition:translate .2s}
+.ez-rot b{color:#b3231a}
+html[data-theme="dark"] .ez-rot b{color:#ff7a6e}
+.wahl{position:relative;display:grid;grid-template-columns:repeat(var(--n),1fr);height:52px;border-radius:14px;background:var(--pr-fill,var(--fill))}
+.wahl::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% / var(--n));border-radius:14px;background:var(--pr-yellow,#ffc629);translate:calc(100% * var(--i)) 0;transition:translate .34s cubic-bezier(.3,1.25,.5,1)}
+.wahl button{position:relative;padding:0 4px;border:0;border-radius:14px;background:none;color:var(--label-2);font:550 16px/1 var(--f-ui);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:color .2s}
+.wahl button[aria-pressed="true"]{color:var(--pr-auf-gelb,#1b1605);font-weight:650}
+html[data-calm] .wahl::before{transition:none}
+.ein form{margin:0 0 6px;padding:18px;border-radius:18px;background:var(--pr-band,var(--fill-2))}
+.ein form p{margin:0;font-size:15px;line-height:1.45}
+.ein form .tor-fehler{color:#b3231a}
+html[data-theme="dark"] .ein form .tor-fehler{color:#ff7a6e}
+.ein form .feld{box-shadow:0 0 0 1px var(--pr-line-2,var(--sep))}
+html:root[data-look="pro"] .ein form .btn-ink{background:var(--label)!important;color:var(--bg)!important}
+.ein form .feld button{display:flex;align-items:flex-end;padding-bottom:7px}
+.ein form .feld:focus-within{box-shadow:0 0 0 2.5px var(--label)}
+.ein-recht{display:flex;flex-wrap:wrap;gap:4px 20px;margin:26px 0 0;font-size:14.5px;color:var(--label-2)}
+.ein-recht :is(button,a){font-weight:500;text-decoration:none;color:inherit}
+.ein-recht span{flex-basis:100%;padding:4px 0}
+@media (hover:hover){.ez-w:hover .chev{translate:4px 0}.ein-recht :is(button,a):hover{color:var(--label)}.tor .btn-weiss:hover{background:#fffaf0!important}}
+@media (min-width:760px){
+  .ein{max-width:760px}
+  .ez:has(.wahl){grid-template-columns:minmax(0,1fr) 400px;align-items:center}
+  .ein form{max-width:460px}
+}
 /* Ohne Animationen: alles untereinander, die Themen als Liste */
 .bk.still{height:auto}
 .bk.still .bk-fest{position:static;height:auto;display:flex;flex-direction:column;background:var(--bg)}
@@ -3461,7 +3554,7 @@ html.buehne[data-look="pro"] #navbar{display:none}
 html.buehne[data-look="pro"] main{padding:0 0 calc(62px + env(safe-area-inset-bottom,0px))!important}
 html.buehne[data-look="pro"] #view{max-width:none;padding:0;gap:0;background:var(--bg)}
 /* Seitenköpfe: gelbe Fläche von Rand zu Rand, große Schrift in Tinte */
-html:root[data-look="pro"] :is(.page-hero,.title-block){--rand:inherit}
+html:root[data-look="pro"] :is(.page-hero,.title-block){--rand:inherit!important}
 html:root[data-look="pro"] .page-hero .btn-ink{width:100%;margin-top:18px}
 html:root[data-look="pro"] main{overflow-x:clip}
 html:root[data-look="pro"] :is(#view,#layerBody) > :is(.page-hero,.title-block.farbkopf){position:relative;color:var(--pr-auf-gelb)!important}
@@ -3631,6 +3724,7 @@ html:root[data-look="pro"] .lk-kopf :is(.lk-dz,.lk-dz.auf,.lk-zr,.lk-wert small)
 <script src="content/code-sql.js"></script>
 <script src="code/term.js"></script>
 <script src="code/kacheln.js"></script>
+<script src="code/konto.js"></script>
 <script>
 /*! IT-Lernlabor · © 2026 Alexander S. · Alle Rechte vorbehalten. Nutzung nur nach LICENSE. */
 (() => {
@@ -3644,39 +3738,24 @@ const SET_KEY = "itlernlabor.settings";
 const SET_DEFAULT = () => ({easy:false, look:"pro", theme:"light", accent:"silber", colors:true, shimmer:true, size:2, glass:true, motion:true, confetti:true, signal:true, goal:10, round:10, content:"mix", auto:false, sound:false, javaLang:"de"});
 let CFG = SET_DEFAULT();
 try { const raw = localStorage.getItem(SET_KEY); if (raw) CFG = Object.assign(SET_DEFAULT(), JSON.parse(raw)); } catch (e) {}
-/* Das neue Design ist weiß: einmal auf Hell und „Neu“ stellen, danach gilt wieder die eigene Wahl. */
-if (!CFG.minimal1) { CFG.theme = "light"; CFG.look = "pro"; CFG.minimal1 = true; CFG.dark3 = true; try { localStorage.setItem(SET_KEY, JSON.stringify(CFG)); } catch (e) {} }
-if (CFG.look !== "klassisch") CFG.look = "pro";
-const ACCENTS = {silber:["Neutral", "#8e8e93"], blau:["Blau", "#0a84ff"], indigo:["Indigo", "#6a67e8"], gruen:["Grün", "#2fa84f"], orange:["Orange", "#ee7409"], rosa:["Rosa", "#ec3f74"]};
+if (!CFG.minimal1) CFG.theme = "light";
+/* Zur Wahl stehen nur noch Tagesziel, Hell/Dunkel, Schriftgröße, Töne, Animationen und die einfache Erklärung.
+   Was früher einstellbar war, geht einmal auf den Standard zurück, sonst käme niemand mehr davon weg. */
+if (!CFG.schlank1) {
+  const {theme, size, goal, sound, motion, easy} = CFG;
+  CFG = Object.assign(SET_DEFAULT(), {theme, size:Math.max(1, size), goal, sound, motion, easy, minimal1:true, dark3:true, schlank1:true});
+  try { localStorage.setItem(SET_KEY, JSON.stringify(CFG)); } catch (e) {}
+}
 const SIZES = [.88, .94, 1, 1.08, 1.16];
-const SET_PAGES = {
-  "set-look":{title:"Design", key:"look", foot:"Neu ist ruhig und weiß, mit feinen Linien, Blau für Aktionen und Gelb als Akzent. Klassisch ist das bisherige Design im Stil von iOS.", opts:[["pro", "Neu"], ["klassisch", "Klassisch"]]},
-  "set-theme":{title:"Erscheinungsbild", key:"theme", foot:"Automatisch folgt der Einstellung deines Geräts.", opts:[["auto", "Automatisch"], ["light", "Hell"], ["dark", "Dunkel"]]},
-  "set-accent":{title:"Akzentfarbe", key:"accent", foot:"Färbt Knöpfe, Links und Fortschrittsbalken. Neutral ist im Dunkelmodus Weiß und im Hellmodus Schwarz.", opts:Object.entries(ACCENTS).map(([k, [name, c]]) => [k, name, c])},
-  "set-goal":{title:"Tagesziel", key:"goal", foot:"So viele Aufgaben möchtest du pro Tag schaffen. Der Stand erscheint auf der Übersicht.", opts:[5, 10, 15, 20, 30].map(n => [n, `${n} Aufgaben`])},
-  "set-round":{title:"Aufgaben pro Runde", key:"round", foot:"Gilt für den Tagesmix und fürs Üben einer einzelnen Schicht.", opts:[5, 10, 15, 20].map(n => [n, `${n} Aufgaben`])},
-  "set-javalang":{title:"Java-Meldungen", key:"javaLang", foot:"Deutsch zeigt die Meldungen von javac so, wie sie auf einem deutsch eingestellten Rechner erscheinen. Englisch entspricht den meisten Anleitungen und Foren im Internet. Der Hinweis darunter bleibt immer deutsch.", opts:[["de", "Deutsch"], ["en", "Englisch"]]},
-  "set-content":{title:"Inhalt im Tagesmix", key:"content", foot:"Gemischt wechselt zwischen Lernkarten und Quizfragen.", opts:[["mix", "Gemischt"], ["card", "Nur Lernkarten"], ["q", "Nur Quizfragen"]]}
-};
 const reduced = () => !CFG.motion || !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 function applySettings() {
   const root = document.documentElement, st = root.style;
   if (CFG.theme === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", CFG.theme);
-  if (CFG.look === "klassisch") root.removeAttribute("data-look"); else root.setAttribute("data-look", "pro");
+  root.setAttribute("data-look", "pro");
   document.querySelectorAll('meta[name="theme-color"]').forEach((m, i) => { m.content = CFG.theme === "dark" ? "#000000" : CFG.theme === "light" ? "#f2f2f7" : i ? "#000000" : "#f2f2f7"; });
   [["data-mono", !CFG.colors], ["data-noshimmer", !CFG.shimmer], ["data-noglass", !CFG.glass], ["data-calm", !CFG.motion], ["data-nosignal", !CFG.signal]].forEach(([a, on]) => root.toggleAttribute(a, on));
   st.setProperty("--zoom", SIZES[CFG.size] || 1);
   if (window.CodeTerm) CodeTerm.prefs.javaLang = CFG.javaLang || "de";
-  const a = CFG.accent !== "silber" && ACCENTS[CFG.accent];
-  if (a) {
-    const c = a[1];
-    st.setProperty("--accent", c);
-    st.setProperty("--accent-tint", `color-mix(in srgb,${c} 16%,transparent)`);
-    st.setProperty("--grad", c);
-    st.setProperty("--on-grad", "#fff");
-    st.setProperty("--on-accent", "#fff");
-    st.setProperty("--bar", c);
-  } else ["--accent", "--accent-tint", "--grad", "--on-grad", "--bar", "--on-accent"].forEach(p => st.removeProperty(p));
 }
 function saveSettings() {
   try { localStorage.setItem(SET_KEY, JSON.stringify(CFG)); } catch (e) {}
@@ -4106,7 +4185,7 @@ const MNEMO = {
 
 /* ---------------- Fortschritt ---------------- */
 const LS_KEY = "itlernlabor.osi.v1";
-const DEFAULT = () => ({learned:{}, quizBest:0, quizRuns:0, quizHist:[], wrong:[], known:[], sortRounds:0, sortBest:null, orderBest:null, srs:{}, xp:0, streak:{n:0, last:0}, day:{d:0, n:0}, act:{}, cnt:{}, mq:{}, unitsDone:{}, code:{read:{}, done:{}, last:null}, updatedAt:0});
+const DEFAULT = () => ({learned:{}, quizBest:0, quizRuns:0, quizHist:[], wrong:[], known:[], sortRounds:0, sortBest:null, orderBest:null, srs:{}, xp:0, streak:{n:0, last:0}, day:{d:0, n:0}, act:{}, cnt:{}, mq:{}, unitsDone:{}, code:{read:{}, done:{}, last:null}, updatedAt:0, leerAb:0});
 const clone = o => JSON.parse(JSON.stringify(o));
 let S = DEFAULT();
 try { const raw = localStorage.getItem(LS_KEY); if (raw) S = Object.assign(DEFAULT(), JSON.parse(raw)); } catch (e) {}
@@ -4122,6 +4201,7 @@ function save() {
   S.updatedAt = Date.now();
   writeLocal();
   updateChrome();
+  if (Konto.nutzer()) { clearTimeout(kontoUhr); kontoUhr = setTimeout(kontoAbgleich, 1200); return; }
   if (!dbRef) return;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(flush, 800);
@@ -4158,11 +4238,75 @@ async function connectDb() {
 }
 function setSync(s) {
   syncState = s;
-  const full = s === "cloud" ? `${icon("cloud", 15)} In deinem Konto gesichert` : s === "loading" ? `${icon("cloud", 15)} Wird geladen …` : `${icon("device", 15)} Auf diesem Gerät gespeichert`;
-  const short = s === "cloud" ? "In deinem Konto" : s === "loading" ? "Wird geladen …" : "Auf diesem Gerät";
-  document.querySelectorAll(".sync-line").forEach(el => { el.innerHTML = full; });
-  document.querySelectorAll(".sync-short").forEach(el => { el.textContent = short; });
+  const z = new Date(Konto.zuletzt()), wann = `${z.toDateString() === new Date().toDateString() ? "heute" : z.toLocaleDateString("de-DE", {day:"numeric", month:"long"})} um ${z.toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"})}`;
+  const lang = s === "cloud" ? Konto.nutzer() && Konto.zuletzt() ? `Gesichert ${wann}` : "In deinem Konto gesichert" : s === "loading" ? "Wird gesichert …" : s === "offline" ? "Noch nicht gesichert, keine Verbindung" : "Nur auf diesem Gerät gespeichert";
+  document.querySelectorAll(".sync-line").forEach(el => { el.innerHTML = `${icon(s === "local" ? "device" : "cloud", 15)} ${lang}`; });
+  document.querySelectorAll(".sync-text").forEach(el => { el.textContent = lang; });
 }
+/* ---------------- Lernstand im Konto ----------------
+   Das Gerät arbeitet immer mit seiner eigenen Kopie, auch ohne Netz. Abgeglichen wird beim Start, nach jeder Änderung und
+   wenn die App wieder nach vorn kommt. Hat nur eine Seite etwas Neues, gilt die. Haben beide etwas, wird zusammengelegt. */
+let kontoUhr = null, kontoLauf = null, kontoNochmal = false, kontoGeholt = 0;
+function kontoAbgleich(holen = false, schluss = false) {
+  clearTimeout(kontoUhr);
+  if (!Konto.nutzer()) return Promise.resolve();
+  if (kontoLauf) { kontoNochmal = true; return kontoLauf; }
+  kontoNochmal = false;
+  let neu = false;
+  return kontoLauf = (async () => {
+    setSync("loading");
+    let hole = holen === true || Konto.basis() == null;
+    try {
+      for (let v = 0; v < 6; v++) {
+        if (hole) {
+          const fern = await Konto.laden(), basis = Konto.basis();
+          hole = false; kontoGeholt = Date.now();
+          if (fern && fern.nr !== basis) {
+            const f = Object.assign(cleanImport(fern.stand), {updatedAt:fern.nr});
+            if (!S.updatedAt || S.updatedAt === basis) S = f;
+            else { S = vereinen(S, f, basis == null); S.updatedAt = Date.now(); }
+            Konto.gleich(fern.nr); writeLocal(); neu = true;
+          } else if (!fern && basis != null) Konto.gleich(null);
+        }
+        if (!S.updatedAt || S.updatedAt === Konto.basis()) break;
+        const nr = S.updatedAt;
+        if (await Konto.sichern(clone(S), nr, Konto.basis(), schluss)) Konto.gleich(nr); else hole = true;
+      }
+      Konto.gleich(Konto.basis());
+      setSync("cloud");
+    } catch (e) { setSync(Konto.nutzer() ? "offline" : "local"); }
+  })().finally(() => {
+    kontoLauf = null;
+    if (neu) refreshPassive();
+    if (kontoNochmal) kontoUhr = setTimeout(kontoAbgleich, 1200);
+  });
+}
+/* Zwei Stände zusammenlegen, ohne dass etwas Gelerntes verloren geht */
+function vereinen(a, b, erstesMal) {
+  // Wurde auf einer Seite nach der letzten Änderung der anderen alles zurückgesetzt, gilt das.
+  // Nicht beim ersten Anmelden auf einem Gerät, sonst könnte dessen leerer Stand den im Konto löschen
+  if (!erstesMal && a.leerAb > b.updatedAt) return a;
+  if (!erstesMal && b.leerAb > a.updatedAt) return b;
+  const n = clone(b), mehr = (x, y) => Math.max(x || 0, y || 0), beide = (x, y) => [...new Set([...(x || []), ...(y || [])])], best = (x, y) => x == null ? y : y == null ? x : Math.min(x, y);
+  const quiz = (x, y) => ({quizBest:mehr(x.quizBest, y.quizBest), quizRuns:mehr(x.quizRuns, y.quizRuns), quizHist:clone(((x.quizHist || []).length > (y.quizHist || []).length ? x : y).quizHist || [])});
+  const je = (x = {}, y = {}, wie) => Object.fromEntries(beide(Object.keys(x), Object.keys(y)).map(k => [k, k in x && k in y ? wie(x[k], y[k]) : clone(k in x ? x[k] : y[k])]));
+  Object.assign(n, quiz(a, b), {learned:je(a.learned, b.learned, (x, y) => x || y), unitsDone:je(a.unitsDone, b.unitsDone, (x, y) => x || y), wrong:beide(a.wrong, b.wrong), known:beide(a.known, b.known),
+    sortRounds:mehr(a.sortRounds, b.sortRounds), sortBest:best(a.sortBest, b.sortBest), orderBest:best(a.orderBest, b.orderBest), xp:mehr(a.xp, b.xp), leerAb:mehr(a.leerAb, b.leerAb),
+    // Eine Karte zählt so, wie sie zuletzt geübt wurde: die mit dem späteren Termin
+    srs:je(a.srs, b.srs, (x, y) => clone(x.d > y.d || x.d === y.d && x.b > y.b ? x : y)),
+    streak:clone(a.streak.last > b.streak.last || a.streak.last === b.streak.last && a.streak.n > b.streak.n ? a.streak : b.streak),
+    day:clone(a.day.d > b.day.d || a.day.d === b.day.d && a.day.n > b.day.n ? a.day : b.day),
+    act:je(a.act, b.act, (x, y) => je(x, y, mehr)), cnt:je(a.cnt, b.cnt, mehr), mq:je(a.mq, b.mq, quiz),
+    code:{read:je(a.code.read, b.code.read, (x, y) => x || y), done:je(a.code.done, b.code.done, (x, y) => x || y), last:clone((a.updatedAt > b.updatedAt ? a : b).code.last || null)}});
+  return n;
+}
+document.addEventListener("visibilitychange", () => {
+  if (!Konto.nutzer()) return;
+  if (document.hidden) { if (S.updatedAt !== Konto.basis()) kontoAbgleich(false, true); }
+  else if (Date.now() - kontoGeholt > 30000) kontoAbgleich(true);
+});
+addEventListener("online", () => kontoAbgleich(true));
+Konto.beiEnde = () => { Konto.hinweis = "Bitte melde dich noch einmal an."; render(); };
 function progress() {
   const learned = LAYERS.filter(l => S.learned[l.n]).length;
   const known = S.known.filter(id => CARD_BY_ID[id] && CARD_BY_ID[id].m === "osi").length;
@@ -4520,7 +4664,7 @@ const lauf = {teile:[], raf:0, t:0};
 function laufSammeln() {
   // Grafikspeicher der vorigen Seite freigeben, bevor die neue zeichnet
   lauf.teile.forEach(x => { if (x.s.ende) x.s.ende(); });
-  lauf.teile = [...view.querySelectorAll("[data-lauf]")].map(el => ({el, s:({strecke, kacheln:startKacheln, kopf:kopfKacheln, ertrag:ertragEbene})[el.dataset.lauf](el)})).filter(x => x.s);
+  lauf.teile = [...view.querySelectorAll("[data-lauf]")].map(el => ({el, s:({strecke, kacheln:startKacheln, kopf:kopfKacheln, ertrag:ertragEbene, tor:torBuehne})[el.dataset.lauf](el)})).filter(x => x.s);
   laufAn();
 }
 function laufAn() { if (!lauf.raf && lauf.teile.length) lauf.raf = requestAnimationFrame(laufTakt); }
@@ -4821,7 +4965,7 @@ const TITLE = Object.fromEntries(TABS.map(t => [t[0], t[1]]));
 TITLE.einstellungen = "Einstellungen";
 TITLE.schichten = "Schichten";
 MODS.forEach(m => { TITLE["modul-" + m.id] = m.title; });
-const PUSHED = {einstellungen:{parent:"start", title:"Einstellungen"}, "set-size":{parent:"einstellungen", title:"Textgröße", depth:3}, ...Object.fromEntries(Object.entries(SET_PAGES).map(([k, p]) => [k, {parent:"einstellungen", title:p.title, depth:3}])), heute:{parent:"start", title:"Tagesmix"}, runde:{parent:"start", title:"Deine Runde"}, statistik:{parent:"start", title:"Lernkurve"},
+const PUSHED = {einstellungen:{parent:"start", title:"Einstellungen"}, konto:{parent:"einstellungen", title:Konto.an ? "Konto" : "Lernstand", depth:3}, heute:{parent:"start", title:"Tagesmix"}, runde:{parent:"start", title:"Deine Runde"}, statistik:{parent:"start", title:"Lernkurve"},
   schichten:{parent:"modul-osi", title:"Schichten", depth:3}, kapselung:{parent:"modul-osi", title:"Kapselung", depth:3}, fakten:{parent:"modul-osi", title:"Fakten", depth:3}, quiz:{parent:"modul-osi", title:"Quiz", depth:3}, karten:{parent:"modul-osi", title:"Lernkarten", depth:3}, ueben:{parent:"modul-osi", title:"Übungen", depth:3},
   "pruefung-ap1":{parent:"trainieren", title:"Probeprüfung AP1"}, "pruefung-ap2":{parent:"trainieren", title:"Probeprüfung AP2"},
   pro:{parent:"einstellungen", title:"Pro", depth:3}, datenschutz:{parent:"einstellungen", title:"Datenschutz", depth:3}, nutzungsbedingungen:{parent:"einstellungen", title:"Nutzungsbedingungen", depth:3}, impressum:{parent:"einstellungen", title:"Impressum", depth:3}};
@@ -4837,6 +4981,8 @@ function stopTimers() {
 }
 function parseHash(tok) {
   const h = tok != null ? tok : (location.hash || "").replace("#", "");
+  // Ohne Konto kommt man nur bis zur Anmeldung und zu den Rechtstexten
+  if (torZu()) return RECHT[h] ? {key:h, view:h, parent:"willkommen", depth:3, title:PUSHED[h].title} : {key:TOR[h] ? h : "willkommen", view:"tor", parent:null, depth:1, title:"Anmelden"};
   const m = h.match(/^schicht([1-7])$/);
   if (m) return {key:h, view:"schicht", n:+m[1], mod:"osi", parent:"schichten", depth:4, title:shortName(+m[1])};
   const mo = h.match(/^modul-([a-z]+)(?:-(karten|quiz|rechnen|unit)(?:-([a-z0-9]+))?)?$/);
@@ -5159,8 +5305,13 @@ const legalPage = (title, blocks) => { paint(`${titleBlock("Rechtliches", title,
 function vDatenschutz() {
   legalPage("Datenschutz", [
     ["Verantwortlich", "<p>[Vor- und Nachname]<br>[Straße und Hausnummer]<br>[PLZ und Ort]<br>E-Mail: [E-Mail-Adresse]</p>"],
+    ...(Konto.an ? [
+      ["Kurz gesagt", "<p>Für die App brauchst du ein Konto. Gespeichert werden deine E-Mail-Adresse und dein Lernstand. Es gibt keine Werbung und keine Analyse- oder Tracking-Werkzeuge.</p>"],
+      ["Dein Konto", "<p>Beim Registrieren speichern wir deine E-Mail-Adresse und dein Passwort. Das Passwort liegt nur als Prüfwert vor, niemand kann es lesen. Dazu kommt dein Lernstand: gelesene Seiten, Ergebnisse, Wiederholungen und Lerntage. Technisch fallen beim Anmelden IP-Adresse, Zeitpunkt und Browser an.</p><p>Wir brauchen das, um dich anzumelden und deinen Lernstand auf allen deinen Geräten bereitzustellen (Art. 6 Abs. 1 Buchstabe b DSGVO). Die Daten liegen bei unserem Dienstleister Supabase, Serverstandort [Region].</p><p>Unter Einstellungen, Konto kannst du deinen Lernstand herunterladen und dein Konto löschen. Beim Löschen verschwinden E-Mail-Adresse und Lernstand sofort aus der Datenbank, in Sicherungskopien nach [Anzahl] Tagen.</p>"],
+      ["Daten auf deinem Gerät", "<p>Damit die App auch ohne Internet läuft, liegen eine Kopie deines Lernstands, deine Einstellungen und deine Anmeldung im lokalen Speicher deines Geräts. Beim Abmelden werden Lernstand und Anmeldung dort gelöscht.</p>"]
+    ] : [
     ["Kurz gesagt", "<p>Die App braucht kein Konto, zeigt keine Werbung und nutzt keine Analyse- oder Tracking-Werkzeuge. Dein Lernstand und deine Einstellungen werden nur auf deinem Gerät gespeichert.</p>"],
-    ["Daten auf deinem Gerät", "<p>Lernfortschritt, Einstellungen und der Pro-Status liegen im lokalen Speicher der App auf deinem Gerät. Sie werden nicht an uns übertragen. Mit „Fortschritt exportieren“ erzeugst du eine Datei, die du selbst speicherst. Löschst du die App oder setzt du den Fortschritt zurück, sind die Daten weg.</p>"],
+    ["Daten auf deinem Gerät", "<p>Lernfortschritt, Einstellungen und der Pro-Status liegen im lokalen Speicher der App auf deinem Gerät. Sie werden nicht an uns übertragen. Mit „Fortschritt exportieren“ erzeugst du eine Datei, die du selbst speicherst. Löschst du die App oder setzt du den Fortschritt zurück, sind die Daten weg.</p>"]]),
     ["Verbindungen zu anderen Diensten", "<p>Für einige Funktionen lädt die App Dateien von fremden Servern. Dabei wird technisch bedingt deine IP-Adresse an den jeweiligen Anbieter übertragen:</p><ul class=\"llist\"><li>Schriftarten von Google Fonts (Google Ireland Limited) beim Start der App</li><li>Python-Umgebung Pyodide von jsDelivr (cdn.jsdelivr.net), wenn du das Python-Terminal zum ersten Mal startest</li><li>SQL-Umgebung sql.js von cdnjs (Cloudflare), wenn du SQL zum ersten Mal startest</li><li>Die Web-Version liegt bei GitHub Pages (GitHub, Inc.), das beim Aufruf Server-Protokolle führt</li></ul><p>Quellenlinks in den Lernseiten öffnen fremde Websites. Für diese gelten deren Datenschutzerklärungen.</p>"],
     ["Käufe in der iPhone-App", "<p>Das Pro-Abo kaufst und verwaltest du über deine Apple-ID. Die Zahlung wickelt Apple ab. Wir erhalten dabei keine Zahlungsdaten, sondern nur die Information, ob ein Abo aktiv ist.</p>"],
     ["Deine Rechte", "<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie auf Widerspruch und Datenübertragbarkeit. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>"],
@@ -5263,6 +5414,10 @@ setTimeout(() => {
   } catch (e) {}
 }, 1800);
 function render() {
+  if (curRoute && curRoute.view === "tor" && view.querySelector(".tor") && torZu()) {
+    const r = parseHash();
+    if (r.view === "tor") { prevRoute = curRoute = r; torStellen(r.key); return; }
+  }
   stopTimers();
   destroyIdes();
   actHandler = null; keyHandler = null;
@@ -5308,7 +5463,9 @@ function render() {
   if (r.mod) curMod = MOD[r.mod];
   // In einer Runde stört kein Menü
   document.documentElement.classList.toggle("fokus", r.view === "heute" || r.view === "runde");
-  document.documentElement.classList.toggle("buehne", r.view === "start" && neuerLook());
+  document.documentElement.classList.toggle("buehne", r.view === "start" && neuerLook() || r.view === "tor");
+  document.documentElement.classList.toggle("tor-zu", torZu());
+  if (r.view === "tor") document.documentElement.dataset.boden = "gelb";
   const tabKey = r.tab ? r.tab : r.view === "einstellungen" || r.parent === "einstellungen" ? "einstellungen" : r.mod ? "themen" : r.parent || r.view;
   document.querySelectorAll("[data-nav]").forEach(b => { if (b.dataset.nav === tabKey) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
   const tabI = TABS.findIndex(t => t[0] === tabKey);
@@ -5329,7 +5486,7 @@ function render() {
       enterT = setTimeout(() => view.classList.remove("entering", "enter-" + dir), 980);
     }
   }
-  (needsPro(r) ? () => vPro(r.key) : PRO_PAGES[r.view] || ({start:vStart, themen:vThemen, code:vCode, clang:() => vCodeLang(r.lang), clesson:() => vCodeLesson(r.lang, r.item), cterm:() => vCodeTerm(r.lang), ctasks:() => vCodeTasks(r.lang), ctask:() => vCodeTask(r.lang, r.item), suche:vSuche, modul:() => r.mod === "osi" ? vOsi() : vModul(r.mod), unit:() => vUnit(r.mod, r.unit), rechnen:vRechnen, "pruefung-ap1":() => vPruefung("AP1"), "pruefung-ap2":() => vPruefung("AP2"), schichten:vSchichten, schicht:() => vSchicht(r.n, layerSwap ? dir : null), kapselung:vKapselung, trainieren:vTrainieren, einstellungen:vSettings, "set-size":vSetSize, ...Object.fromEntries(Object.keys(SET_PAGES).map(k => [k, () => vSetChoice(k)])), heute:() => vHeute("mix"), runde:() => vHeute("runde"), statistik:vStatistik, quiz:vQuiz, karten:vKarten, ueben:vUeben, fakten:vFakten})[r.view])();
+  (needsPro(r) ? () => vPro(r.key) : PRO_PAGES[r.view] || ({tor:() => vTor(r.key), konto:vKonto, start:vStart, themen:vThemen, code:vCode, clang:() => vCodeLang(r.lang), clesson:() => vCodeLesson(r.lang, r.item), cterm:() => vCodeTerm(r.lang), ctasks:() => vCodeTasks(r.lang), ctask:() => vCodeTask(r.lang, r.item), suche:vSuche, modul:() => r.mod === "osi" ? vOsi() : vModul(r.mod), unit:() => vUnit(r.mod, r.unit), rechnen:vRechnen, "pruefung-ap1":() => vPruefung("AP1"), "pruefung-ap2":() => vPruefung("AP2"), schichten:vSchichten, schicht:() => vSchicht(r.n, layerSwap ? dir : null), kapselung:vKapselung, trainieren:vTrainieren, einstellungen:vSettings, heute:() => vHeute("mix"), runde:() => vHeute("runde"), statistik:vStatistik, quiz:vQuiz, karten:vKarten, ueben:vUeben, fakten:vFakten})[r.view])();
   window.scrollTo(0, 0);
   if (moving && !silentNav) zaehlHoch(view);
   // Farbschleier der Kachel oben auf der Zielseite (nicht, wo die Seite schon eine farbige Kopfkarte hat)
@@ -5356,6 +5513,8 @@ function render() {
 /* Seiten, die sich jederzeit ohne Nebenwirkung neu zeichnen lassen */
 const passiveFn = r => needsPro(r) ? () => vPro(r.key) : ({start:vStart, themen:vThemen, code:vCode, clang:() => vCodeLang(r.lang), ctasks:() => vCodeTasks(r.lang), modul:() => r.mod === "osi" ? vOsi() : vModul(r.mod), schichten:vSchichten, schicht:() => vSchicht(r.n), trainieren:vTrainieren, fakten:vFakten})[r.view];
 function refreshPassive() {
+  // Beim Anmelden heben gerade noch die Platten ab, die Seite dahinter kommt gleich danach
+  if (view.querySelector(".tor")) return;
   const r = parseHash();
   if (["start", "themen", "modul", "schichten", "schicht", "trainieren", "fakten", "code", "clang", "ctasks"].includes(r.view)) {
     const y = window.scrollY;
@@ -6182,6 +6341,211 @@ function startNeu(d) {
     <ol>${[["Runde starten", "Eine Seite lesen und gleich ein paar Aufgaben dazu lösen. Mehr musst du nicht planen."], ["Platten füllen", "Jedes Thema ist eine Platte. Je mehr du davon kannst, desto gelber wird sie."], ["Dranbleiben", "Was du noch nicht kannst, kommt öfter dran. Was sitzt, seltener."]].map(([t, x]) => `<li><b>${t}</b><span>${x}</span></li>`).join("")}</ol>
     <button class="btn btn-tint" data-act="howto">Verstanden</button></section>`}`);
 }
+/* ---------------- Anmelden ----------------
+   Die Bühne ist dieselbe wie auf der Startseite. Zum Konto gehört eine eigene Platte: Sie fällt oben auf den Stapel der Themen,
+   und jedes Zeichen im Formular legt einen Block darauf. Blau ist der nächste Platz. Ist sie voll, ist auch das Formular fertig. */
+const PASSWORT_MIN = 8, RECHT = {datenschutz:1, impressum:1, nutzungsbedingungen:1};
+const TOR = {
+  willkommen:{titel:"Fit für die\u00a0Prüfung", text:"Lernseiten, Übungen und Probeprüfungen für AP1 und AP2."},
+  "konto-neu":{titel:"Konto erstellen", knopf:"Konto erstellen", passwort:"new-password", feld:`Passwort, mindestens ${PASSWORT_MIN} Zeichen`},
+  "konto-anmelden":{titel:"Willkommen zurück", knopf:"Anmelden", passwort:"current-password", feld:"Passwort"},
+  "konto-vergessen":{titel:"Passwort vergessen", knopf:"Link schicken"},
+  "konto-passwort":{titel:"Neues Passwort", knopf:"Passwort speichern", passwort:"new-password", feld:`Neues Passwort, ab ${PASSWORT_MIN} Zeichen`}
+};
+const KONTO_FEHLER = {falsch:"E-Mail oder Passwort stimmt nicht.", vergeben:"Zu dieser E-Mail gibt es schon ein Konto. Melde dich damit an.", schwach:"Das Passwort ist zu leicht zu erraten. Nimm ein anderes.",
+  gleich:"Das ist dein bisheriges Passwort. Nimm ein anderes.", mail:"Diese E-Mail-Adresse funktioniert nicht. Prüf sie noch einmal.", unbestaetigt:"Bestätige zuerst deine E-Mail-Adresse über den Link in deinem Postfach.",
+  oft:"Zu viele Versuche. Warte ein paar Minuten und versuch es noch einmal.", zu:"Neue Konten sind gerade nicht möglich.", netz:"Keine Verbindung. Prüf dein Internet und versuch es noch einmal.",
+  dienst:"Der Server antwortet gerade nicht. Versuch es in ein paar Minuten noch einmal.", abgemeldet:"Bitte melde dich noch einmal an.", sonst:"Das hat nicht geklappt. Versuch es noch einmal."};
+const MAIL_OK = m => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.trim());
+/* Solange niemand angemeldet ist, kommt nur die Anmeldung. Ohne eingerichteten Dienst gibt es sie nicht */
+const torZu = () => Konto.an && (!Konto.nutzer() || Konto.passwortNeu);
+const feld = (name, text, typ, auto) => `<label class="feld"><span>${text}</span><input name="${name}" type="${typ}" autocomplete="${auto}" autocapitalize="none" autocorrect="off" spellcheck="false"${typ === "email" ? ' inputmode="email"' : ""}>${typ === "password" ? `<button type="button" data-act="zeigen">Anzeigen</button>` : ""}</label>`;
+function passwortZeigen(el) {
+  const f = el.parentNode.querySelector("input"), an = f.type === "password";
+  f.type = an ? "text" : "password"; el.textContent = an ? "Verbergen" : "Anzeigen"; haptic("light");
+}
+const tor = {art:"", voll:0, warten:false, ruck:0, ab:0, neu:true, ziel:""};
+function vTor(art) {
+  const h = (location.hash || "").slice(1);
+  if (h && !TOR[h] && !RECHT[h]) tor.ziel = h;
+  Object.assign(tor, {art:"", voll:0, warten:false, ruck:0, ab:0, neu:true});
+  actHandler = (act, el) => { if (act === "zeigen") { passwortZeigen(el); el.parentNode.querySelector("input").focus(); } };
+  paint(`
+  <section class="tor" data-lauf="tor">
+    <canvas class="bk-bild" aria-hidden="true"></canvas>
+    <div class="tor-schilder" aria-hidden="true">${["Dein Konto", ...MODS.map(m => KURZ[m.id] || m.title)].map((n, e) => `<span class="schild" style="z-index:${9 - e}"><b>${n}</b></span>`).join("")}</div>
+    <div class="tor-oben">
+      <div class="tor-leiste"><button class="tor-weg" data-go="willkommen">${icon("left", 24)}Zurück</button><span class="tor-marke"><span class="app-mark" aria-hidden="true"><i></i><i></i><i></i></span><b>IT-Lernlabor</b></span></div>
+      <h1></h1><p class="tor-text"></p>
+    </div>
+    <div class="tor-unten">
+      <div class="tor-wahl">
+        <p class="tor-fehler" role="alert"></p>
+        <button class="btn btn-ink" data-go="konto-neu"><span>Konto erstellen</span>${icon("pfeil", 22)}</button>
+        <button class="btn btn-weiss" data-go="konto-anmelden"><span>Anmelden</span></button>
+        <p class="tor-recht"><button data-go="impressum">Impressum</button><button data-go="datenschutz">Datenschutz</button></p>
+      </div>
+      <form class="tor-form" novalidate>
+        ${feld("mail", "E-Mail", "email", "username")}${feld("passwort", "Passwort", "password", "current-password")}
+        <p class="tor-fehler" role="alert"></p>
+        <button class="btn btn-ink"><span></span>${icon("pfeil", 22)}</button>
+        <p class="tor-hinweis"></p>
+      </form>
+    </div>
+  </section>`, {anim:false});
+  const f = view.querySelector(".tor-form"), zaehlen = () => {
+    const m = f.mail.value, p = f.passwort.value, a = TOR[tor.art] || {}, teil = (n, l, ok) => ok ? n : Math.min(n - 1, l);
+    // Die eine Hälfte der Platte ist die E-Mail, die andere das Passwort, ein Zeichen = ein Block
+    const mail = n => teil(n, Math.ceil(m.trim().length * n / 24), MAIL_OK(m));
+    tor.voll = tor.art === "konto-passwort" ? Math.min(16, p.length * 2) : a.passwort ? mail(8) + Math.min(8, p.length) : mail(16);
+    laufAn();
+  };
+  tor.zaehlen = zaehlen;
+  f.addEventListener("input", () => { zaehlen(); torFehler(""); });
+  // Vom Browser eingesetzte Zugangsdaten lösen nicht überall „input“ aus
+  f.addEventListener("change", zaehlen);
+  f.addEventListener("submit", e => { e.preventDefault(); torSenden(f); });
+  torStellen(art);
+  if (Konto.hinweis) { torFehler(Konto.hinweis, null, true); Konto.hinweis = ""; }
+}
+/* Zwischen Begrüßung und Formularen wechseln, ohne die Seite neu zu bauen: Die Platten ordnen sich einfach um */
+function torStellen(art) {
+  if (Konto.passwortNeu) art = "konto-passwort"; else if (art === "konto-passwort" || art === "konto-vergessen" && !Konto.mitMail) art = "konto-anmelden";
+  const el = view.querySelector(".tor"), f = el.querySelector(".tor-form"), w = el.querySelector(".tor-wahl"), a = TOR[art], h = el.querySelector("h1"), erste = !tor.art, willkommen = art === "willkommen";
+  if (art === tor.art) return;
+  tor.art = el.dataset.art = art;
+  document.title = `${art === "willkommen" ? "Willkommen" : a.titel} · IT-Lernlabor`;
+  h.textContent = a.titel; el.querySelector(".tor-text").textContent = a.text || "";
+  w.hidden = !willkommen; f.hidden = willkommen;
+  el.querySelector(".tor-weg").hidden = willkommen || Konto.passwortNeu;
+  torFehler("");
+  if (!willkommen) {
+    const m = f.mail.parentNode, p = f.passwort.parentNode;
+    m.hidden = art === "konto-passwort"; p.hidden = !a.passwort;
+    f.passwort.value = ""; f.passwort.type = "password"; p.querySelector("button").textContent = "Anzeigen";
+    if (a.passwort) { f.passwort.autocomplete = a.passwort; p.querySelector("span").textContent = a.feld; }
+    f.querySelector(".btn-ink span").textContent = a.knopf;
+    f.querySelector(".tor-hinweis").innerHTML = art === "konto-neu" ? `${S.updatedAt ? "Dein bisheriger Lernstand kommt mit. " : ""}Gespeichert werden deine E-Mail und dein Lernstand, mehr dazu im <button type="button" data-go="datenschutz">Datenschutz</button>.<br>Schon ein Konto? <button type="button" data-go="konto-anmelden">Anmelden</button>`
+      : art === "konto-anmelden" ? `Noch kein Konto? <button type="button" data-go="konto-neu">Konto erstellen</button>${Konto.mitMail ? `<br><button type="button" data-go="konto-vergessen">Passwort vergessen?</button>` : ""}` : "";
+  }
+  tor.zaehlen(); tor.neu = true;
+  scrollTo(0, 0);
+  if (!erste && !reduced()) {
+    [h, el.querySelector(".tor-text"), ...(willkommen ? w : f).children].forEach((x, i) => x.animate([{opacity:0, transform:`translateY(${i ? 26 : 14}px)`}, {opacity:1, transform:"none"}], {duration:460, delay:i * 45, easing:"cubic-bezier(.2,.8,.2,1)", fill:"backwards"}));
+    haptic("select");
+  }
+  // Am PC gleich losschreiben. Am Handy würde die Tastatur die Platten verdecken
+  if (!willkommen && matchMedia("(hover:hover) and (pointer:fine)").matches) (f.mail.parentNode.hidden || f.mail.value ? f.passwort : f.mail).focus({preventScroll:true});
+}
+function torFehler(text, el, leise) {
+  const box = view.querySelector(tor.art === "willkommen" ? ".tor-wahl .tor-fehler" : ".tor-form .tor-fehler");
+  if (!box || box.textContent === text) return;
+  box.textContent = text; tor.neu = true; laufAn();
+  view.querySelectorAll(".tor .feld").forEach(x => { const schlecht = !!text && !!el && x.contains(el); x.classList.toggle("falsch", schlecht); x.querySelector("input").setAttribute("aria-invalid", String(schlecht)); });
+  if (!text || leise) return;
+  tor.ruck = 1; haptic("error");
+  if (el) el.focus();
+}
+async function torSenden(f) {
+  if (tor.warten) return;
+  const art = tor.art, a = TOR[art], mail = f.mail.value, pw = f.passwort.value, knopf = f.querySelector(".btn-ink"), text = knopf.querySelector("span");
+  if (art !== "konto-passwort" && !MAIL_OK(mail)) return torFehler(mail.trim() ? "Diese E-Mail-Adresse ist nicht vollständig." : "Gib deine E-Mail-Adresse ein.", f.mail);
+  if (a.passwort && !pw) return torFehler("Gib ein Passwort ein.", f.passwort);
+  if (a.passwort === "new-password" && pw.length < PASSWORT_MIN) return torFehler(`Das Passwort braucht mindestens ${PASSWORT_MIN} Zeichen.`, f.passwort);
+  torFehler("");
+  tor.warten = true; knopf.disabled = true; text.textContent = "Einen Moment …";
+  const fertig = () => { tor.warten = false; knopf.disabled = false; text.textContent = a.knopf; };
+  try {
+    if (art === "konto-vergessen") { await Konto.vergessen(mail); fertig(); return torPost("Gibt es zu dieser Adresse ein Konto, ist jetzt ein Link zu dir unterwegs. Damit legst du ein neues Passwort fest."); }
+    if (art === "konto-neu" && !await Konto.erstellen(mail, pw)) { fertig(); return torPost("Wir haben dir einen Link geschickt. Tippe darauf, dann ist dein Konto fertig."); }
+    if (art === "konto-anmelden") await Konto.anmelden(mail, pw);
+    if (art === "konto-passwort") await Konto.neuesPasswort(pw);
+  } catch (e) { fertig(); return torFehler(KONTO_FEHLER[e.art] || KONTO_FEHLER.sonst, e.art === "falsch" || e.art === "schwach" ? f.passwort : e.art === "vergeben" || e.art === "mail" ? f.mail : null); }
+  // Der Lernstand auf dem Gerät gehört noch jemand anderem
+  if (Konto.fremd()) { S = DEFAULT(); writeLocal(); }
+  await Promise.race([kontoAbgleich(true), new Promise(ok => setTimeout(ok, 4000))]);
+  haptic("success");
+  if (document.activeElement) document.activeElement.blur();
+  if (!reduced() && !view.querySelector(".tor.still")) {
+    view.querySelector(".tor").classList.add("ab"); tor.voll = 16; tor.ab = .001; laufAn();
+    await new Promise(ok => setTimeout(ok, 1050));
+  }
+  tor.warten = false;
+  const ziel = tor.ziel || "start"; tor.ziel = "";
+  go(ziel);
+}
+/* Es ist eine E-Mail unterwegs */
+function torPost(text) {
+  const el = view.querySelector(".tor");
+  el.querySelector("h1").textContent = "Schau in dein Postfach"; el.querySelector(".tor-text").textContent = text;
+  el.dataset.art = "post"; el.querySelector(".tor-form").hidden = true; tor.neu = true; laufAn();
+  haptic("success");
+}
+/* Vorder- nach Hinterkante gezählt, gezeichnet wird von hinten */
+const PLAETZE = Array.from({length:16}, (_, i) => [Math.floor(i / 4), i % 4]).sort((a, b) => b[0] + b[1] - a[0] - a[1] || a[0] - b[0]).map((o, nr) => [...o, nr]).reverse();
+function torBuehne(el) {
+  const bild = el.querySelector("canvas"), schilder = [...el.querySelectorAll(".schild")], k = leinwand(el, bild), E = schilder.length, T = E - 1;
+  if (!k) { el.classList.add("still"); return null; }
+  // Wer schon gelernt hat, sieht seinen echten Stand auf den Platten, sonst zeigen sie, wohin es geht
+  const voll = MODS.map((m, i) => S.updatedAt ? Math.floor(modProgress(m.id) / 100 * 16) : [14, 11, 9, 7, 5, 3][i] || 3);
+  const x = {zeit:0, w:0, h:0, fuss:100, bau:true}, z = {x:0, y:0, s:0}, g = {x:0, y:0, s:0}, pl = schilder.map((_, e) => ({y:0, g:1, a:e ? 1 : 0})), bl = schilder.map(() => Array(16).fill(0));
+  if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => { tor.neu = true; laufAn(); });
+  const messen = () => {
+    const W = k.w, H = k.h, breit = BREIT.matches, form = tor.art !== "willkommen", hoch = .7071 + SPALT + (T - 1) * ENG, erstes = !g.s, h1 = el.querySelector("h1");
+    if (breit) el.style.setProperty("--tb", W * .735 - Math.min(W * .48, H * .8) * .7071 - Math.max(28, Math.min(56, W * .039)) - 16 + "px");
+    grossSetzen(h1, breit ? form ? Math.min(W * .05, H * .115, 92) : Math.min(W * .0735, H * .16, 150) : form ? Math.min(W * .148, H * .072, 84) : Math.min(W * .182, H * .1, 104), breit ? H * .5 : H * (form ? .17 : .3));
+    const o = el.querySelector(".tor-oben"), u = el.querySelector(".tor-unten"), y = breit ? H * .06 : o.offsetTop + o.offsetHeight + 16, h = breit ? H * .88 : Math.max(70, u.offsetTop - 16 - y);
+    if (form) {
+      z.s = Math.min(W * (breit ? .44 : .954), h / hoch); z.x = breit ? W * .735 : Math.max(10 + z.s * .7071, W * .56); z.y = y + (h - hoch * z.s) * .5 + z.s * .3536;
+      pl.forEach((p, e) => { p.zy = e ? (SPALT + (e - 1) * ENG) * z.s : 0; p.zg = e > 1 ? 0 : 1; p.za = 1; });
+    } else {
+      z.s = breit ? Math.min(W * .48, H * .8) : Math.min(W * .954, h / 1.12); z.x = breit ? W * .735 : 10 + z.s * .7071;
+      const luft = breit ? Math.min(z.s * .133, (H - z.s * .085 - Math.max(H * .37, z.s * .3536 + 74)) / (T - 1)) : Math.min(z.s * .155, (h - z.s * .7071) / (T - 1)), ganz = z.s * .7071 + luft * (T - 1);
+      z.y = breit ? Math.max(H * .37, z.s * .3536 + 74) : y + Math.max(0, h - ganz) * .5 + z.s * .3536;
+      pl.forEach((p, e) => { p.zy = e ? (e - 1) * luft : -z.s * .62; p.zg = 1; p.za = e ? 1 : 0; });
+    }
+    if (erstes) { Object.assign(g, z); pl.forEach(p => { p.y = p.zy; p.g = p.zg; p.a = p.za; }); }
+    x.fuss = z.s; x.bau = true;
+    schildMass(el, x.fuss, EB_N);
+  };
+  const bauen = () => {
+    const l = [], {p, o} = Kacheln.platte(g.s, EB_N);
+    for (let e = E - 1; e >= 0; e--) {
+      const cy = g.y + pl[e].y, gr = p * .86 * pl[e].g, ort = (i, j) => [g.x + (i - j) * p * .7071, cy + (2 * o + (i + j) * p) * .3536];
+      l.push([g.x, cy, g.s, 0, -1, 1, e]);
+      PLAETZE.forEach(([i, j, nr]) => { const blau = !e && nr === tor.voll && !tor.ab; l.push([...ort(i, j), gr, blau ? 4 : 2, blau ? 2 : -1, 1, e]); });
+      PLAETZE.forEach(([i, j, nr]) => { const b = bl[e][nr], [bx, by] = ort(i, j); l.push([bx, by - (1 - b) * (1 - b) * g.s * .34, b > .01 ? gr * Math.min(1, b * 1.7) : 0, 1, b < 1 ? -1 : (e / T * .5 + (i + j) * .018) % 1, 1, e]); });
+    }
+    k.bilder([Object.assign(l, {fest:true})]);
+  };
+  x.takt = (r, dt) => {
+    if (x.w !== innerWidth || x.h !== el.clientHeight) { x.w = innerWidth; x.h = el.clientHeight; k.groesse(); tor.neu = true; }
+    if (tor.neu) { tor.neu = false; messen(); }
+    x.zeit += dt / 1000;
+    // Alles gleitet an seinen neuen Platz, die oberen Platten zuerst
+    const hin = (o, n, ziel, f, genau) => { const d = ziel - o[n]; if (!d) return; o[n] = Math.abs(d) < genau ? ziel : o[n] + d * f; x.bau = true; }, f = e => 1 - Math.pow(.86 + e * .008, dt / 16.7);
+    ["x", "y", "s"].forEach(n => hin(g, n, z[n], f(2), .05));
+    pl.forEach((p, e) => { hin(p, "y", p.zy, f(e), .05); hin(p, "g", p.zg, f(e), .004); hin(p, "a", p.za, f(0), .004); });
+    bl.forEach((reihe, e) => reihe.forEach((b, nr) => {
+      const da = e ? nr < voll[e - 1] && x.zeit > .95 + e * .07 + nr * .045 : nr < tor.voll, n = klemm(b + (da ? dt : -dt) / 300);
+      if (n !== b) { reihe[nr] = n; x.bau = true; if (n === 1 && !e) haptic("select"); }
+    }));
+    if (x.bau) { x.bau = false; bauen(); }
+    if (tor.ab) tor.ab += dt / 1000;
+    if (tor.ruck) tor.ruck = Math.max(0, tor.ruck - dt / 460);
+    const ebenen = Array.from({length:8}, (_, e) => {
+      if (e >= E) return [0, 1, 0, 1];
+      // Am Anfang setzt sich der Stapel von unten nach oben, am Ende hebt eine Platte nach der anderen nach rechts oben ab
+      const rein = klemm((x.zeit - .12 - (E - 1 - e) * .1) / .8), q = 1 - rein, r = klemm((tor.ab - e * .075) / .52), w = r * r * (1.6 - .6 * r) * 1.25;
+      return [-q * q * q * g.s * 1.1 + Math.sin(3.14159 * klemm((rein - .62) / .38)) * g.s * .03 - w * .3536 * g.s, klemm(rein * 4) * pl[e].a * (1 - weich((r - .4) / .55)), w * .7071 * g.s + (e ? 0 : Math.sin(tor.ruck * 21) * tor.ruck * g.s * .045), 1];
+    });
+    k.zeichne({zeit:x.zeit, tempo:[tor.warten ? .85 : TEMPO.stapel, 0], ebenen, finger:k.finger(dt), oben:tor.art === "willkommen" ? 1 : 0});
+    schilder.forEach((b, e) => { schildLage(b, g.x + ebenen[e][2], g.y + pl[e].y + ebenen[e][0], x.fuss, g.s / x.fuss); b.style.opacity = ebenen[e][1].toFixed(2); });
+    return true;
+  };
+  x.ende = () => k.ende();
+  return x;
+}
 /* Ein Stapel aus Platten, der lebt: Sie fallen nacheinander herein, neben der gewählten öffnet sich eine Lücke.
    Liefert je Platte Hub und Deckkraft für die Zeichnung. */
 function ebenenStapel(zahl, wahl) {
@@ -6447,7 +6811,7 @@ function endFirstOpen() {
   document.documentElement.style.removeProperty("--intro");
 }
 function playIntro() {
-  if (reduced() || parseHash().view !== "start") return;
+  if (reduced() || !["start", "tor"].includes(parseHash().view)) return;
   const root = document.documentElement, el = document.createElement("div");
   el.id = "intro";
   el.setAttribute("aria-hidden", "true");
@@ -7028,10 +7392,11 @@ function vOsi() {
 
 /* ---------------- Einstellungen ---------------- */
 const si = (name, c) => `<span class="si" style="${onColor(c)}">${icon(name, 19)}</span>`;
-const setRow = (ic, c, title, page, value) => `<button class="cell sc" data-go="${page}">${si(ic, c)}<span class="cell-main"><span class="cell-title">${title}</span></span><span class="sv">${value}</span>${icon("right", 16, "chev")}</button>`;
-const setSwitch = (ic, c, title, key, on) => `<div class="cell static sc">${si(ic, c)}<span class="cell-main"><span class="cell-title">${title}</span></span><button class="switch" role="switch" aria-label="${title}" aria-checked="${on}" data-act="toggle" data-k="${key}"></button></div>`;
-const setSec = (head, rows, foot) => `<section class="set-sec">${head ? `<div class="group-h">${head}</div>` : ""}<div class="group">${rows}</div>${foot ? `<p class="group-f">${foot}</p>` : ""}</section>`;
-const choiceLabel = page => { const p = SET_PAGES[page], o = p.opts.find(x => x[0] === CFG[p.key]); return o ? o[1].replace(" Aufgaben", "") : ""; };
+/* Auswahl aus wenigen Werten: Ein gelber Block rutscht unter die gewählte */
+const wahl = (k, name, werte) => { const i = Math.max(0, werte.findIndex(w => w[0] === CFG[k])); return `<div class="wahl" role="group" aria-label="${name}" style="--n:${werte.length};--i:${i}">${werte.map(([v, text, lang], j) => `<button data-act="wahl" data-k="${k}" data-v="${v}" aria-pressed="${i === j}"${lang ? ` aria-label="${lang}"` : ""}>${text}</button>`).join("")}</div>`; };
+const schalter = (k, name) => `<button class="switch" role="switch" aria-label="${name}" aria-checked="${!!CFG[k]}" data-act="schalter" data-k="${k}"></button>`;
+const zeile = (titel, unter, was) => `<div class="ez${was.startsWith("<button") ? " ez-s" : ""}"><div class="ez-t"><b>${titel}</b>${unter ? `<small>${unter}</small>` : ""}</div>${was}</div>`;
+const weiter = (titel, unter, attr, art = "") => `<button class="ez ez-w ${art}" ${attr}><span class="ez-t"><b>${titel}</b>${unter ? `<small>${unter}</small>` : ""}</span>${icon("right", 18, "chev")}</button>`;
 function cleanImport(d) {
   const base = DEFAULT(), out = {};
   Object.keys(base).forEach(k => { if (k in d && typeof d[k] === typeof base[k] && Array.isArray(d[k]) === Array.isArray(base[k])) out[k] = d[k]; });
@@ -7050,9 +7415,9 @@ function pickImport() {
     if (!file) return;
     file.text().then(txt => {
       const d = JSON.parse(txt);
-      if (!d || typeof d !== "object" || !d.learned) throw new Error("kein Fortschritt");
-      sheet({title:"Fortschritt ersetzen?", msg:"Dein aktueller Stand auf diesem Gerät wird durch die Datei ersetzt.", action:"Ersetzen",
-        onConfirm:() => { S = cleanImport(d); save(); vSettings(); haptic("success"); island("Fortschritt importiert", "good"); }});
+      if (!d || typeof d !== "object" || !d.learned) throw new Error("kein Lernstand");
+      sheet({title:"Lernstand ersetzen?", msg:"Dein aktueller Stand auf diesem Gerät wird durch die Datei ersetzt.", action:"Ersetzen",
+        onConfirm:() => { S = cleanImport(d); S.leerAb = Date.now(); save(); vKonto(); haptic("success"); island("Lernstand geladen", "good"); }});
     }).catch(() => { haptic("error"); island("Datei konnte nicht gelesen werden", "bad"); });
   };
   inp.click();
@@ -7060,110 +7425,99 @@ function pickImport() {
 function exportProgress() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type:"application/json"}));
   const a = document.createElement("a");
-  a.href = url; a.download = `lernlabor-fortschritt-${new Date().toISOString().slice(0, 10)}.json`;
+  a.href = url; a.download = `lernlabor-lernstand-${new Date().toISOString().slice(0, 10)}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-  haptic("success"); island("Fortschritt exportiert", "good");
+  haptic("success"); island("Lernstand gespeichert", "good");
 }
 function vSettings() {
-  const streak = streakNow();
+  const nutzer = Konto.nutzer();
   actHandler = (act, el) => {
-    if (act === "toggle") {
-      const k = el.dataset.k;
-      if (k === "haptics") {
-        hapticsOn = !hapticsOn;
-        try { localStorage.setItem("itlernlabor.haptics", hapticsOn ? "1" : "0"); } catch (e) {}
-        el.setAttribute("aria-checked", String(hapticsOn));
-      } else {
-        CFG[k] = !CFG[k];
-        el.setAttribute("aria-checked", String(CFG[k]));
-        saveSettings();
-        if (k === "sound" && CFG.sound) tone(true);
-      }
+    const k = el.dataset.k;
+    if (act === "schalter") {
+      CFG[k] = !CFG[k];
+      el.setAttribute("aria-checked", String(CFG[k]));
+      saveSettings();
+      if (k === "sound" && CFG.sound) tone(true);
       haptic("select");
     }
-    if (act === "export") exportProgress();
-    if (act === "import") pickImport();
-    if (act === "reset-set") sheet({title:"Einstellungen zurücksetzen?", msg:"Alle Einstellungen gehen auf den Ausgangszustand zurück. Dein Lernfortschritt bleibt erhalten.", action:"Einstellungen zurücksetzen",
-      onConfirm:() => { CFG = SET_DEFAULT(); saveSettings(); vSettings(); haptic("heavy"); island("Einstellungen zurückgesetzt"); }});
-    if (act === "reset") sheet({title:"Fortschritt zurücksetzen?", msg:"Gelernte Schichten, Quiz-Ergebnisse, Lernkarten, XP und Bestzeiten werden gelöscht.", action:"Alles zurücksetzen",
-      onConfirm:() => { S = DEFAULT(); as = null; od = null; kc.deck = []; kc.done = false; qz = {phase:"intro"}; save(); haptic("heavy"); vSettings(); island("Fortschritt zurückgesetzt"); }});
+    if (act === "wahl") {
+      const roh = el.dataset.v;
+      CFG[k] = typeof SET_DEFAULT()[k] === "number" ? +roh : roh;
+      saveSettings(); statusFarbe();
+      const reihe = [...el.parentNode.children];
+      el.parentNode.style.setProperty("--i", reihe.indexOf(el));
+      reihe.forEach(b => b.setAttribute("aria-pressed", String(b === el)));
+      haptic("select");
+    }
   };
+  const recht = (Konto.an || STORE.mode !== "web" ? ["datenschutz", "impressum"].map(k => `<button data-go="${k}">${PUSHED[k].title}</button>`).join("") : "") + `<a href="https://github.com/Psyho535/lernlabor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Lizenz</a>`;
   paint(`
-  ${titleBlock("", "Einstellungen", "")}
-  <div class="group"><div class="me"><span class="app-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><b>IT-Lernlabor</b><small>${overallProgress()} % gelernt, ${S.xp} XP, ${streak} ${streak === 1 ? "Tag" : "Tage"} in Folge</small></div></div></div>
-  ${setSec("Darstellung",
-    setRow("spark", "#1e4fd8", "Design", "set-look", choiceLabel("set-look")) +
-    setRow("moon", "#5856d6", "Erscheinungsbild", "set-theme", choiceLabel("set-theme")) +
-    setRow("palette", "#ff9500", "Akzentfarbe", "set-accent", choiceLabel("set-accent")) +
-    setRow("text", "#0a84ff", "Textgröße", "set-size", ["Sehr klein", "Klein", "Normal", "Groß", "Sehr groß"][CFG.size]) +
-    setSwitch("schichten", "#34c759", "Bunte Schichtfarben", "colors", CFG.colors) +
-    setSwitch("spark", "#8e8e93", "Schimmer im Hintergrund", "shimmer", CFG.shimmer),
-    "Der Schimmer gilt nur im Hellmodus. Im Dunkelmodus bleibt der Hintergrund immer tiefschwarz.")}
-  ${setSec("Glas und Bewegung",
-    setSwitch("device", "#30b0c7", "Glas-Effekt", "glass", CFG.glass) +
-    setSwitch("wave", "#af52de", "Animationen", "motion", CFG.motion) +
-    setSwitch("spark", "#ff2d55", "Konfetti", "confetti", CFG.confetti) +
-    setSwitch("schichten", "#5ac8fa", "Datenpaket im Stapel", "signal", CFG.signal),
-    "Ruckelt die App, schalte zuerst den Glas-Effekt aus.")}
-  ${setSec("Lernen",
-    setRow("trainieren", "#ff3b30", "Tagesziel", "set-goal", choiceLabel("set-goal")) +
-    setRow("tasks", "#34c759", "Aufgaben pro Runde", "set-round", choiceLabel("set-round")) +
-    setRow("mix", "#5856d6", "Inhalt im Tagesmix", "set-content", choiceLabel("set-content")) +
-    setSwitch("right", "#0a84ff", "Automatisch weiter", "auto", CFG.auto) +
-    setSwitch("book", "#ff9f0a", "Einfache Erklärungen", "easy", CFG.easy),
-    "Automatisch weiter springt nach einer richtigen Antwort von selbst zur nächsten Frage.")}
-  ${setSec("Ton und Haptik",
-    setSwitch("sound", "#ff3b30", "Töne", "sound", CFG.sound) +
-    setSwitch("wave", "#8e8e93", "Haptisches Feedback", "haptics", hapticsOn),
-    "Vibration gibt es nur, wenn Gerät und Browser sie zulassen.")}
-  ${setSec("Programmieren",
-    setRow("code", "#ff9f0a", "Java-Meldungen", "set-javalang", choiceLabel("set-javalang")),
-    "Gilt für das Java-Terminal und die Java-Aufgaben.")}
-  ${setSec("Daten",
-    `<div class="cell static sc">${si("cloud", "#0a84ff")}<span class="cell-main"><span class="cell-title">Fortschritt</span></span><span class="sv sync-short"></span></div>` +
-    `<button class="cell sc" data-act="export">${si("upload", "#34c759")}<span class="cell-main"><span class="cell-title">Fortschritt exportieren</span></span></button>` +
-    `<button class="cell sc" data-act="import">${si("download", "#ff9500")}<span class="cell-main"><span class="cell-title">Fortschritt importieren</span></span></button>`,
-    "Die Einstellungen gelten nur auf diesem Gerät. Mit dem Export nimmst du deinen Lernstand auf ein anderes Gerät mit.")}
-  ${STORE.mode !== "web" ? setSec("IT-Lernlabor Pro", `<button class="cell sc" data-go="pro">${si("spark", "#ff9500")}<span class="cell-main"><span class="cell-title">Pro</span></span><span class="sv">${isPro() ? "Aktiv" : "Nicht aktiv"}</span>${icon("right", 16, "chev")}</button>`, "Lernseiten sind kostenlos. Pro schaltet Quiz, Lernkarten, Probeprüfungen, Tagesmix, Rechentraining und Programmieren frei.") : ""}
-  ${STORE.mode === "web" ? "" : setSec("Rechtliches",
-    `<button class="cell sc" data-go="datenschutz">${si("lock", "#34c759")}<span class="cell-main"><span class="cell-title">Datenschutz</span></span>${icon("right", 16, "chev")}</button>` +
-    `<button class="cell sc" data-go="nutzungsbedingungen">${si("book", "#0a84ff")}<span class="cell-main"><span class="cell-title">Nutzungsbedingungen</span></span>${icon("right", 16, "chev")}</button>` +
-    `<button class="cell sc" data-go="impressum">${si("id", "#8e8e93")}<span class="cell-main"><span class="cell-title">Impressum</span></span>${icon("right", 16, "chev")}</button>`)}
-  ${setSec("Über diese App",
-    `<div class="cell static sc plain"><span class="cell-main"><span class="cell-title">Themen</span></span><span class="sv">${MODS.length}</span></div>` +
-    `<div class="cell static sc plain"><span class="cell-main"><span class="cell-title">Lernkarten</span></span><span class="sv">${ITEMS.filter(it => it.k === "card").length}</span></div>` +
-    `<div class="cell static sc plain"><span class="cell-main"><span class="cell-title">Quizfragen</span></span><span class="sv">${ITEMS.filter(it => it.k === "q").length}</span></div>` +
-    `<div class="cell static sc plain"><span class="cell-main"><span class="cell-title">Programmier-Lektionen</span></span><span class="sv">${CODE.reduce((n, l) => n + l.lessons.length, 0)}</span></div>` +
-    `<div class="cell static sc plain"><span class="cell-main"><span class="cell-title">Programmier-Aufgaben</span></span><span class="sv">${CODE.reduce((n, l) => n + l.tasks.length, 0)}</span></div>` +
-    `<div class="cell static sc plain"><span class="cell-main"><span class="cell-title">Heute fällig</span></span><span class="sv">${dueCount()}</span></div>` +
-    `<a class="cell sc plain src-link" href="https://github.com/Psyho535/lernlabor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer"><span class="cell-main"><span class="cell-title">Lizenz und Urheberrecht</span></span>${icon("right", 16, "chev")}</a>`,
-    "© 2026 Alexander S. Alle Rechte vorbehalten. Texte, Aufgaben, Code und Design dieser App sind urheberrechtlich geschützt und dürfen ohne Erlaubnis nicht kopiert oder weiterverbreitet werden.")}
-  ${setSec("",
-    `<button class="cell sc plain link" data-act="reset-set" style="justify-content:center">Einstellungen zurücksetzen</button>` +
-    `<button class="cell sc plain danger" data-act="reset">Fortschritt zurücksetzen</button>`)}`);
+  <header class="title-block">${kopfFigur("regler", "Tagesziel", CFG.goal)}<h1 class="large">${trenne("Einstellungen")}</h1></header>
+  <section class="ein">
+    ${weiter(nutzer ? "Konto" : "Lernstand", nutzer ? `${esc(nutzer.mail)}<br><span class="sync-text"></span>` : `<span class="sync-text"></span>`, 'data-go="konto"')}
+    ${STORE.mode !== "web" ? weiter("IT-Lernlabor Pro", isPro() ? "Aktiv" : "Nicht aktiv", 'data-go="pro"') : ""}
+    ${zeile("Tagesziel", "Aufgaben pro Tag", wahl("goal", "Tagesziel", [5, 10, 15, 20, 30].map(n => [n, n, `${n} Aufgaben`])))}
+    ${zeile("Aussehen", "", wahl("theme", "Aussehen", [["light", "Hell"], ["dark", "Dunkel"], ["auto", "Auto", "Automatisch, wie das Gerät"]]))}
+    ${zeile("Schriftgröße", "", wahl("size", "Schriftgröße", [[1, 15, "Klein"], [2, 18, "Normal"], [3, 21, "Groß"], [4, 25, "Sehr groß"]].map(([v, px, name]) => [v, `<span style="font-size:${px}px">A</span>`, name])))}
+    ${zeile("Töne", "Kurzer Klang bei richtig und falsch", schalter("sound", "Töne"))}
+    ${zeile("Animationen", "", schalter("motion", "Animationen"))}
+    <p class="ein-recht">${recht}<span>© 2026 Alexander S.</span></p>
+  </section>`);
   setSync(syncState);
 }
-function vSetChoice(page) {
-  const p = SET_PAGES[page];
-  const rows = () => p.opts.map(([v, label, c]) => `<button class="cell sc${c ? "" : " plain"}" data-act="choose" data-v="${v}">${c ? `<span class="swatch" style="${onColor(c)}"></span>` : ""}<span class="cell-main"><span class="cell-title">${label}</span></span>${CFG[p.key] === v ? icon("check", 20, "tick") : ""}</button>`).join("");
-  actHandler = (act, el) => {
-    if (act !== "choose") return;
-    const raw = el.dataset.v;
-    CFG[p.key] = typeof p.opts[0][0] === "number" ? +raw : raw;
-    saveSettings();
-    haptic("select");
-    $("#choices").innerHTML = rows();
+/* Konto: E-Mail, Passwort, Lernstand. Ohne Konten (siehe code/konto.js) bleibt der Lernstand auf dem Gerät und lässt sich als Datei sichern */
+function vKonto() {
+  const nutzer = Konto.nutzer(), leeren = () => { S = DEFAULT(); S.leerAb = Date.now(); as = null; od = null; kc.deck = []; kc.done = false; qz = {phase:"intro"}; };
+  const abgemeldet = text => { leeren(); S = DEFAULT(); try { localStorage.removeItem(LS_KEY); } catch (e) {} setSync("local"); go("willkommen"); island(text, "good"); };
+  actHandler = async (act, el) => {
+    if (act === "export") exportProgress();
+    if (act === "import") pickImport();
+    if (act === "reset") sheet({title:"Lernstand zurücksetzen?", msg:`Gelesene Seiten, Ergebnisse, Wiederholungen und Bestzeiten werden gelöscht${nutzer ? ", auch auf deinen anderen Geräten" : ""}. Das lässt sich nicht rückgängig machen.`, action:"Zurücksetzen",
+      onConfirm:() => { leeren(); save(); haptic("heavy"); vKonto(); island("Lernstand zurückgesetzt"); }});
+    if (act === "auf") {
+      const f = view.querySelector(`form[data-f="${el.dataset.f}"]`), zu = f.hidden;
+      view.querySelectorAll(".ein form").forEach(x => { x.hidden = true; });
+      f.hidden = !zu; if (zu) f.querySelector("input:not([hidden])").focus();
+    }
+    if (act === "zeigen") passwortZeigen(el);
+    if (act === "abmelden") {
+      el.disabled = true;
+      await kontoAbgleich();
+      el.disabled = false;
+      const raus = async () => { await Konto.abmelden(); abgemeldet("Abgemeldet"); };
+      if (S.updatedAt === (Konto.basis() || 0)) raus();
+      else sheet({title:"Trotzdem abmelden?", msg:"Dein letzter Lernstand ist noch nicht gesichert, weil die Verbindung fehlt. Beim Abmelden geht er verloren.", action:"Abmelden", onConfirm:raus});
+    }
   };
-  paint(`<section class="set-sec"><div class="group" id="choices">${rows()}</div><p class="group-f">${p.foot}</p></section>`, {anim:false});
-}
-function vSetSize() {
-  paint(`<section class="set-sec"><div class="group"><div class="size-box">
-      <div class="size-row"><span style="font-size:14px">A</span><input id="sizeRange" type="range" min="0" max="${SIZES.length - 1}" step="1" value="${CFG.size}" aria-label="Textgröße"><span style="font-size:24px">A</span></div>
-    </div></div>
-    <p class="group-f">Vergrößert Texte und Inhalte der ganzen App, die Tab-Leiste bleibt gleich groß.</p></section>
-    <section class="card"><div class="card-h"><h2 class="card-t">${icon("schichten")} Vorschau</h2></div><p>Die Vermittlungsschicht verbindet verschiedene Netze miteinander und bestimmt den Weg eines Pakets durch diese Netze.</p></section>`, {anim:false});
-  $("#sizeRange").addEventListener("input", e => { CFG.size = +e.target.value; saveSettings(); haptic("select"); });
+  paint(`${titleBlock("", nutzer ? "Konto" : "Lernstand", nutzer ? esc(nutzer.mail) : "")}
+  <section class="ein">
+    ${zeile("Lernstand", `<span class="sync-text"></span>`, "")}
+    ${weiter(nutzer ? "Lernstand herunterladen" : "Als Datei sichern", nutzer ? "" : "Zum Mitnehmen auf ein anderes Gerät", 'data-act="export"')}
+    ${nutzer ? "" : weiter("Aus Datei laden", "", 'data-act="import"')}
+    ${nutzer ? `${weiter("Passwort ändern", "", 'data-act="auf" data-f="passwort"')}
+    <form data-f="passwort" hidden novalidate><input type="email" name="mail" value="${esc(nutzer.mail).replace(/"/g, "&quot;")}" autocomplete="username" hidden>${feld("alt", "Aktuelles Passwort", "password", "current-password")}${feld("neu", "Neues Passwort, ab 8 Zeichen", "password", "new-password")}<p class="tor-fehler" role="alert"></p><button class="btn btn-ink"><span>Passwort ändern</span></button></form>
+    ${weiter("Abmelden", "", 'data-act="abmelden"')}` : ""}
+    ${weiter("Lernstand zurücksetzen", "", 'data-act="reset"', "ez-rot")}
+    ${nutzer ? `${weiter("Konto löschen", "", 'data-act="auf" data-f="loeschen"', "ez-rot")}
+    <form data-f="loeschen" hidden novalidate><p>Dein Konto und dein ganzer Lernstand werden sofort und endgültig gelöscht. Gib zur Sicherheit dein Passwort ein.</p>${feld("alt", "Passwort", "password", "current-password")}<p class="tor-fehler" role="alert"></p><button class="btn btn-ink"><span>Konto endgültig löschen</span></button></form>` : ""}
+  </section>`);
+  view.querySelectorAll(".ein form").forEach(f => f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const loeschen = f.dataset.f === "loeschen", aus = f.querySelector(".tor-fehler"), knopf = f.querySelector(".btn-ink");
+    const sagen = (text, el) => { aus.textContent = text; haptic("error"); if (el) el.focus(); };
+    aus.textContent = "";
+    if (!f.alt.value) return sagen("Gib dein aktuelles Passwort ein.", f.alt);
+    if (!loeschen && f.neu.value.length < PASSWORT_MIN) return sagen(`Das neue Passwort braucht mindestens ${PASSWORT_MIN} Zeichen.`, f.neu);
+    knopf.disabled = true;
+    try {
+      if (loeschen) { await Konto.loeschen(f.alt.value); abgemeldet("Konto gelöscht"); return; }
+      await Konto.neuesPasswort(f.neu.value, f.alt.value);
+      f.reset(); f.hidden = true; haptic("success"); island("Passwort geändert", "good");
+    } catch (x) { sagen(x.art === "falsch" ? "Das aktuelle Passwort stimmt nicht." : KONTO_FEHLER[x.art] || KONTO_FEHLER.sonst, x.art === "falsch" ? f.alt : null); }
+    finally { knopf.disabled = false; }
+  }));
+  setSync(syncState);
 }
 
 /* ---------------- Schichten ---------------- */
@@ -8024,7 +8378,8 @@ function boot(data) {
   setSync("loading");
   playIntro();
   render();
-  connectDb();
+  if (!Konto.an) { connectDb(); return; }
+  if (Konto.ausLink) Konto.ausLink.then(() => { render(); kontoAbgleich(true); }); else kontoAbgleich(true);
 }
 try { if (window.claude && window.claude.hot && typeof window.claude.hot.snapshot === "function") window.claude.hot.snapshot(() => ({hash:location.hash})); } catch (e) {}
 const hot = window.claude && window.claude.hot;
