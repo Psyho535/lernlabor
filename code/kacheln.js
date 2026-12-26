@@ -5,7 +5,7 @@
    Kacheln.bild[name](w, h, daten) -> Liste [x, y, größe, farbe, takt, form, ebene] in Bildpunkten, Ursprung oben links
      farbe: Platz in der Palette, 0 ist die Platte einer Ebene
      takt:  0 bis 1 = wann die Welle den Block trifft, -1 = nie, 2 = heute dran, 3 bis 4 = fällt in dieser Reihenfolge herein,
-            5 bis 6 = wie 0 bis 1, der Block wird dabei blau (ein Signal läuft durch)
+            5 bis 6 = wie 0 bis 1, der Block wird dabei schwarz (ein Signal läuft durch)
      form:  0 = flach zum Betrachter, 1 = liegt in einer schrägen Ebene
    Kacheln.neu(canvas) -> {bilder(listen), farben(palette), zeichne({stand, ein, zeit, wild, ebenen, fall, finger, boden, oben}), groesse(), ende()} */
 (() => {
@@ -86,7 +86,7 @@ const bild = {
     }
     return l;
   },
-  /* Die Probeprüfung: ein Block je Frage, der blaue ist die Frage, bei der du gerade bist */
+  /* Die Probeprüfung: ein Block je Frage, der schwarze ist die Frage, bei der du gerade bist */
   pruefung(w, h, {fragen}) {
     const sp = w > h * 1.4 ? Math.ceil(fragen / 3) : Math.ceil(Math.sqrt(fragen)), ze = Math.ceil(fragen / sp), p = Math.min(w / sp, h / ze, 118);
     return Array.from({length:fragen}, (_, i) => [w / 2 + (i % sp - (sp - 1) / 2) * p, h / 2 + (Math.floor(i / sp) - (ze - 1) / 2) * p, p * .86, i % 7 === 3 || i % 5 === 1 ? MITTEL : FREI, i / fragen, 0]);
