@@ -2945,15 +2945,16 @@ html:root[data-look="pro"] .erg-text .large{margin:8px 0 0 -.05em;color:inherit!
 html:root[data-look="pro"] .erg-text .kz{display:flex;margin-top:18px!important}
 html:root[data-look="pro"] .erg-text .kz > span + span{border-left-color:rgba(27,22,5,.22)}
 html:root[data-look="pro"] .erg-text .kz :is(b,small){color:inherit!important}
-.erg-bild{position:relative;flex:1 1 auto;min-height:250px;margin-top:6px;color:var(--pr-ink,var(--label));touch-action:pan-y}
+/* 230 px Luft nach oben: Dort fliegen die Platten ein, ohne abgeschnitten zu werden */
+.erg-bild{position:relative;z-index:0;flex:1 1 auto;min-height:480px;margin-top:-224px;color:var(--pr-ink,var(--label));touch-action:pan-y}
 .erg-bild canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .erg-kn{position:absolute;z-index:3;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;gap:10px}
-.erg-kn .btn-leer{background:var(--pr-yellow,#ffc629)!important}
+html:root[data-look="pro"] .erg-kn .btn-leer{background:var(--pr-yellow,#ffc629)!important}
 @media (min-width:640px) and (min-aspect-ratio:6/5){
   .erg{justify-content:center;padding-left:clamp(28px,3.9vw,56px);gap:32px}
   .erg-text{max-width:36vw;padding:0}
   html:root[data-look="pro"] .erg-text .large{font-size:clamp(44px,min(6.6vw,13svh),132px)!important}
-  .erg-bild{position:absolute;inset:0;margin:0}
+  .erg-bild{position:absolute;inset:0;margin:0;min-height:0}
   .erg-kn{position:relative;left:auto;right:auto;bottom:auto;grid-template-columns:min(320px,34vw)}
 }
 /* Eine Schicht: die Leiste mit den sieben Schichten steht mit auf dem gelben Kopf */
@@ -6024,9 +6025,9 @@ function ertragEbene(el) {
     if (r.bottom < 0) return false;
     if (x.w !== innerWidth || x.h !== el.clientHeight) {
       x.w = innerWidth; x.h = el.clientHeight; k.groesse();
-      const breit = BREIT.matches;
-      d.s = breit ? Math.min(k.w * .48, k.h * .86) : Math.min(k.w * .954, k.h / .84); d.luft = d.s * .15;
-      d.x = breit ? k.w * .735 : 10 + d.s * .7071; d.y = breit ? k.h * .5 - d.s * .12 : 10 + d.s * .3536;
+      const breit = BREIT.matches, luft = 230;
+      d.s = breit ? Math.min(k.w * .48, k.h * .86) : Math.min(k.w * .954, (k.h - luft) / .84); d.luft = d.s * .15;
+      d.x = breit ? k.w * .735 : 10 + d.s * .7071; d.y = breit ? k.h * .5 - d.s * .12 : luft + 10 + d.s * .3536;
       const {p, o} = Kacheln.platte(d.s, n), l = [], ort = (e, i, j) => { const a = o + i * p, b = o + j * p; return [d.x + (a - b) * .7071, d.y + d.luft * e + (a + b) * .3536, p * .86]; };
       // Von der vorderen Ecke nach hinten, Reihenfolge wie in der Runde. Die leeren Plätze liegen schon da
       const orte = Array.from({length:n * n}, (_, i) => [Math.floor(i / n), i % n]).sort((a, b) => b[0] + b[1] - a[0] - a[1] || a[0] - b[0]);
